@@ -221,13 +221,14 @@ header {
 
 /* ===== Home ===== */
 .hero {
-  padding: var(--space-24) 0 var(--space-32);
+  padding: var(--space-32) 0 var(--space-40);
 }
 
 .hero-inner {
   display: grid;
   gap: var(--space-16);
   align-items: start;
+  padding: var(--space-8) 0;
 }
 
 .hero-name {
