@@ -4,9 +4,62 @@ import './index.css'
 const NAV_ITEMS = [
   { href: '#home', label: 'Home' },
   { href: '#about', label: 'About' },
+  { href: '#experience', label: 'Experience' },
   { href: '#works', label: 'Works' },
   { href: '#engineering', label: 'Engineering' },
   { href: '#contact', label: 'Contact' },
+]
+
+const EXPERIENCE = [
+  {
+    company: '주식회사 스다',
+    period: '2021.04 - 2021.12 (9개월)',
+    role: '정규직 프론트엔드 개발 주임',
+    projects: [
+      {
+        name: '대한체육회 체육단체 혁신평가 결과조회 개발',
+        period: '2021.07 - 2021.09',
+        details: [
+          'Chart.js를 활용한 평가 결과 데이터 시각화 및 다양한 유형의 그래프 및 애니메이션 구현',
+          '서비스 디자인 요구사항에 맞춰 그래프 스타일 및 표현 방식 커스터마이징',
+          'A4 출력 환경에 최적화된 인쇄 페이지 구현 및 브라우저 인쇄 기능 연동',
+        ],
+      },
+      {
+        name: '이천선수촌 숙소배정 시스템 개발',
+        period: '2021.04 - 2021.06',
+        details: [
+          '날짜·객실·침대 기반의 장기 숙박 예약 현황 그리드 UI 개발',
+          '기간 및 침대별 다중 선택을 통한 유연한 숙소 배정 기능 구현',
+          '예약 불가 구간을 고려한 숙박 기간 분할 및 복수 침대 배정 지원',
+        ],
+      },
+    ],
+  },
+  {
+    company: '(주)위드라인',
+    period: '2020.03 - 2021.04 (1년 2개월)',
+    role: '정규직 프론트엔드 개발 주임',
+    projects: [
+      {
+        name: '스포츠다이어리 앱 - 대한유도회 실시간 경기영상 조회 기능 추가',
+        period: '2021.03 - 2021.03',
+        details: [
+          'YouTube API를 활용한 실시간 경기 영상 스트리밍 연동',
+          '경기 진행 시간과 영상 재생 시간 간의 차이를 초 단위로 동기화하는 기능 구현',
+        ],
+      },
+      {
+        name: '한체대 경기력 향상 통합관리 시스템 개발',
+        period: '2020.08 - 2021.03',
+        details: [
+          '종목별 훈련 일정, 식단 등 통합 관리 시스템의 다수 업무 화면 개발',
+          '다양한 관리 기능과 데이터 구조에 맞춘 UI 및 사용자 인터페이스 구현',
+          '주요 관리 정보를 모바일 환경에서도 조회할 수 있는 반응형 모바일 사이트 개발',
+        ],
+      },
+    ],
+  },
 ]
 
 const PROJECTS = [
@@ -147,7 +200,7 @@ const ENGINEERING_ARTICLES = [
 function NavBar({ activeSection, onNavClick }) {
   return (
     <nav className="nav-bar">
-      <div className="brand">KIM CHANSOO</div>
+      <div className="brand">포트폴리오</div>
       <ul className="nav-links">
         {NAV_ITEMS.map((item) => {
           const key = item.href.replace('#', '')
@@ -193,36 +246,35 @@ function Home() {
           <div>
             <h1 className="hero-name">KIM CHANSOO</h1>
             <div className="hero-role">
-              FRONTEND DEVELOPER · PRODUCT ENGINEER
+              프론트엔드 개발자 · 프로덕트 엔지니어
             </div>
             <h2 className="hero-tagline">
-              Building products. Making them last.
+              제품을 만들고, 오래 지속되게 합니다.
             </h2>
             <p className="hero-desc">
               아이디어를 실제 제품으로 구현하고, 지속적으로 관리할 수 있는 소프트웨어를 만듭니다.
             </p>
             <div className="hero-cta">
-              <a href="#works" className="btn">
-                Explore Projects
+              <a href="#works-home" className="btn">
+                프로젝트 보기
               </a>
-              <a href="#" className="btn btn-external">
-                Resume
+              <a href="#experience-home" className="btn btn-external">
+                경력 보기
               </a>
             </div>
             <div className="hero-meta">
-              <span>BASED IN SOUTH KOREA</span>
-              <span>AVAILABLE FOR OPPORTUNITIES</span>
+              <span>대한민국 기반</span>
+              <span>협업 및 채용 제안 환영</span>
             </div>
           </div>
         </div>
-
         <Divider />
 
         {/* About */}
         <section id="about-home" style={{ padding: 'var(--space-24) 0' }}>
           <div className="section-header">
             <span className="section-eyebrow">About</span>
-            <h2 className="section-title">About Me</h2>
+            <h2 className="section-title">소개</h2>
             <p className="section-desc">
               사용자 경험을 중심으로 제품을 설계하고, 간결하고 유지보수하기 쉬운 소프트웨어를 만드는 데 관심이 있습니다.
             </p>
@@ -236,23 +288,23 @@ function Home() {
               </p>
 
               <h3 style={{ fontSize: '1rem', fontWeight: '600', color: 'var(--text)', margin: 'var(--space-12) 0 var(--space-4)' }}>
-                Development Philosophy
+                개발 철학
               </h3>
               <div className="philosophy-list">
-                <div className="philosophy-item"><strong>User-centered</strong> — 사용자 경험을 중심으로 제품을 설계합니다.</div>
-                <div className="philosophy-item"><strong>Simplicity</strong> — 간결하고 유지보수하기 쉬운 소프트웨어를 만듭니다.</div>
-                <div className="philosophy-item"><strong>Maintainability</strong> — 변경하기 쉬운 구조를 지향합니다.</div>
-                <div className="philosophy-item"><strong>Ownership</strong> — AI 생성 코드를 포함해 결과물에 책임을 집니다.</div>
+                <div className="philosophy-item"><strong>사용자 중심</strong> — 사용자 경험을 중심으로 제품을 설계합니다.</div>
+                <div className="philosophy-item"><strong>단순함</strong> — 간결하고 유지보수하기 쉬운 소프트웨어를 만듭니다.</div>
+                <div className="philosophy-item"><strong>유지보수성</strong> — 변경하기 쉬운 구조를 지향합니다.</div>
+                <div className="philosophy-item"><strong>오너십</strong> — AI 생성 코드를 포함해 결과물에 책임을 집니다.</div>
               </div>
             </div>
 
             <div className="stack-group">
               <h3 style={{ fontSize: '1rem', fontWeight: '600', color: 'var(--text)', marginBottom: 'var(--space-4)' }}>
-                Tech Stack
+                기술 스택
               </h3>
               <div className="stack-list">
                 <div className="stack-item">
-                  <strong>FRONTEND</strong>
+                  <strong>프론트엔드</strong>
                   <div className="stack-tags">
                     <span className="stack-tag">React</span>
                     <span className="stack-tag">Next.js</span>
@@ -261,7 +313,7 @@ function Home() {
                   </div>
                 </div>
                 <div className="stack-item">
-                  <strong>BACKEND &amp; INFRASTRUCTURE</strong>
+                  <strong>백엔드 & 인프라</strong>
                   <div className="stack-tags">
                     <span className="stack-tag">Node.js</span>
                     <span className="stack-tag">Database</span>
@@ -276,11 +328,42 @@ function Home() {
 
         <Divider />
 
-        {/* Works */}
+        {/* Experience */}
+        <section id="experience-home" style={{ padding: 'var(--space-24) 0' }}>
+          <div className="section-header">
+            <span className="section-eyebrow">Experience</span>
+            <h2 className="section-title">경력</h2>
+            <p className="section-desc">
+              2020년부터 프론트엔드 개발자로 근무하며 다양한 도메인의 서비스 개발을 주도했습니다.
+            </p>
+          </div>
+
+          {EXPERIENCE.map((exp) => (
+            <div key={exp.company} className="experience-item" style={{ marginBottom: 'var(--space-16)' }}>
+              <div className="experience-header" style={{ marginBottom: 'var(--space-4)' }}>
+                <span className="badge" style={{ fontSize: '0.875rem', marginBottom: 'var(--space-2)' }}>{exp.period}</span>
+                <div style={{ display: 'flex', alignItems: 'baseline', gap: 'var(--space-4)', flexWrap: 'wrap' }}>
+                  <h3 className="experience-company" style={{ fontSize: '1.125rem', fontWeight: '600', color: 'var(--text)' }}>{exp.company}</h3>
+                  <span className="experience-role" style={{ fontSize: '0.9375rem', color: 'var(--text-secondary)' }}>{exp.role}</span>
+                </div>
+              </div>
+              <ul className="experience-project-list" style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 'var(--space-2)' }}>
+                {exp.projects.map((proj, idx) => (
+                  <li key={idx} style={{ fontSize: '0.9375rem', color: 'var(--text-secondary)', display: 'flex', alignItems: 'baseline', gap: 'var(--space-3)' }}>
+                    <span style={{ fontSize: '0.8125rem', fontWeight: '500', color: 'var(--text-muted)', whiteSpace: 'nowrap' }}>{proj.period}</span>
+                    <span style={{ color: 'var(--text)' }}>{proj.name}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </section>
+
+        <Divider />
         <section id="works-home" style={{ padding: 'var(--space-24) 0' }}>
           <div className="projects-header">
             <div>
-              <span className="section-eyebrow">Selected Projects</span>
+              <span className="section-eyebrow">Works</span>
               <h2 className="section-title" style={{ marginBottom: 0 }}>
                 2020 — 2026
               </h2>
@@ -304,7 +387,7 @@ function Home() {
                 </div>
                 <div className="project-actions">
                   <a href={project.caseStudy} className="btn btn-external">
-                    View Case Study
+                    상세 보기
                   </a>
                 </div>
               </div>
@@ -322,7 +405,7 @@ function Home() {
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 'var(--space-12)' }}>
             <span className="section-eyebrow">Engineering</span>
             <a href="#engineering" style={{ fontSize: '0.875rem', fontWeight: '500', color: 'var(--accent)' }}>
-              View all →
+              전체 보기 →
             </a>
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 'var(--space-8)' }}>
@@ -341,7 +424,7 @@ function Home() {
                   <span>{article.readTime}</span>
                 </div>
                 <a href="#engineering" style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--space-2)', fontSize: '0.875rem', fontWeight: '500', color: 'var(--accent)', marginTop: 'var(--space-3)' }}>
-                  Read article →
+                  글 읽기 →
                 </a>
               </div>
             ))}
@@ -354,17 +437,17 @@ function Home() {
         <section id="contact-home" style={{ padding: 'var(--space-24) 0' }}>
           <div className="contact-content">
             <span className="section-eyebrow">Contact</span>
-            <h2 className="section-title">Get in touch</h2>
+            <h2 className="section-title">연락하기</h2>
             <p className="contact-intro">
               새로운 기회와 협업을 언제나 열려 있습니다. 아래 채널로 연락 주세요.
             </p>
             <ul className="contact-list">
               <li className="contact-item">
-                <strong>Email:</strong> <a href="mailto:hello@example.com">hello@example.com</a>
+                <strong>Email:</strong> <a href="mailto:chansoo1280@naver.com">chansoo1280@naver.com</a>
               </li>
               <li className="contact-item">
                 <strong>GitHub:</strong>
-                <ExternalLink href="https://github.com">github.com/kimchansoo ↗</ExternalLink>
+                <ExternalLink href="https://github.com/chansoo1280">github.com/chansoo1280</ExternalLink>
               </li>
             </ul>
           </div>
@@ -417,7 +500,7 @@ function _Engineering() {
                 <div style={{ display: 'flex', gap: 'var(--space-4)', alignItems: 'baseline', fontSize: '0.875rem', color: 'var(--text-secondary)' }}>
                   <span>{article.readTime}</span>
                   {article.link && (
-                    <ExternalLink href={article.link}>External link ↗</ExternalLink>
+                    <ExternalLink href={article.link}>외부 링크 ↗</ExternalLink>
                   )}
                 </div>
               </div>
@@ -462,6 +545,7 @@ function App() {
     // 홈 내 섹션으로 스크롤
     const sectionIdMap = {
       about: 'about-home',
+      experience: 'experience-home',
       works: 'works-home',
       engineering: 'engineering-preview',
       contact: 'contact-home',
@@ -491,7 +575,7 @@ function App() {
 
   // 홈 내 스크롤 위치에 따라 active 섹션 업데이트
   useEffect(() => {
-    const sectionIds = ['about-home', 'works-home', 'engineering-preview', 'contact-home'];
+    const sectionIds = ['about-home', 'experience-home', 'works-home', 'engineering-preview', 'contact-home'];
 
     const sections = sectionIds.map((id) => {
       const el = document.getElementById(id);
@@ -500,12 +584,25 @@ function App() {
 
     const handleScroll = () => {
       const scrollY = window.scrollY + window.innerHeight * 0.2; // 뷰포트 상단 20% 기준
+      
+      // 페이지 맨 아래 도달 시 마지막 섹션 강제 활성화 (브라우저 호환성 위해 body도 체크)
+      const scrollHeight = Math.max(
+        document.documentElement.scrollHeight,
+        document.body.scrollHeight
+      );
+      const isAtBottom = window.scrollY + window.innerHeight >= scrollHeight - 10;
+      
       let active = 'home';
       sections.forEach((s) => {
         if (scrollY >= s.top) {
           active = s.id.replace('-home', '').replace('-preview', '');
         }
       });
+      
+      if (isAtBottom) {
+        active = 'contact';
+      }
+      
       setActiveSection(active);
     };
 
