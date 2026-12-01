@@ -217,21 +217,29 @@ export default function Home() {
     return () => window.removeEventListener('hashchange', handleHashChange)
   }, [])
 
-    // Sequential word animations on scroll into view
-        useEffect(() => {
-          const animatedElements = Array.from(document.querySelectorAll('.highlight-word, .underline-word'))
-          if (animatedElements.length === 0) return
+  // Sequential word animations on scroll into view
+  useEffect(() => {
+    const animatedElements = Array.from(document.querySelectorAll('.highlight-word, .underline-word'))
+    if (animatedElements.length === 0) return
 
-          let animationTimeouts = []
-          let triggered = false
+    let animationTimeouts = []
+    let triggered = false
 
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting && !triggered) {
-              triggered = true
-              observer.disconnect()
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && !triggered) {
+            triggered = true
+            observer.disconnect()
+
+            if (prefersReducedMotion) {
+              // 축약 모드: 즉시 표시 (애니메이션 없음)
+              animatedElements.forEach((el) => {
+                el.classList.add('visible')
+              })
+            } else {
               // Trigger animations sequentially
               animatedElements.forEach((el, index) => {
                 const delay = index * 800 // 800ms per animation
@@ -241,21 +249,22 @@ export default function Home() {
                 animationTimeouts.push(timeout)
               })
             }
-          })
-        },
-        { threshold: 0.5, rootMargin: '0px 0px -10% 0px' }
-      )
+          }
+        })
+      },
+      { threshold: 0.5, rootMargin: '0px 0px -10% 0px' }
+    )
 
-      // Observe only the first element to trigger the sequence
-      observer.observe(animatedElements[0])
+    // Observe only the first element to trigger the sequence
+    observer.observe(animatedElements[0])
 
-      return () => {
-        observer.disconnect()
-        animationTimeouts.forEach((t) => clearTimeout(t))
-      }
-    }, [])
+    return () => {
+      observer.disconnect()
+      animationTimeouts.forEach((t) => clearTimeout(t))
+    }
+  }, [])
 
-    // 홈 내 스크롤 위치에 따라 active 섹션 업데이트
+  // 홈 내 스크롤 위치에 따라 active 섹션 업데이트
   useEffect(() => {
     const sectionIds = ['about-home', 'experience-home', 'works-home', 'engineering-preview', 'contact-home']
 
@@ -299,9 +308,10 @@ export default function Home() {
       <header>
         <NavBar activeSection={activeSection} onNavClick={handleNavClick} />
       </header>
-      <section id="home" className="section hero">
+
+      {/* Hero 섹션 */}
+      <section id="home" className="hero">
         <div className="container">
-          {/* Hero */}
           <div className="hero-inner">
             <div>
               <h1 className="hero-name">KIM CHANSOO</h1>
@@ -309,11 +319,11 @@ export default function Home() {
                 프론트엔드 개발자 · 프로덕트 엔지니어
               </div>
               <h2 className="hero-tagline">
-                                                                                                                  <span className="highlight-word" data-text="문제">문제</span>를 <span className="underline-word">이해</span>하고, <span className="highlight-word" data-text="끝">끝</span>까지 <span className="underline-word">해결</span>합니다.
-                                                                                                                </h2>
-                            <p className="hero-desc">
-                              무엇을 만들어야 하는지 고민하고, 실제 사용 가능한 결과물로 완성하는 개발자입니다.
-                            </p>
+                <span className="highlight-word" data-text="문제">문제</span>를 <span className="underline-word">이해</span>하고, <span className="highlight-word" data-text="끝">끝</span>까지 <span className="underline-word">해결</span>합니다.
+              </h2>
+              <p className="hero-desc">
+                무엇을 만들어야 하는지 고민하고, 실제 사용 가능한 결과물로 완성하는 개발자입니다.
+              </p>
               <div className="hero-cta">
                 <a href="#works-home" className="btn" onClick={(e) => { e.preventDefault(); handleNavClick('works') }}>
                   프로젝트 보기
@@ -328,176 +338,177 @@ export default function Home() {
               </div>
             </div>
           </div>
-          <Divider />
+        </div>
+      </section>
 
-                    {/* About */}
-                                        <section id="about-home" style={{ padding: 'var(--space-24) 0' }}>
-                                          <div className="section-header">
-                                            <span className="section-eyebrow">About</span>
-                                            <h2 className="section-title">소개</h2>
-                                            <p className="section-desc">
-                                              사용자 경험을 중심으로 제품을 설계하고, 간결하고 유지보수하기 쉬운 소프트웨어를 만드는 데 관심이 있습니다.
-                                            </p>
-                                          </div>
+      <Divider />
 
-                                          <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-16)' }}>
-                                                                                      <div>
-                                                                                        <h3 style={{ fontSize: '1rem', fontWeight: '600', color: 'var(--text)', margin: '0 0 var(--space-4)' }}>
-                                                                                          개발 철학
-                                                                                        </h3>
-                                              <div className="philosophy-list">
-                                                <div className="philosophy-item"><strong>사용자 중심</strong> — 사용자 경험을 중심으로 제품을 설계합니다.</div>
-                                                <div className="philosophy-item"><strong>단순함</strong> — 간결하고 유지보수하기 쉬운 소프트웨어를 만듭니다.</div>
-                                                <div className="philosophy-item"><strong>유지보수성</strong> — 변경하기 쉬운 구조를 지향합니다.</div>
-                                                <div className="philosophy-item"><strong>오너십</strong> — AI 생성 코드를 포함해 결과물에 책임을 집니다.</div>
-                                              </div>
-                                            </div>
+      {/* About */}
+      <section id="about-home" className="section-padding">
+        <div className="section-header">
+          <span className="section-eyebrow">About</span>
+          <h2 className="section-title">소개</h2>
+          <p className="section-desc">
+            사용자 경험을 중심으로 제품을 설계하고, 간결하고 유지보수하기 쉬운 소프트웨어를 만드는 데 관심이 있습니다.
+          </p>
+        </div>
 
-                                            <div className="stack-group">
-                                              <h3 style={{ fontSize: '1rem', fontWeight: '600', color: 'var(--text)', marginBottom: 'var(--space-4)' }}>
-                                                기술 스택
-                                              </h3>
-                                              <div className="stack-list">
-                                                <div className="stack-item">
-                                                  <strong>프론트엔드</strong>
-                                                  <div className="stack-tags">
-                                                    <span className="stack-tag">React</span>
-                                                    <span className="stack-tag">Next.js</span>
-                                                    <span className="stack-tag">TypeScript</span>
-                                                    <span className="stack-tag">Tailwind</span>
-                                                  </div>
-                                                </div>
-                                                <div className="stack-item">
-                                                  <strong>백엔드 & 인프라</strong>
-                                                  <div className="stack-tags">
-                                                    <span className="stack-tag">Node.js</span>
-                                                    <span className="stack-tag">Database</span>
-                                                    <span className="stack-tag">Docker</span>
-                                                    <span className="stack-tag">AWS</span>
-                                                  </div>
-                                                </div>
-                                              </div>
-                                            </div>
-                                          </div>
-                                        </section>
-
-                    <Divider />
-
-                    {/* Experience */}
-          <section id="experience-home" style={{ padding: 'var(--space-24) 0' }}>
-            <div className="section-header">
-              <span className="section-eyebrow">Experience</span>
-              <h2 className="section-title">경력</h2>
-              <p className="section-desc">
-                2020년부터 프론트엔드 개발자로 근무하며 다양한 도메인의 서비스 개발을 주도했습니다.
-              </p>
+        <div className="flex-column-gap-16">
+          <div>
+            <h3 className="font-size-1 font-weight-600 color-text margin-bottom-4">
+              개발 철학
+            </h3>
+            <div className="philosophy-list">
+              <div className="philosophy-item"><strong>사용자 중심</strong> — 사용자 경험을 중심으로 제품을 설계합니다.</div>
+              <div className="philosophy-item"><strong>단순함</strong> — 간결하고 유지보수하기 쉬운 소프트웨어를 만듭니다.</div>
+              <div className="philosophy-item"><strong>유지보수성</strong> — 변경하기 쉬운 구조를 지향합니다.</div>
+              <div className="philosophy-item"><strong>오너십</strong> — AI 생성 코드를 포함해 결과물에 책임을 집니다.</div>
             </div>
+          </div>
 
-            {EXPERIENCE.map((exp) => (
-              <div key={exp.company} className="experience-item" style={{ marginBottom: 'var(--space-16)' }}>
-                <div className="experience-header" style={{ marginBottom: 'var(--space-4)' }}>
-                  <span className="badge" style={{ fontSize: '0.875rem', marginBottom: 'var(--space-2)' }}>{exp.period}</span>
-                  <div style={{ display: 'flex', alignItems: 'baseline', gap: 'var(--space-4)', flexWrap: 'wrap' }}>
-                    <h3 className="experience-company" style={{ fontSize: '1.125rem', fontWeight: '600', color: 'var(--text)' }}>{exp.company}</h3>
-                    <span className="experience-role" style={{ fontSize: '0.9375rem', color: 'var(--text-secondary)' }}>{exp.role}</span>
-                  </div>
-                </div>
-                <ul className="experience-project-list" style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 'var(--space-2)' }}>
-                  {exp.projects.map((proj, idx) => (
-                    <li key={idx} style={{ fontSize: '0.9375rem', color: 'var(--text-secondary)', display: 'flex', alignItems: 'baseline', gap: 'var(--space-3)' }}>
-                      <span className="period" style={{ fontSize: '0.8125rem', fontWeight: '500', color: 'var(--text-muted)', whiteSpace: 'nowrap' }}>{proj.period}</span>
-                      <span style={{ color: 'var(--text)' }}>{proj.name}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </section>
-
-          <Divider />
-          <section id="works-home" style={{ padding: 'var(--space-24) 0' }}>
-            <div className="projects-header">
-              <div>
-                <span className="section-eyebrow">Works</span>
-                <h2 className="section-title" style={{ marginBottom: 0 }}>
-                                  개인 프로젝트
-                                </h2>
-              </div>
-              <span className="projects-range">{PROJECTS.length} projects</span>
-            </div>
-
-            <Divider />
-
-            {PROJECTS.map((project) => (
-              <div key={project.number} className="project-item">
-                <div className="project-meta">
-                  <span className="project-number">{project.number}</span>
-                  <span className="project-status">{project.status}</span>
-                  <span className="badge">{project.year}</span>
-                  <h3 className="project-title">{project.title}</h3>
-                  <p className="project-desc">{project.desc}</p>
-                  <div className="project-tech">
-                    {project.tech.map((t) => (
-                      <span key={t} className="tech-chip">{t}</span>
-                    ))}
-                  </div>
-                  <div className="project-actions">
-                    <a href={project.caseStudy} className="btn btn-external">
-                      상세 보기
-                    </a>
-                  </div>
-                </div>
-                <div className="project-preview">
-                  <div className="project-preview-placeholder">{project.preview}</div>
+          <div className="stack-group">
+            <h3 className="font-size-1 font-weight-600 color-text margin-bottom-4">
+              기술 스택
+            </h3>
+            <div className="stack-list">
+              <div className="stack-item">
+                <strong>프론트엔드</strong>
+                <div className="stack-tags">
+                  <span className="stack-tag">React</span>
+                  <span className="stack-tag">Next.js</span>
+                  <span className="stack-tag">TypeScript</span>
+                  <span className="stack-tag">Tailwind</span>
                 </div>
               </div>
-            ))}
-          </section>
-
-          <Divider />
-
-          {/* Engineering preview (3 items only) */}
-          <section id="engineering-preview" style={{ padding: 'var(--space-24) 0' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 'var(--space-12)' }}>
-              <span className="section-eyebrow">Engineering</span>
-              <a href="#engineering" style={{ fontSize: '0.875rem', fontWeight: '500', color: 'var(--accent)' }}>
-                전체 보기 →
-              </a>
-            </div>
-            <div className="eng-grid">
-              {ENGINEERING_ARTICLES.slice(0, 3).map((article) => (
-                <div key={article.number} className="eng-card">
-                  <span className="eng-category">{article.category}</span>
-                  <h3>{article.title}</h3>
-                  <p>{article.desc}</p>
-                  <span className="read-time">{article.readTime}</span>
-                  <a href="#engineering" className="read-link">글 읽기 →</a>
+              <div className="stack-item">
+                <strong>백엔드 & 인프라</strong>
+                <div className="stack-tags">
+                  <span className="stack-tag">Node.js</span>
+                  <span className="stack-tag">Database</span>
+                  <span className="stack-tag">Docker</span>
+                  <span className="stack-tag">AWS</span>
                 </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <Divider />
+
+      {/* Experience */}
+      <section id="experience-home" className="section-padding">
+        <div className="section-header">
+          <span className="section-eyebrow">Experience</span>
+          <h2 className="section-title">경력</h2>
+          <p className="section-desc">
+            2020년부터 프론트엔드 개발자로 근무하며 다양한 도메인의 서비스 개발을 주도했습니다.
+          </p>
+        </div>
+
+        {EXPERIENCE.map((exp) => (
+          <div key={exp.company} className="experience-item margin-bottom-16">
+            <div className="experience-header margin-bottom-4">
+              <span className="badge font-size-0-875 margin-bottom-2">{exp.period}</span>
+              <div className="flex-baseline-gap-4-wrap">
+                <h3 className="experience-company font-size-1-125 font-weight-600 color-text">{exp.company}</h3>
+                <span className="experience-role font-size-0-9375 color-text-secondary">{exp.role}</span>
+              </div>
+            </div>
+            <ul className="experience-project-list flex-column-gap-2">
+              {exp.projects.map((proj, idx) => (
+                <li key={idx} className="font-size-0-9375 color-text-secondary flex-baseline-gap-3">
+                  <span className="period font-size-0-8125 font-weight-500 color-text-muted white-space-nowrap">{proj.period}</span>
+                  <span className="color-text">{proj.name}</span>
+                </li>
               ))}
-            </div>
-          </section>
+            </ul>
+          </div>
+        ))}
+      </section>
 
-          <Divider />
+      <Divider />
+      <section id="works-home" className="section-padding">
+        <div className="projects-header">
+          <div>
+            <span className="section-eyebrow">Works</span>
+            <h2 className="section-title margin-bottom-0">
+              개인 프로젝트
+            </h2>
+          </div>
+          <span className="projects-range">{PROJECTS.length} projects</span>
+        </div>
 
-          {/* Contact */}
-          <section id="contact-home" style={{ padding: 'var(--space-24) 0' }}>
-            <div className="contact-content">
-              <span className="section-eyebrow">Contact</span>
-              <h2 className="section-title">연락하기</h2>
-              <p className="contact-intro">
-                              함께 성장할 팀을 찾고 있습니다. 아래 채널로 연락 주세요.
-                            </p>
-              <ul className="contact-list">
-                <li className="contact-item">
-                  <strong>Email:</strong> <a href="mailto:chansoo1280@naver.com">chansoo1280@naver.com</a>
-                </li>
-                <li className="contact-item">
-                  <strong>GitHub:</strong>
-                  <ExternalLink href="https://github.com/chansoo1280">github.com/chansoo1280</ExternalLink>
-                </li>
-              </ul>
+        <Divider />
+
+        {PROJECTS.map((project) => (
+          <div key={project.number} className="project-item">
+            <div className="project-meta">
+              <span className="project-number">{project.number}</span>
+              <span className="project-status">{project.status}</span>
+              <span className="badge">{project.year}</span>
+              <h3 className="project-title">{project.title}</h3>
+              <p className="project-desc">{project.desc}</p>
+              <div className="project-tech">
+                {project.tech.map((t) => (
+                  <span key={t} className="tech-chip">{t}</span>
+                ))}
+              </div>
+              <div className="project-actions">
+                <a href={project.caseStudy} className="btn btn-external">
+                  프로젝트 상세 보기
+                </a>
+              </div>
             </div>
-          </section>
+            <div className="project-preview">
+              <div className="project-preview-placeholder">{project.preview}</div>
+            </div>
+          </div>
+        ))}
+      </section>
+
+      <Divider />
+
+      {/* Engineering preview (3 items only) */}
+      <section id="engineering-preview" className="section-padding">
+        <div className="flex-space-between-baseline-mb-12">
+          <span className="section-eyebrow">Engineering</span>
+          <a href="#engineering" className="font-size-0-875 font-weight-500 color-accent">
+            전체 보기 →
+          </a>
+        </div>
+        <div className="eng-grid">
+          {ENGINEERING_ARTICLES.slice(0, 3).map((article) => (
+            <div key={article.number} className="eng-card">
+              <span className="eng-category">{article.category}</span>
+              <h3>{article.title}</h3>
+              <p>{article.desc}</p>
+              <span className="read-time">{article.readTime}</span>
+              <a href="#engineering" className="read-link">엔지니어링 글 읽기 →</a>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <Divider />
+
+      {/* Contact */}
+      <section id="contact-home" className="section-padding">
+        <div className="contact-content">
+          <span className="section-eyebrow">Contact</span>
+          <h2 className="section-title">연락하기</h2>
+          <p className="contact-intro">
+            함께 성장할 팀을 찾고 있습니다. 아래 채널로 연락 주세요.
+          </p>
+          <ul className="contact-list">
+            <li className="contact-item">
+              <strong>Email:</strong> <a href="mailto:chansoo1280@naver.com">chansoo1280@naver.com</a>
+            </li>
+            <li className="contact-item">
+              <strong>GitHub:</strong>
+              <ExternalLink href="https://github.com/chansoo1280">github.com/chansoo1280</ExternalLink>
+            </li>
+          </ul>
         </div>
       </section>
 

@@ -166,10 +166,38 @@ header {
   transition: color 0.2s, border-color 0.2s;
 }
 
-.nav-links a:hover,
+@media (hover: hover) {
+  .nav-links a:hover {
+    color: var(--text);
+    border-bottom-color: var(--accent);
+  }
+}
+
 .nav-links a.active {
   color: var(--text);
   border-bottom-color: var(--accent);
+}
+
+.nav-links a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Skip to content */
+.skip-to-content {
+  position: absolute;
+  top: -10000px;
+  left: 0;
+  background: var(--accent);
+  color: var(--text-inverse);
+  padding: var(--space-2) var(--space-4);
+  z-index: 100;
+  text-decoration: underline;
+}
+
+.skip-to-content:focus {
+  top: var(--space-2);
+  left: var(--space-2);
 }
 
 /* Buttons */
@@ -190,10 +218,12 @@ header {
   transition: border-color 0.2s, color 0.2s;
 }
 
-.btn:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-  text-decoration: none;
+@media (hover: hover) {
+  .btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    text-decoration: none;
+  }
 }
 
 .btn:focus-visible {
@@ -224,6 +254,7 @@ header {
 .hero {
   padding: var(--space-32) 0 var(--space-40);
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   align-items: center;
 }
@@ -262,66 +293,69 @@ header {
 }
 
 /* Highlight Animation - Real highlighter effect with text color change */
-.highlight-word {
-  position: relative;
-  display: inline-block;
-  background-image: linear-gradient(120deg, var(--accent) 0%, #818cf8 100%);
-  background-repeat: no-repeat;
-  background-position: 0 0.15em;
-  background-size: 0% 1.1em;
-  transition: background-size 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-  padding: 0 0.1em;
-}
+/* prefers-reduced-motion: no-preference일 때만 애니메이션 동작 */
+@media (prefers-reduced-motion: no-preference) {
+  .highlight-word {
+    position: relative;
+    display: inline-block;
+    background-image: linear-gradient(120deg, var(--accent) 0%, #818cf8 100%);
+    background-repeat: no-repeat;
+    background-position: 0 0.15em;
+    background-size: 0% 1.1em;
+    transition: background-size 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    padding: 0 0.1em;
+  }
 
-.highlight-word::before {
-  content: attr(data-text);
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  color: var(--text-inverse);
-  white-space: nowrap;
-  overflow: hidden;
-  width: 0%;
-  transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-  /* 완벽한 정렬을 위한 폰트 상속 */
-  font: inherit;
-  line-height: inherit;
-  letter-spacing: inherit;
-  /* 박스 모델 통일 */
-  box-sizing: border-box;
-  padding: inherit;
-}
+  .highlight-word::before {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    color: var(--text-inverse);
+    white-space: nowrap;
+    overflow: hidden;
+    width: 0%;
+    transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    /* 완벽한 정렬을 위한 폰트 상속 */
+    font: inherit;
+    line-height: inherit;
+    letter-spacing: inherit;
+    /* 박스 모델 통일 */
+    box-sizing: border-box;
+    padding: inherit;
+  }
 
-.highlight-word.visible {
-  background-size: 100% 1.1em;
-}
+  .highlight-word.visible {
+    background-size: 100% 1.1em;
+  }
 
-.highlight-word.visible::before {
-  width: 100%;
-}
+  .highlight-word.visible::before {
+    width: 100%;
+  }
 
-/* Underline Animation */
-.underline-word {
-  position: relative;
-  display: inline-block;
-}
+  /* Underline Animation */
+  .underline-word {
+    position: relative;
+    display: inline-block;
+  }
 
-.underline-word::after {
-  content: '';
-  position: absolute;
-  bottom: 0.05em;
-  left: 0;
-  width: 0%;
-  height: 4px;
-  background: linear-gradient(90deg, var(--accent) 0%, #818cf8 100%);
-  border-top-right-radius: 4px;
-  transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-}
+  .underline-word::after {
+    content: '';
+    position: absolute;
+    bottom: 0.05em;
+    left: 0;
+    width: 0%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--accent) 0%, #818cf8 100%);
+    border-top-right-radius: 4px;
+    transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
 
-.underline-word.visible::after {
-  width: 100%;
+  .underline-word.visible::after {
+    width: 100%;
+  }
 }
 
 .hero-desc {
@@ -574,9 +608,11 @@ header {
   transition: box-shadow 0.2s, border-color 0.2s;
 }
 
-.eng-card:hover {
-  box-shadow: var(--shadow);
-  border-color: var(--border-strong);
+@media (hover: hover) {
+  .eng-card:hover {
+    box-shadow: var(--shadow);
+    border-color: var(--border-strong);
+  }
 }
 
 .eng-category {
@@ -664,6 +700,104 @@ header {
   text-decoration: underline;
 }
 
+/* Utility classes for replacing inline styles */
+.section-padding {
+  padding: var(--space-24) var(--space-6);
+}
+
+.flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.flex-column-gap-16 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.flex-baseline-gap-4-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.flex-column-gap-2 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.flex-baseline-gap-3 {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+}
+
+.font-size-0-8125 {
+  font-size: 0.8125rem;
+}
+
+.font-weight-500 {
+  font-weight: 500;
+}
+
+.color-text-muted {
+  color: var(--text-muted);
+}
+
+.white-space-nowrap {
+  white-space: nowrap;
+}
+
+.margin-bottom-4 {
+  margin-bottom: var(--space-4);
+}
+
+.margin-bottom-2 {
+  margin-bottom: var(--space-2);
+}
+
+.margin-bottom-16 {
+  margin-bottom: var(--space-16);
+}
+
+.margin-bottom-0 {
+  margin-bottom: 0;
+}
+
+.color-text {
+  color: var(--text);
+}
+
+.font-size-0-875 {
+  font-size: 0.875rem;
+}
+
+.font-size-0-9375 {
+  font-size: 0.9375rem;
+}
+
+.font-size-1-125 {
+  font-size: 1.125rem;
+}
+
+.font-weight-600 {
+  font-weight: 600;
+}
+
+.color-accent {
+  color: var(--accent);
+}
+
+.flex-space-between-baseline-mb-12 {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: var(--space-12);
+}
+
 /* Footer */
 .footer {
   border-top: 1px solid var(--border);
@@ -704,7 +838,7 @@ header {
   }
 
   .eng-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .hero-cta {
