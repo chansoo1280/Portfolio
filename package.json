@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "lint": "next lint",
+    "lint": "oxlint",
     "preview": "npx serve out"
   },
   "dependencies": {
@@ -15,9 +15,10 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@types/react": "^19.3.0",
-    "@types/react-dom": "^19.3.0",
-    "eslint": "^10.6.0",
-    "eslint-config-next": "^16.4.6"
-  }
+      "@types/react": "^19.3.0",
+      "@types/react-dom": "^19.3.0",
+      "eslint": "^10.6.0",
+      "eslint-config-next": "^16.4.6",
+      "oxlint": "^1.94.0"
+    }
 }

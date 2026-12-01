@@ -1,7 +1,6 @@
 "use client"
 
 import { useState, useEffect } from 'react'
-import Link from 'next/link'
 
 const NAV_ITEMS = [
   { href: '#home', label: 'Home' },
@@ -141,27 +140,29 @@ const ENGINEERING_ARTICLES = [
   },
 ]
 
-function NavBar({ activeSection }) {
+function NavBar({ activeSection, onNavClick }) {
   return (
     <nav className="nav-bar">
-      <div className="container">
-        <div className="brand">포트폴리오</div>
-        <ul className="nav-links">
-          {NAV_ITEMS.map((item) => {
-            const key = item.href.replace('#', '')
-            return (
-              <li key={item.href}>
-                <a
-                  href={item.href}
-                  className={activeSection === key ? 'active' : ''}
-                >
-                  {item.label}
-                </a>
-              </li>
-            )
-          })}
-        </ul>
-      </div>
+      <div className="brand">포트폴리오</div>
+      <ul className="nav-links">
+        {NAV_ITEMS.map((item) => {
+          const key = item.href.replace('#', '')
+          return (
+            <li key={item.href}>
+              <a
+                href={item.href}
+                onClick={(e) => {
+                  e.preventDefault()
+                  onNavClick(key)
+                }}
+                className={activeSection === key ? 'active' : ''}
+              >
+                {item.label}
+              </a>
+            </li>
+          )
+        })}
+      </ul>
     </nav>
   )
 }
@@ -191,15 +192,30 @@ export default function Home() {
   }
 
   const handleNavClick = (key) => {
+    setActiveSection('home')
+
     const targetId = sectionIdMap[key]
     if (targetId) {
       const el = document.getElementById(targetId)
       if (el) {
         el.scrollIntoView({ behavior: 'smooth' })
       }
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' })
     }
-    setActiveSection(key)
   }
+
+  // Hash change from direct URL navigation
+  useEffect(() => {
+    const handleHashChange = () => {
+      const hash = window.location.hash.replace('#', '')
+      if (hash && NAV_ITEMS.some((i) => i.href.replace('#', '') === hash)) {
+        setActiveSection(hash)
+      }
+    }
+    window.addEventListener('hashchange', handleHashChange)
+    return () => window.removeEventListener('hashchange', handleHashChange)
+  }, [])
 
   // 홈 내 스크롤 위치에 따라 active 섹션 업데이트
   useEffect(() => {
@@ -242,7 +258,9 @@ export default function Home() {
 
   return (
     <>
-      <NavBar activeSection={activeSection} onNavClick={handleNavClick} />
+      <header>
+        <NavBar activeSection={activeSection} onNavClick={handleNavClick} />
+      </header>
       <section id="home" className="section hero">
         <div className="container">
           {/* Hero */}
@@ -354,7 +372,7 @@ export default function Home() {
                 <ul className="experience-project-list" style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 'var(--space-2)' }}>
                   {exp.projects.map((proj, idx) => (
                     <li key={idx} style={{ fontSize: '0.9375rem', color: 'var(--text-secondary)', display: 'flex', alignItems: 'baseline', gap: 'var(--space-3)' }}>
-                      <span style={{ fontSize: '0.8125rem', fontWeight: '500', color: 'var(--text-muted)', whiteSpace: 'nowrap' }}>{proj.period}</span>
+                      <span className="period" style={{ fontSize: '0.8125rem', fontWeight: '500', color: 'var(--text-muted)', whiteSpace: 'nowrap' }}>{proj.period}</span>
                       <span style={{ color: 'var(--text)' }}>{proj.name}</span>
                     </li>
                   ))}
@@ -380,7 +398,8 @@ export default function Home() {
             {PROJECTS.map((project) => (
               <div key={project.number} className="project-item">
                 <div className="project-meta">
-                  <span className="project-number">{project.number} / {project.status}</span>
+                  <span className="project-number">{project.number}</span>
+                  <span className="project-status">{project.status}</span>
                   <span className="badge">{project.year}</span>
                   <h3 className="project-title">{project.title}</h3>
                   <p className="project-desc">{project.desc}</p>
@@ -412,24 +431,14 @@ export default function Home() {
                 전체 보기 →
               </a>
             </div>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 'var(--space-8)' }}>
+            <div className="eng-grid">
               {ENGINEERING_ARTICLES.slice(0, 3).map((article) => (
-                <div key={article.number} style={{ border: '1px solid var(--border)', padding: 'var(--space-6)', borderRadius: 'var(--radius)' }}>
-                  <span className="eng-category" style={{ display: 'block', fontSize: '0.75rem', fontWeight: '500', color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: 'var(--space-3)' }}>
-                    {article.category}
-                  </span>
-                  <h3 style={{ fontSize: '1.125rem', fontWeight: '600', color: 'var(--text)', marginBottom: 'var(--space-3)', lineHeight: 1.4 }}>
-                    {article.title}
-                  </h3>
-                  <p style={{ fontSize: '0.9375rem', color: 'var(--text-secondary)', lineHeight: 1.6, marginBottom: 'var(--space-4)' }}>
-                    {article.desc}
-                  </p>
-                  <div style={{ display: 'flex', gap: 'var(--space-4)', alignItems: 'baseline', fontSize: '0.875rem', color: 'var(--text-muted)' }}>
-                    <span>{article.readTime}</span>
-                  </div>
-                  <a href="#engineering" style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--space-2)', fontSize: '0.875rem', fontWeight: '500', color: 'var(--accent)', marginTop: 'var(--space-3)' }}>
-                    글 읽기 →
-                  </a>
+                <div key={article.number} className="eng-card">
+                  <span className="eng-category">{article.category}</span>
+                  <h3>{article.title}</h3>
+                  <p>{article.desc}</p>
+                  <span className="read-time">{article.readTime}</span>
+                  <a href="#engineering" className="read-link">글 읽기 →</a>
                 </div>
               ))}
             </div>
@@ -461,7 +470,7 @@ export default function Home() {
 
       <footer className="footer">
         <div className="container">
-          All rights reserved.
+          © 2026 KIM CHANSOO. All rights reserved.
         </div>
       </footer>
     </>
