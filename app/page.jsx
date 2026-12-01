@@ -217,7 +217,45 @@ export default function Home() {
     return () => window.removeEventListener('hashchange', handleHashChange)
   }, [])
 
-  // 홈 내 스크롤 위치에 따라 active 섹션 업데이트
+    // Sequential word animations on scroll into view
+        useEffect(() => {
+          const animatedElements = Array.from(document.querySelectorAll('.highlight-word, .underline-word'))
+          if (animatedElements.length === 0) return
+
+          let animationTimeouts = []
+          let triggered = false
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting && !triggered) {
+              triggered = true
+              observer.disconnect()
+
+              // Trigger animations sequentially
+              animatedElements.forEach((el, index) => {
+                const delay = index * 800 // 800ms per animation
+                const timeout = setTimeout(() => {
+                  el.classList.add('visible')
+                }, delay)
+                animationTimeouts.push(timeout)
+              })
+            }
+          })
+        },
+        { threshold: 0.5, rootMargin: '0px 0px -10% 0px' }
+      )
+
+      // Observe only the first element to trigger the sequence
+      observer.observe(animatedElements[0])
+
+      return () => {
+        observer.disconnect()
+        animationTimeouts.forEach((t) => clearTimeout(t))
+      }
+    }, [])
+
+    // 홈 내 스크롤 위치에 따라 active 섹션 업데이트
   useEffect(() => {
     const sectionIds = ['about-home', 'experience-home', 'works-home', 'engineering-preview', 'contact-home']
 
@@ -271,11 +309,11 @@ export default function Home() {
                 프론트엔드 개발자 · 프로덕트 엔지니어
               </div>
               <h2 className="hero-tagline">
-                제품을 만들고, 오래 지속되게 합니다.
-              </h2>
-              <p className="hero-desc">
-                아이디어를 실제 제품으로 구현하고, 지속적으로 관리할 수 있는 소프트웨어를 만듭니다.
-              </p>
+                                                                                                                  <span className="highlight-word" data-text="문제">문제</span>를 <span className="underline-word">이해</span>하고, <span className="highlight-word" data-text="끝">끝</span>까지 <span className="underline-word">해결</span>합니다.
+                                                                                                                </h2>
+                            <p className="hero-desc">
+                              무엇을 만들어야 하는지 고민하고, 실제 사용 가능한 결과물로 완성하는 개발자입니다.
+                            </p>
               <div className="hero-cta">
                 <a href="#works-home" className="btn" onClick={(e) => { e.preventDefault(); handleNavClick('works') }}>
                   프로젝트 보기
@@ -285,72 +323,67 @@ export default function Home() {
                 </a>
               </div>
               <div className="hero-meta">
-                <span>대한민국 기반</span>
+                <span>대한민국, 서울</span>
                 <span>협업 및 채용 제안 환영</span>
               </div>
             </div>
           </div>
           <Divider />
 
-          {/* About */}
-          <section id="about-home" style={{ padding: 'var(--space-24) 0' }}>
-            <div className="section-header">
-              <span className="section-eyebrow">About</span>
-              <h2 className="section-title">소개</h2>
-              <p className="section-desc">
-                사용자 경험을 중심으로 제품을 설계하고, 간결하고 유지보수하기 쉬운 소프트웨어를 만드는 데 관심이 있습니다.
-              </p>
-            </div>
+                    {/* About */}
+                                        <section id="about-home" style={{ padding: 'var(--space-24) 0' }}>
+                                          <div className="section-header">
+                                            <span className="section-eyebrow">About</span>
+                                            <h2 className="section-title">소개</h2>
+                                            <p className="section-desc">
+                                              사용자 경험을 중심으로 제품을 설계하고, 간결하고 유지보수하기 쉬운 소프트웨어를 만드는 데 관심이 있습니다.
+                                            </p>
+                                          </div>
 
-            <div className="about-grid">
-              <div>
-                <p className="about-intro">
-                  제품의 본질에 집중하고, 불필요한 복잡함을 제거합니다. 사용자가 제품을 직관적으로 이해하고,
-                  개발자가 코드를 자신 있게 변경할 수 있는 소프트웨어를 만듭니다.
-                </p>
+                                          <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-16)' }}>
+                                                                                      <div>
+                                                                                        <h3 style={{ fontSize: '1rem', fontWeight: '600', color: 'var(--text)', margin: '0 0 var(--space-4)' }}>
+                                                                                          개발 철학
+                                                                                        </h3>
+                                              <div className="philosophy-list">
+                                                <div className="philosophy-item"><strong>사용자 중심</strong> — 사용자 경험을 중심으로 제품을 설계합니다.</div>
+                                                <div className="philosophy-item"><strong>단순함</strong> — 간결하고 유지보수하기 쉬운 소프트웨어를 만듭니다.</div>
+                                                <div className="philosophy-item"><strong>유지보수성</strong> — 변경하기 쉬운 구조를 지향합니다.</div>
+                                                <div className="philosophy-item"><strong>오너십</strong> — AI 생성 코드를 포함해 결과물에 책임을 집니다.</div>
+                                              </div>
+                                            </div>
 
-                <h3 style={{ fontSize: '1rem', fontWeight: '600', color: 'var(--text)', margin: 'var(--space-12) 0 var(--space-4)' }}>
-                  개발 철학
-                </h3>
-                <div className="philosophy-list">
-                  <div className="philosophy-item"><strong>사용자 중심</strong> — 사용자 경험을 중심으로 제품을 설계합니다.</div>
-                  <div className="philosophy-item"><strong>단순함</strong> — 간결하고 유지보수하기 쉬운 소프트웨어를 만듭니다.</div>
-                  <div className="philosophy-item"><strong>유지보수성</strong> — 변경하기 쉬운 구조를 지향합니다.</div>
-                  <div className="philosophy-item"><strong>오너십</strong> — AI 생성 코드를 포함해 결과물에 책임을 집니다.</div>
-                </div>
-              </div>
+                                            <div className="stack-group">
+                                              <h3 style={{ fontSize: '1rem', fontWeight: '600', color: 'var(--text)', marginBottom: 'var(--space-4)' }}>
+                                                기술 스택
+                                              </h3>
+                                              <div className="stack-list">
+                                                <div className="stack-item">
+                                                  <strong>프론트엔드</strong>
+                                                  <div className="stack-tags">
+                                                    <span className="stack-tag">React</span>
+                                                    <span className="stack-tag">Next.js</span>
+                                                    <span className="stack-tag">TypeScript</span>
+                                                    <span className="stack-tag">Tailwind</span>
+                                                  </div>
+                                                </div>
+                                                <div className="stack-item">
+                                                  <strong>백엔드 & 인프라</strong>
+                                                  <div className="stack-tags">
+                                                    <span className="stack-tag">Node.js</span>
+                                                    <span className="stack-tag">Database</span>
+                                                    <span className="stack-tag">Docker</span>
+                                                    <span className="stack-tag">AWS</span>
+                                                  </div>
+                                                </div>
+                                              </div>
+                                            </div>
+                                          </div>
+                                        </section>
 
-              <div className="stack-group">
-                <h3 style={{ fontSize: '1rem', fontWeight: '600', color: 'var(--text)', marginBottom: 'var(--space-4)' }}>
-                  기술 스택
-                </h3>
-                <div className="stack-list">
-                  <div className="stack-item">
-                    <strong>프론트엔드</strong>
-                    <div className="stack-tags">
-                      <span className="stack-tag">React</span>
-                      <span className="stack-tag">Next.js</span>
-                      <span className="stack-tag">TypeScript</span>
-                      <span className="stack-tag">Tailwind</span>
-                    </div>
-                  </div>
-                  <div className="stack-item">
-                    <strong>백엔드 & 인프라</strong>
-                    <div className="stack-tags">
-                      <span className="stack-tag">Node.js</span>
-                      <span className="stack-tag">Database</span>
-                      <span className="stack-tag">Docker</span>
-                      <span className="stack-tag">AWS</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </section>
+                    <Divider />
 
-          <Divider />
-
-          {/* Experience */}
+                    {/* Experience */}
           <section id="experience-home" style={{ padding: 'var(--space-24) 0' }}>
             <div className="section-header">
               <span className="section-eyebrow">Experience</span>
@@ -387,8 +420,8 @@ export default function Home() {
               <div>
                 <span className="section-eyebrow">Works</span>
                 <h2 className="section-title" style={{ marginBottom: 0 }}>
-                  2020 — 2026
-                </h2>
+                                  개인 프로젝트
+                                </h2>
               </div>
               <span className="projects-range">{PROJECTS.length} projects</span>
             </div>
@@ -452,8 +485,8 @@ export default function Home() {
               <span className="section-eyebrow">Contact</span>
               <h2 className="section-title">연락하기</h2>
               <p className="contact-intro">
-                새로운 기회와 협업을 언제나 열려 있습니다. 아래 채널로 연락 주세요.
-              </p>
+                              함께 성장할 팀을 찾고 있습니다. 아래 채널로 연락 주세요.
+                            </p>
               <ul className="contact-list">
                 <li className="contact-item">
                   <strong>Email:</strong> <a href="mailto:chansoo1280@naver.com">chansoo1280@naver.com</a>
