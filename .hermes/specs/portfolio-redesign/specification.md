@@ -165,7 +165,7 @@
 1. **글꼴 선택:** Pretendard와 Geist 중 무엇을 사용할지 미정 (웹 폰트 로딩 방식도 포함)
 2. **포인트 컬러:** Blue와 Indigo 중 무엇을 사용할지 미정
 3. **스타일링 도구:** 기존 Vanilla CSS를 유지할지, Tailwind CSS를 도입할지 미정 (package.json에 미포함)
-4. **콘텐츠 소스:** 프로젝트 및 엔지니어링 글 데이터를 정적 JSON/JS 파일로 관리할지, 마크다운 기반으로 할지 미정
+4. **콘텐츠 소스:** 마크다운 기반으로 결정 완료 (`.hermes/specs/tailwind-introduction/specification.md` 참조)
 5. **이력서 링크:** Resume CTA가 연결할 외부 PDF URL이 미정
 6. **프로젝트 데이터:** 초기 프로젝트 목록(KIYO 등)과 프리뷰 이미지/영상 소스가 미정
 7. **페이지 구조:** 멀티 페이지(라우팅) vs 단일 페이지(섹션 기반) 미정
