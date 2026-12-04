@@ -1,8 +1,43 @@
 "use client"
 
 import { useState, useEffect } from 'react'
+import type { Project, EngineeringArticle } from '../content/data-loader'
 
-const NAV_ITEMS = [
+interface NavItem {
+  href: string
+  label: string
+}
+
+interface NavBarProps {
+  activeSection: string
+  onNavClick: (key: string) => void
+}
+
+interface ExternalLinkProps {
+  children: React.ReactNode
+  href: string
+}
+
+interface ProjectDetail {
+  name: string
+  period: string
+  details: string[]
+}
+
+interface ExperienceEntry {
+  company: string
+  period: string
+  role: string
+  projects: ProjectDetail[]
+}
+
+interface HomeClientProps {
+  projects: Project[]
+  engineeringArticles: EngineeringArticle[]
+  experience: ExperienceEntry[]
+}
+
+const NAV_ITEMS: NavItem[] = [
   { href: '#home', label: 'Home' },
   { href: '#about', label: 'About' },
   { href: '#experience', label: 'Experience' },
@@ -11,7 +46,7 @@ const NAV_ITEMS = [
   { href: '#contact', label: 'Contact' },
 ]
 
-function NavBar({ activeSection, onNavClick }) {
+function NavBar({ activeSection, onNavClick }: NavBarProps) {
   return (
     <nav className="flex items-center justify-between h-[4.5rem] px-6 bg-bg border-b border-border">
       <div className="text-lg font-semibold tracking-tight text-text">포트폴리오</div>
@@ -46,7 +81,7 @@ function Divider() {
   return <hr className="divider" />
 }
 
-function ExternalLink({ children, href }) {
+function ExternalLink({ children, href }: ExternalLinkProps) {
   return (
     <a href={href} className="btn btn-external" target="_blank" rel="noopener noreferrer">
       {children}
@@ -54,11 +89,11 @@ function ExternalLink({ children, href }) {
   )
 }
 
-export default function HomeClient({ projects, engineeringArticles, experience }) {
+export default function HomeClient({ projects, engineeringArticles, experience }: HomeClientProps) {
   const [activeSection, setActiveSection] = useState('home')
 
   // 홈 내 섹션으로 스크롤
-  const sectionIdMap = {
+  const sectionIdMap: Record<string, string> = {
     about: 'about-home',
     experience: 'experience-home',
     works: 'works-home',
@@ -66,7 +101,7 @@ export default function HomeClient({ projects, engineeringArticles, experience }
     contact: 'contact-home',
   }
 
-  const handleNavClick = (key) => {
+  const handleNavClick = (key: string) => {
     setActiveSection('home')
 
     const targetId = sectionIdMap[key]
@@ -97,7 +132,7 @@ export default function HomeClient({ projects, engineeringArticles, experience }
     const animatedElements = Array.from(document.querySelectorAll('.highlight-word, .underline-word'))
     if (animatedElements.length === 0) return
 
-    let animationTimeouts = []
+    let animationTimeouts: ReturnType<typeof setTimeout>[] = []
     let triggered = false
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
