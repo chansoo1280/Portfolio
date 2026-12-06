@@ -1,6 +1,7 @@
 "use client"
 
 import { useState, useEffect } from 'react'
+import Link from 'next/link'
 import type { Project, EngineeringArticle } from '../content/data-loader'
 
 interface NavItem {
@@ -389,9 +390,14 @@ export default function HomeClient({ projects, engineeringArticles, experience }
 
       {/* Engineering preview (3 items only) */}
       <section id="engineering-preview" className="px-6 py-24">
-        <div className="mb-12">
-          <span className="inline-block text-sm font-medium uppercase tracking-wider text-text-secondary mb-3">Engineering</span>
-          <h2 className="section-title mb-0">엔지니어링 글</h2>
+        <div className="flex justify-between items-end gap-4 mb-12">
+          <div>
+            <span className="inline-block text-sm font-medium uppercase tracking-wider text-text-secondary mb-3">Engineering</span>
+            <h2 className="section-title mb-0">엔지니어링 글</h2>
+          </div>
+          <Link href="/engineering" className="text-sm font-medium text-accent whitespace-nowrap hover:underline">
+            전체 보기 →
+          </Link>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
           {engineeringArticles.slice(0, 3).map((article) => (
@@ -400,6 +406,9 @@ export default function HomeClient({ projects, engineeringArticles, experience }
               <h3>{article.title}</h3>
               <p>{article.desc}</p>
               <span className="read-time">{article.readTime}</span>
+              <Link href={`/engineering/${article.slug}`} className="read-link">
+                글 읽기 →
+              </Link>
             </div>
           ))}
         </div>

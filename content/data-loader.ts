@@ -20,6 +20,7 @@ export interface Project {
 }
 
 export interface EngineeringArticle {
+  slug: string
   number: number
   category: string
   title: string
@@ -48,6 +49,8 @@ async function loadMarkdownFiles<T extends Record<string, unknown>>(
         const fileContent = await fs.readFile(filePath, 'utf-8')
         const { data, content } = matter(fileContent)
         return {
+          // 01-designing-for-maintainability.md → designing-for-maintainability
+          slug: file.replace(/\.md$/, '').replace(/^\d+-/, ''),
           ...data,
           body: content,
           html: marked(content),
