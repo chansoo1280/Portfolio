@@ -330,11 +330,11 @@ export default function HomeClient({ projects, engineeringArticles, experience }
         <Divider />
 
         {projects.map((project) => (
-          <div key={project.number} className="grid grid-cols-1 gap-20 items-center py-16 border-b border-border last:border-0">
+          <div key={project.number} className="grid grid-cols-1 gap-8 py-16 border-b border-border last:border-0">
             <div className="flex flex-col gap-2">
               <span className="text-sm font-medium text-text-muted">{project.number}</span>
               <span className="text-xs font-medium text-accent uppercase tracking-wider">{project.status}</span>
-              <span className="badge">{project.year}</span>
+              <span className="badge self-start">{project.year}</span>
               <h3 className="project-title">{project.title}</h3>
               <p className="project-desc">{project.desc}</p>
               <div className="project-tech">
