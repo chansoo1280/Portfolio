@@ -1,0 +1,69 @@
+1:"$Sreact.fragment"
+2:"/Portfolio/_next/static/chunks/3qfy96eoyh-ek.js"
+3:I[39756,["$2"],"default"]
+4:I[37457,["$2"],"default"]
+b:I[97367,["$2"],"OutletBoundary"]
+c:"$Sreact.suspense"
+e:"ViewportBoundary"
+f:I[97367,["$2"],"$e"]
+11:"MetadataBoundary"
+12:I[97367,["$2"],"$11"]
+14:I[68027,["$2"],"default",1]
+:HL["/Portfolio/_next/static/chunks/3z3vi3i8zexen.css","style"]
+8:X
+9:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":["$La",null,["$","$Lb",null,{"children":["$","$c",null,{"name":"Next.MetadataOutlet","children":"$@d"}]}]]}],"p":false,"v":null}}]]
+7:[["children",{"s":{"n":"slug","t":"d","k":"trusting-ai-output","s":[]},"h":66048,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$8"},"c":"$Q9"}]]
+5:[["children",{"s":"engineering","h":131584,"d":{"r":["$","$1","c",{"children":[[["$","script","script-0",{"src":"/Portfolio/_next/static/chunks/1wtxoz-q9p6td.js","async":true,"nonce":"$undefined"}]],"$L6"]}],"p":false,"v":null},"c":"$Q7"}]]
+0:{"P":null,"c":["","engineering","trusting-ai-output",""],"q":"","i":false,"t":{"t":{"s":"","h":131600,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/Portfolio/_next/static/chunks/3z3vi3i8zexen.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/Portfolio/_next/static/chunks/3qfy96eoyh-ek.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"ko","data-scroll-behavior":"smooth","children":[["$","head",null,{"children":[["$","link",null,{"rel":"preconnect","href":"https://fonts.googleapis.com"}],["$","link",null,{"rel":"preconnect","href":"https://fonts.gstatic.com","crossOrigin":"anonymous"}],["$","link",null,{"rel":"icon","type":"image/svg+xml","href":"/favicon.svg"}]]}],["$","body",null,{"children":[["$","a",null,{"href":"#home","className":"skip-to-content","children":"본문으로 건너뛰기"}],["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}]]}]]}],"p":false,"v":null},"c":"$Q5"},"h":{"r":["$","$1","h",{"children":[null,["$","$Lf",null,{"children":"$L10"}],["$","$L12",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$c",null,{"name":"Next.Metadata","children":"$L13"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$14",[["$","link","0",{"rel":"stylesheet","href":"/Portfolio/_next/static/chunks/3z3vi3i8zexen.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"RSYUoGe-2qyyldjVO7rCw"}
+8:C
+10:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+15:"/Portfolio/_next/static/chunks/1wtxoz-q9p6td.js"
+16:I[22016,["$2","$15"],""]
+17:I[81550,["$2","$15"],"default"]
+6:["$","div",null,{"className":"min-h-screen","children":[["$","header",null,{"className":"sticky top-0 z-50 bg-bg border-b border-border","children":["$","div",null,{"className":"flex items-center justify-between h-[4.5rem] px-6","children":[["$","$L16",null,{"href":"/engineering","className":"text-lg font-semibold tracking-tight text-text","children":["Engineering"," ",["$","span",null,{"className":"text-text-muted font-medium","children":"Docs"}]]}],["$","$L16",null,{"href":"/","className":"text-sm text-text-secondary hover:text-text","children":"← 포트폴리오로"}]]}]}],["$","div",null,{"className":"mx-auto max-w-[72rem] md:flex","children":[["$","$L17",null,{"base":"/engineering","listLabel":"Articles","ariaLabel":"엔지니어링 글 목록","items":[{"slug":"why-i-started-developing-again","title":"다시 개발을 시작한 이유","label":"Career"},{"slug":"developing-with-ai","title":"AI와 협업하는 개발 방식","label":"AI Collaboration"},{"slug":"trusting-ai-output","title":"AI의 작업물을 신뢰하고 책임질 수 있는 방법","label":"Verification"},{"slug":"changing-how-developers-work","title":"AI와 협업하는 개발자, 일하는 방식도 바뀌어야 한다","label":"Workflow"}]}],["$","main",null,{"id":"home","className":"min-w-0 flex-1 px-6 py-12 md:px-12","children":["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]}]]}]]}]
+18:T1c26,<p>AI를 개발에 활용하면서 가장 중요하게 생각하는 것은 작업을 얼마나 많이 맡길 수 있는지가 아니다. AI가 만들어 낸 결과물을 어떻게 검증하고, 그 결과에 대해 어떻게 책임질 수 있는가이다.</p>
+<p>AI는 코드를 빠르게 작성하고 테스트를 수행할 수 있다. 하지만 작업 속도가 빠르다는 사실이 결과물의 정확성이나 적절성을 보장하지는 않는다. 결국 AI와 효율적으로 협업하려면 작업을 위임하는 것뿐 아니라, AI가 올바른 방향으로 작업할 수 있도록 개발 과정을 설계해야 한다.</p>
+<p>내가 프로젝트를 진행할 때 중요하게 생각하는 것은 <strong>스펙을 중심으로 방향성을 통제하고, 구현은 AI에게 맡기며, 결과물은 여러 단계에 걸쳐 검증하는 것</strong>이다.</p>
+<h2>1. 구현보다 먼저 방향성을 합의한다</h2>
+<p>기능을 추가하거나 기존 구조를 변경할 때 곧바로 구현을 시작하지 않는다. 먼저 AI와 논의해 스펙 문서를 작성한다.</p>
+<p>스펙에는 단순히 어떤 작업을 해야 하는지만 기록하지 않는다. 기능이 필요한 이유, 해결하려는 문제, 기대하는 동작, 전체 구조에서의 역할 등을 정의한다. 아키텍처나 데이터 구조처럼 프로젝트의 방향에 영향을 미치는 내용도 이 단계에서 검토한다.</p>
+<p>AI가 제안한 내용을 그대로 수용하지는 않는다. 제안된 구조가 지나치게 복잡하거나 기존 프로젝트의 방향과 맞지 않는다면 다시 논의한다. 필요한 경우 더 단순한 대안을 찾고, 서로의 의견을 비교하면서 방향을 결정한다.</p>
+<p>여기서 중요한 것은 스펙의 모든 세부 사항을 개발자가 통제하려는 것이 아니라는 점이다. 반복적인 코드 작성이나 단순한 작업까지 스펙으로 관리할 필요는 없다. 내가 집중하는 부분은 기능의 목적과 아키텍처처럼 프로젝트의 방향성을 결정하는 내용이다.</p>
+<p>방향성이 합의되면 구현은 AI에게 상당 부분 위임한다.</p>
+<h2>2. 스펙은 개발 과정에서 계속 갱신한다</h2>
+<p>스펙을 작성했다고 해서 그것이 고정되는 것은 아니다.</p>
+<p>구현 과정에서 AI가 새로운 문제를 발견하거나 더 나은 개선 방법을 제안할 수 있다. 이때 기존 스펙과 다른 방향으로 임의로 구현을 변경하도록 두지 않는다.</p>
+<p>먼저 발견한 문제와 개선 방향을 논의하고, 필요하다면 관련 스펙을 수정한다. 이후 변경된 스펙을 기준으로 구현한다.</p>
+<p>이런 과정을 반복하면 스펙은 단순한 초기 설계 문서가 아니라 프로젝트의 현재 방향과 구조를 반영하는 문서가 된다.</p>
+<p>또한 구현을 시작하기 전이나 새로운 기능을 추가하기 전에는 기존 코드에 대한 리뷰도 진행한다. 중복된 코드가 있는지, 적절한 위치에 구현되어 있는지, 기존 구조와 일관성이 있는지 등을 확인한다.</p>
+<p>문제가 발견되면 AI가 수정할 수 있는 부분은 직접 처리하도록 한다. 다만 근본적인 원인이 스펙이나 설계에 있다면 코드만 수정하는 것이 아니라 다시 설계 단계로 돌아간다.</p>
+<h2>3. 테스트와 코드 리뷰로 구현을 검증한다</h2>
+<p>구현 결과를 검증하는 과정에서는 자동화된 테스트를 중요하게 생각한다.</p>
+<p>단위 테스트와 E2E 테스트를 통해 기능이 의도한 대로 동작하는지 반복적으로 확인한다. AI가 작성한 코드 역시 테스트를 통해 검증하고, 문제가 발견되면 수정과 테스트를 반복한다.</p>
+<p>다만 테스트가 통과했다고 해서 모든 문제가 해결되었다고 생각하지는 않는다.</p>
+<p>테스트는 기본적으로 정의된 요구사항을 구현이 충족하는지 확인하는 수단이다. 따라서 요구사항 자체가 잘못되었다면 테스트가 모두 통과하더라도 올바른 결과라고 할 수 없다.</p>
+<p>이 때문에 스펙 검토와 테스트는 서로 다른 역할을 한다.</p>
+<ul>
+<li>스펙 검토는 무엇을 만들어야 하는지, 그 방향이 적절한지 확인한다.</li>
+<li>테스트는 합의된 스펙에 맞게 구현되었는지 확인한다.</li>
+<li>코드 리뷰는 구현 방식과 구조에 문제가 없는지 확인한다.</li>
+</ul>
+<p>각 과정이 서로 다른 문제를 발견할 수 있도록 하는 것이 중요하다.</p>
+<h2>4. dev 단계에서 다시 한번 검증한다</h2>
+<p>개발이 완료된 코드는 바로 배포하지 않는다.</p>
+<p>내 프로젝트에서는 작업 결과를 우선 dev 브랜치에 병합하고, 이 단계에서 AI에게 전체 스펙 문서와 실제 구현 결과를 다시 검토하도록 한다.</p>
+<p>이 검토는 단순히 코드가 스펙과 일치하는지 확인하는 데 그치지 않는다. 스펙 자체에 잘못된 내용은 없는지, 요구사항이 누락되지는 않았는지, 구조적으로 부적절한 부분은 없는지 등 전반적인 내용을 다시 살펴본다.</p>
+<p>이후 보안이나 데이터 정합성과 같이 중요도가 높은 부분은 직접 테스트한다. 모든 코드를 일일이 확인하기보다는 문제가 발생했을 때 영향이 큰 영역에 검토 역량을 집중하는 것이다.</p>
+<p>물론 AI가 구현한 결과를 다시 AI가 검토한다는 점에서 완전히 독립적인 검증이라고 볼 수는 없다. 같은 잘못된 전제를 공유한다면 구현과 검토에서 동일한 문제를 놓칠 수도 있다.</p>
+<p>그렇기 때문에 자동 테스트와 AI의 리뷰만으로 검증을 끝내지 않고, 개발자가 직접 중요한 부분을 확인하는 과정을 유지한다.</p>
+<p>이러한 검토를 마친 뒤에야 master 브랜치로 병합하고 실제 배포를 진행한다.</p>
+<h2>5. AI에게 위임하되, 최종 책임은 개발자가 가진다</h2>
+<p>이런 개발 방식을 사용하는 이유는 AI를 최대한 많이 활용하기 위해서만은 아니다. AI에게 상당한 자율성을 부여하면서도 프로젝트의 방향과 품질을 유지하기 위해서다.</p>
+<p>개발자가 모든 코드를 직접 작성하고 검토해야 한다면 AI를 활용하는 의미가 줄어든다. 반대로 AI가 제안하고 구현한 내용을 충분히 이해하거나 검증하지 않은 채 받아들인다면 프로젝트를 통제하기 어려워진다.</p>
+<p>따라서 개발자는 모든 구현 과정을 직접 수행하는 대신, 무엇을 만들어야 하는지 결정하고 AI가 올바른 방향으로 작업하도록 관리해야 한다. 그리고 결과물에 문제가 없는지 검증하고, 중요한 기술적 판단과 최종 배포에 대한 책임을 가져야 한다.</p>
+<p>AI와의 협업에서 중요한 것은 AI를 얼마나 신뢰하느냐가 아니다.</p>
+<p><strong>AI가 신뢰할 수 있는 결과물을 만들어 낼 수 있도록 개발 과정을 설계하고, 그 결과를 책임질 수 있는 구조를 만드는 것이다.</strong></p>
+a:["$","article",null,{"className":"max-w-[48rem]","children":[["$","nav",null,{"aria-label":"현재 위치","className":"mb-6 text-xs text-text-muted","children":[["$","$L16",null,{"href":"/engineering","className":"hover:text-text","children":"Engineering"}],["$","span",null,{"className":"mx-2","children":"/"}],["$","span",null,{"children":"Verification"}]]}],["$","header",null,{"className":"mb-10 border-b border-border pb-8","children":[["$","h1",null,{"className":"section-title","children":"AI의 작업물을 신뢰하고 책임질 수 있는 방법"}],["$","p",null,{"className":"section-desc mb-3","children":"스펙으로 방향성을 통제하고, 구현은 AI에게 맡기며, 결과물은 여러 단계에 걸쳐 검증합니다."}],["$","span",null,{"className":"text-xs text-text-muted","children":"4 min read"}]]}],["$","div",null,{"className":"doc-content","dangerouslySetInnerHTML":{"__html":"$18"}}],"$L19"]}]
+d:null
+13:[["$","title","0",{"children":"AI의 작업물을 신뢰하고 책임질 수 있는 방법 — Engineering"}],["$","meta","1",{"name":"description","content":"스펙으로 방향성을 통제하고, 구현은 AI에게 맡기며, 결과물은 여러 단계에 걸쳐 검증합니다."}]]
+19:["$","nav",null,{"aria-label":"이전·다음 글","className":"mt-16 grid grid-cols-1 gap-4 border-t border-border pt-8 sm:grid-cols-2","children":[["$","$L16",null,{"href":"/engineering/developing-with-ai","className":"block border border-border p-4 hover:border-accent","children":[["$","span",null,{"className":"block text-xs text-text-muted","children":"← 이전 글"}],["$","span",null,{"className":"text-sm font-medium text-text","children":"AI와 협업하는 개발 방식"}]]}],["$","$L16",null,{"href":"/engineering/changing-how-developers-work","className":"block border border-border p-4 text-right hover:border-accent","children":[["$","span",null,{"className":"block text-xs text-text-muted","children":"다음 글 →"}],["$","span",null,{"className":"text-sm font-medium text-text","children":"AI와 협업하는 개발자, 일하는 방식도 바뀌어야 한다"}]]}]]}]

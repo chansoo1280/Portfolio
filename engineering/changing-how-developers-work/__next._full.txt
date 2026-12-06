@@ -1,0 +1,96 @@
+1:"$Sreact.fragment"
+2:"/Portfolio/_next/static/chunks/3qfy96eoyh-ek.js"
+3:I[39756,["$2"],"default"]
+4:I[37457,["$2"],"default"]
+b:I[97367,["$2"],"OutletBoundary"]
+c:"$Sreact.suspense"
+e:"ViewportBoundary"
+f:I[97367,["$2"],"$e"]
+11:"MetadataBoundary"
+12:I[97367,["$2"],"$11"]
+14:I[68027,["$2"],"default",1]
+:HL["/Portfolio/_next/static/chunks/3z3vi3i8zexen.css","style"]
+8:X
+9:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":["$La",null,["$","$Lb",null,{"children":["$","$c",null,{"name":"Next.MetadataOutlet","children":"$@d"}]}]]}],"p":false,"v":null}}]]
+7:[["children",{"s":{"n":"slug","t":"d","k":"changing-how-developers-work","s":[]},"h":66048,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$8"},"c":"$Q9"}]]
+5:[["children",{"s":"engineering","h":131584,"d":{"r":["$","$1","c",{"children":[[["$","script","script-0",{"src":"/Portfolio/_next/static/chunks/1wtxoz-q9p6td.js","async":true,"nonce":"$undefined"}]],"$L6"]}],"p":false,"v":null},"c":"$Q7"}]]
+0:{"P":null,"c":["","engineering","changing-how-developers-work",""],"q":"","i":false,"t":{"t":{"s":"","h":131600,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/Portfolio/_next/static/chunks/3z3vi3i8zexen.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/Portfolio/_next/static/chunks/3qfy96eoyh-ek.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"ko","data-scroll-behavior":"smooth","children":[["$","head",null,{"children":[["$","link",null,{"rel":"preconnect","href":"https://fonts.googleapis.com"}],["$","link",null,{"rel":"preconnect","href":"https://fonts.gstatic.com","crossOrigin":"anonymous"}],["$","link",null,{"rel":"icon","type":"image/svg+xml","href":"/favicon.svg"}]]}],["$","body",null,{"children":[["$","a",null,{"href":"#home","className":"skip-to-content","children":"본문으로 건너뛰기"}],["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}]]}]]}],"p":false,"v":null},"c":"$Q5"},"h":{"r":["$","$1","h",{"children":[null,["$","$Lf",null,{"children":"$L10"}],["$","$L12",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$c",null,{"name":"Next.Metadata","children":"$L13"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$14",[["$","link","0",{"rel":"stylesheet","href":"/Portfolio/_next/static/chunks/3z3vi3i8zexen.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"RSYUoGe-2qyyldjVO7rCw"}
+8:C
+10:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+15:"/Portfolio/_next/static/chunks/1wtxoz-q9p6td.js"
+16:I[22016,["$2","$15"],""]
+17:I[81550,["$2","$15"],"default"]
+6:["$","div",null,{"className":"min-h-screen","children":[["$","header",null,{"className":"sticky top-0 z-50 bg-bg border-b border-border","children":["$","div",null,{"className":"flex items-center justify-between h-[4.5rem] px-6","children":[["$","$L16",null,{"href":"/engineering","className":"text-lg font-semibold tracking-tight text-text","children":["Engineering"," ",["$","span",null,{"className":"text-text-muted font-medium","children":"Docs"}]]}],["$","$L16",null,{"href":"/","className":"text-sm text-text-secondary hover:text-text","children":"← 포트폴리오로"}]]}]}],["$","div",null,{"className":"mx-auto max-w-[72rem] md:flex","children":[["$","$L17",null,{"base":"/engineering","listLabel":"Articles","ariaLabel":"엔지니어링 글 목록","items":[{"slug":"why-i-started-developing-again","title":"다시 개발을 시작한 이유","label":"Career"},{"slug":"developing-with-ai","title":"AI와 협업하는 개발 방식","label":"AI Collaboration"},{"slug":"trusting-ai-output","title":"AI의 작업물을 신뢰하고 책임질 수 있는 방법","label":"Verification"},{"slug":"changing-how-developers-work","title":"AI와 협업하는 개발자, 일하는 방식도 바뀌어야 한다","label":"Workflow"}]}],["$","main",null,{"id":"home","className":"min-w-0 flex-1 px-6 py-12 md:px-12","children":["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]}]]}]]}]
+18:T1a01,<p>AI가 코드를 작성하고 테스트까지 수행할 수 있게 되면서 개발자가 직접 해야 하는 작업은 점점 줄어들고 있다.</p>
+<p>하지만 AI를 기존 개발 방식에 단순히 추가하는 것만으로는 그 능력을 충분히 활용하기 어렵다고 생각한다. AI를 제대로 활용하려면 개발자의 업무 분배와 일하는 방식 자체가 달라져야 한다.</p>
+<p>나는 원칙적으로 개발자가 직접 코드를 작성하지 않는 것이 효율적이라고 생각한다. 개발자는 AI와의 대화를 중심으로 개발을 진행하고, 반복적이고 자동화할 수 있는 작업은 AI와 시스템에 맡겨야 한다.</p>
+<h2>1. 개발자의 업무 분배</h2>
+<p>기존 개발 방식에서는 개발자가 요구사항 분석부터 설계, 코드 작성, 테스트, 오류 수정, 배포까지 대부분의 과정을 직접 수행했다.</p>
+<p>하지만 AI가 이러한 작업을 상당 부분 수행할 수 있게 된 지금, 기존의 업무 분배를 유지할 필요는 없다.</p>
+<table>
+<thead>
+<tr>
+<th>기존 개발 방식</th>
+<th>AI 중심 개발 방식</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>직접 코드 작성</td>
+<td>AI에게 구현 위임</td>
+</tr>
+<tr>
+<td>직접 테스트 및 린트</td>
+<td>CI 자동 검증</td>
+</tr>
+<tr>
+<td>직접 오류 분석 및 수정</td>
+<td>AI를 통한 분석 및 수정</td>
+</tr>
+<tr>
+<td>수동적인 빌드 및 배포</td>
+<td>개발 프로세스 자동화</td>
+</tr>
+<tr>
+<td>개별 작업 수행에 집중</td>
+<td>방향성 및 기술적 판단에 집중</td>
+</tr>
+</tbody></table>
+<p>물론 직접 코드를 작성하는 것이 더 효율적인 상황도 있을 것이다. 하지만 직접 수행하는 것을 기본값으로 생각할 필요는 없다.</p>
+<p>중요한 것은 누가 코드를 작성했는지가 아니라, 원하는 결과를 얼마나 효율적으로 만들어 내는가이다.</p>
+<h2>2. AI와의 대화를 중심으로 개발한다</h2>
+<p>앞으로 개발자는 직접 코드를 작성하기보다 AI와 대화하면서 개발을 진행하는 것이 기본적인 방식이 되어야 한다고 생각한다.</p>
+<p>개발자는 해결하려는 문제와 목표를 정의하고, 요구사항과 제약 조건을 전달한다. AI는 이를 바탕으로 구현 방법을 제안하고 실제 작업을 수행한다.</p>
+<p>구현 과정에서 새로운 문제가 발견되면 다시 논의하고 방향을 조정한다. 필요한 경우 스펙을 수정하고 작업을 이어간다.</p>
+<p>중요한 것은 단순히 AI에게 명령을 내리는 것이 아니다. 대화를 통해 서로의 이해를 맞추고, AI가 제안하는 해결 방법을 검토하면서 더 나은 방향을 찾아가는 것이다.</p>
+<h2>3. 반복적인 작업은 최대한 자동화한다</h2>
+<p>AI에게 구현을 맡기는 것만으로는 충분하지 않다. 개발자가 직접 수행하던 반복적인 작업도 자동화해야 한다.</p>
+<p>테스트와 린트가 대표적인 예다. 개발자가 매번 직접 실행하는 대신 CI에 포함해 자동으로 검증하도록 구성할 수 있다.</p>
+<p>테스트가 실패하면 AI가 로그를 분석하고 원인을 파악해 코드를 수정하며, 수정된 결과를 다시 검증한다.</p>
+<p>Git 작업도 마찬가지다. 내가 사용하는 방식에서는 AI가 브랜치를 생성하고, 구현을 완료한 뒤 규칙에 맞는 커밋 메시지와 PR을 작성한다. 개발자는 PR을 검토하고 병합한다.</p>
+<p>이처럼 개별 작업을 자동화하는 데 그치지 않고, 작업과 검증이 연속적으로 진행되며 문제가 발생하면 AI가 해결을 시도하는 환경을 구축하는 것이 중요하다.</p>
+<h2>4. AI에게 자율성을 부여하되 작업을 관리한다</h2>
+<p>AI에게 작업을 위임한다고 해서 모든 과정을 방치하는 것은 아니다.</p>
+<p>나는 AI의 작업 과정을 주기적으로 확인한다. 예상보다 작업이 오래 걸리면 현재까지 무엇을 시도했고, 어떤 문제에 직면했는지 설명하도록 한다.</p>
+<p>상황을 파악한 뒤 필요하다면 해결 방향을 제시하거나 계획을 수정한다.</p>
+<p>AI에게 자율성을 부여하는 것과 작업을 관리하는 것은 서로 반대되는 개념이 아니다. 적절한 시점에 개입할 수 있어야 더 많은 작업을 위임할 수 있다.</p>
+<h2>5. 절약한 시간은 더 중요한 업무에 투자한다</h2>
+<p>AI가 구현과 반복 작업을 대신한다면 개발자는 그만큼의 시간을 다른 곳에 투자해야 한다.</p>
+<p>내가 중요하게 생각하는 영역은 네 가지다.</p>
+<ul>
+<li><strong>제품의 방향성:</strong> 어떤 문제를 해결하고 사용자에게 어떤 가치를 제공할 것인지 고민한다.</li>
+<li><strong>기술적 판단:</strong> 다양한 기술과 구현 방법을 검토하고 프로젝트에 적합한 방향을 결정한다.</li>
+<li><strong>개발 프로세스 개선:</strong> AI가 효율적으로 작업하고 검증할 수 있는 환경을 구축한다.</li>
+<li><strong>지속적인 학습:</strong> AI와 대화하면서 접한 새로운 기술과 개념을 적극적으로 학습하고 이해한다.</li>
+</ul>
+<p>특히 AI가 제안한 구현 방법을 단순히 받아들이는 데 그치지 않고, 왜 그런 방법을 사용하는지 질문하고 이해하려는 태도가 중요하다.</p>
+<p>AI가 개발자의 구현 업무를 대신한다고 해서 기술적 성장이 멈춰서는 안 된다. 오히려 더 다양한 기술을 접할 수 있게 된 만큼 이를 이해하고 활용하는 능력을 키워야 한다.</p>
+<h2>6. 개발자는 무엇에 집중해야 하는가</h2>
+<p>AI가 발전하면서 개발자가 직접 수행해야 하는 작업은 계속 달라질 것이다.</p>
+<p>나는 개발자가 모든 작업을 직접 수행하는 방식에 집착할 필요가 없다고 생각한다. AI가 처리할 수 있는 작업은 위임하고, 개발자는 제품의 방향성을 고민하고 기술적 판단을 내리며 개발 프로세스를 개선하는 데 집중해야 한다.</p>
+<p>물론 이를 위해서는 기술적 이해와 판단 능력이 필요하다. AI가 만들어 낸 결과를 평가하고 잘못된 방향을 발견하며, 중요한 결정에 책임을 질 수 있어야 하기 때문이다.</p>
+<p>결국 중요한 것은 개발자가 직접 코드를 얼마나 많이 작성하는지가 아니다.</p>
+<p><strong>AI가 수행할 수 있는 일은 AI에게 맡기고, 개발자는 더 나은 제품과 개발 환경을 만드는 데 집중해야 한다.</strong></p>
+a:["$","article",null,{"className":"max-w-[48rem]","children":[["$","nav",null,{"aria-label":"현재 위치","className":"mb-6 text-xs text-text-muted","children":[["$","$L16",null,{"href":"/engineering","className":"hover:text-text","children":"Engineering"}],["$","span",null,{"className":"mx-2","children":"/"}],["$","span",null,{"children":"Workflow"}]]}],["$","header",null,{"className":"mb-10 border-b border-border pb-8","children":[["$","h1",null,{"className":"section-title","children":"AI와 협업하는 개발자, 일하는 방식도 바뀌어야 한다"}],["$","p",null,{"className":"section-desc mb-3","children":"AI가 수행할 수 있는 일은 AI에게 맡기고, 개발자는 더 나은 제품과 개발 환경을 만드는 데 집중해야 합니다."}],["$","span",null,{"className":"text-xs text-text-muted","children":"4 min read"}]]}],["$","div",null,{"className":"doc-content","dangerouslySetInnerHTML":{"__html":"$18"}}],"$L19"]}]
+d:null
+13:[["$","title","0",{"children":"AI와 협업하는 개발자, 일하는 방식도 바뀌어야 한다 — Engineering"}],["$","meta","1",{"name":"description","content":"AI가 수행할 수 있는 일은 AI에게 맡기고, 개발자는 더 나은 제품과 개발 환경을 만드는 데 집중해야 합니다."}]]
+19:["$","nav",null,{"aria-label":"이전·다음 글","className":"mt-16 grid grid-cols-1 gap-4 border-t border-border pt-8 sm:grid-cols-2","children":[["$","$L16",null,{"href":"/engineering/trusting-ai-output","className":"block border border-border p-4 hover:border-accent","children":[["$","span",null,{"className":"block text-xs text-text-muted","children":"← 이전 글"}],["$","span",null,{"className":"text-sm font-medium text-text","children":"AI의 작업물을 신뢰하고 책임질 수 있는 방법"}]]}],"$undefined"]}]
