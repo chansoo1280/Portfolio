@@ -237,9 +237,9 @@ export default function HomeClient({ projects, engineeringArticles, experience }
               <div className="hero-role">
                 프론트엔드 개발자 · 프로덕트 엔지니어
               </div>
-              <h2 className="hero-tagline">
+              <p className="hero-tagline">
                 <span className="highlight-word" data-text="문제">문제</span>를 <span className="underline-word">이해</span>하고, <span className="highlight-word" data-text="끝">끝</span>까지 <span className="underline-word">해결</span>합니다.
-              </h2>
+              </p>
               <p className="hero-desc">
                 무엇을 만들어야 하는지 고민하고, 실제 사용 가능한 결과물로 완성하는 개발자입니다.
               </p>
@@ -356,7 +356,7 @@ export default function HomeClient({ projects, engineeringArticles, experience }
         <div id="experience-home" className="pt-24">
           <div className="mb-16 text-left">
             <span className="inline-block text-sm font-medium uppercase tracking-wider text-text-secondary mb-3">Experience</span>
-            <h2 className="section-title">경력</h2>
+            <h3 className="text-2xl font-semibold text-text mb-4">경력</h3>
             <p className="section-desc">
               2020년부터 프론트엔드 개발자로 근무하며 다양한 도메인의 서비스 개발을 주도했습니다.
             </p>
@@ -367,7 +367,7 @@ export default function HomeClient({ projects, engineeringArticles, experience }
               <div className="mb-4">
                 <span className="badge text-xs mb-2">{exp.period}</span>
                 <div className="flex items-baseline gap-4 flex-wrap">
-                  <h3 className="text-lg font-semibold text-text">{exp.company}</h3>
+                  <h4 className="text-lg font-semibold text-text">{exp.company}</h4>
                   <span className="text-sm text-text-secondary">{exp.role}</span>
                 </div>
               </div>
@@ -389,8 +389,9 @@ export default function HomeClient({ projects, engineeringArticles, experience }
 
       {/* Engineering preview (3 items only) */}
       <section id="engineering-preview" className="px-6 py-24">
-        <div className="flex justify-between items-baseline mb-12">
+        <div className="mb-12">
           <span className="inline-block text-sm font-medium uppercase tracking-wider text-text-secondary mb-3">Engineering</span>
+          <h2 className="section-title mb-0">엔지니어링 글</h2>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
           {engineeringArticles.slice(0, 3).map((article) => (
