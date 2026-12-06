@@ -6,13 +6,13 @@ import { marked } from 'marked'
 const CONTENT_DIR = path.join(process.cwd(), 'content')
 
 export interface Project {
+  slug: string
   number: number
   title: string
   desc: string
   status: string
   year: string
   tech: string[]
-  caseStudy: string
   preview: string
   body: string
   html: string
@@ -20,6 +20,7 @@ export interface Project {
 }
 
 export interface EngineeringArticle {
+  slug: string
   number: number
   category: string
   title: string
@@ -46,8 +47,12 @@ async function loadMarkdownFiles<T extends Record<string, unknown>>(
       .map(async (file) => {
         const filePath = path.join(dir, file)
         const fileContent = await fs.readFile(filePath, 'utf-8')
-        const { data, content } = matter(fileContent)
+        const { data, content: raw } = matter(fileContent)
+        // 페이지가 제목을 따로 보여주므로 본문 맨 앞의 '# 제목' 줄은 뺀다
+        const content = raw.replace(/^\s*# .*\n+/, '')
         return {
+          // 01-designing-for-maintainability.md → designing-for-maintainability
+          slug: file.replace(/\.md$/, '').replace(/^\d+-/, ''),
           ...data,
           body: content,
           html: marked(content),
