@@ -1,16 +1,19 @@
-# React + Vite
+# Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+개인 포트폴리오 사이트입니다. Next.js 정적 export로 빌드해 GitHub Pages(`/Portfolio`)에 배포합니다.
 
-Currently, two official plugins are available:
+## 스택
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Next.js (App Router, `output: 'export'`), React, TypeScript
+- Tailwind CSS v4
+- 콘텐츠: `content/projects`, `content/engineering`의 마크다운 (gray-matter + marked)
 
-## React Compiler
+## 스크립트
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+```bash
+npm run dev        # 개발 서버
+npm run build      # 정적 빌드 (out/)
+npm run typecheck  # 타입 검사
+npm run lint       # oxlint
+npm run deploy     # out/ 을 gh-pages 브랜치로 배포
+```

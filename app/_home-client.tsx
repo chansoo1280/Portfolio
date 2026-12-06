@@ -265,7 +265,7 @@ export default function HomeClient({ projects, engineeringArticles, experience }
 
         <div className="flex flex-col gap-16">
           <div>
-            <h3 className="text-base font-600 text-text mb-4">
+            <h3 className="text-base font-semibold text-text mb-4">
               개발 철학
             </h3>
             <div className="flex flex-col gap-3">
@@ -277,12 +277,12 @@ export default function HomeClient({ projects, engineeringArticles, experience }
           </div>
 
           <div className="flex flex-col gap-6">
-            <h3 className="text-base font-600 text-text mb-4">
+            <h3 className="text-base font-semibold text-text mb-4">
               기술 스택
             </h3>
             <div className="stack-list">
               <div className="stack-item">
-                <strong className="text-sm font-500 uppercase tracking-wider text-text-secondary block mb-3">프론트엔드</strong>
+                <strong className="text-sm font-medium uppercase tracking-wider text-text-secondary block mb-3">프론트엔드</strong>
                 <div className="flex flex-wrap gap-3 mb-8">
                   <span className="stack-tag">React</span>
                   <span className="stack-tag">Next.js</span>
@@ -291,7 +291,7 @@ export default function HomeClient({ projects, engineeringArticles, experience }
                 </div>
               </div>
               <div className="stack-item">
-                <strong className="text-sm font-500 uppercase tracking-wider text-text-secondary block mb-3">백엔드 & 인프라</strong>
+                <strong className="text-sm font-medium uppercase tracking-wider text-text-secondary block mb-3">백엔드 & 인프라</strong>
                 <div className="flex flex-wrap gap-3 mb-8">
                   <span className="stack-tag">Node.js</span>
                   <span className="stack-tag">Database</span>
@@ -321,14 +321,14 @@ export default function HomeClient({ projects, engineeringArticles, experience }
             <div className="mb-4">
               <span className="badge text-xs mb-2">{exp.period}</span>
               <div className="flex items-baseline gap-4 flex-wrap">
-                <h3 className="text-lg font-600 text-text">{exp.company}</h3>
+                <h3 className="text-lg font-semibold text-text">{exp.company}</h3>
                 <span className="text-sm text-text-secondary">{exp.role}</span>
               </div>
             </div>
             <ul className="flex flex-col gap-2">
               {exp.projects.map((proj, idx) => (
                 <li key={idx} className="text-sm text-text-secondary flex items-baseline gap-3">
-                  <span className="text-xs font-500 text-text-muted whitespace-nowrap">{proj.period}</span>
+                  <span className="text-xs font-medium text-text-muted whitespace-nowrap">{proj.period}</span>
                   <span className="text-text">{proj.name}</span>
                 </li>
               ))}
@@ -355,7 +355,7 @@ export default function HomeClient({ projects, engineeringArticles, experience }
           <div key={project.number} className="grid grid-cols-1 gap-20 items-center py-16 border-b border-border last:border-0">
             <div className="flex flex-col gap-2">
               <span className="text-sm font-medium text-text-muted">{project.number}</span>
-              <span className="text-xs font-500 text-accent uppercase tracking-wider">{project.status}</span>
+              <span className="text-xs font-medium text-accent uppercase tracking-wider">{project.status}</span>
               <span className="badge">{project.year}</span>
               <h3 className="project-title">{project.title}</h3>
               <p className="project-desc">{project.desc}</p>
@@ -383,9 +383,6 @@ export default function HomeClient({ projects, engineeringArticles, experience }
       <section id="engineering-preview" className="px-6 py-24">
         <div className="flex justify-between items-baseline mb-12">
           <span className="inline-block text-sm font-medium uppercase tracking-wider text-text-secondary mb-3">Engineering</span>
-          <a href="#engineering" className="text-xs font-500 text-accent">
-            전체 보기 →
-          </a>
         </div>
         <div className="grid grid-cols-3 gap-8">
           {engineeringArticles.slice(0, 3).map((article) => (
@@ -394,7 +391,6 @@ export default function HomeClient({ projects, engineeringArticles, experience }
               <h3>{article.title}</h3>
               <p>{article.desc}</p>
               <span className="read-time">{article.readTime}</span>
-              <a href="#engineering" className="read-link">엔지니어링 글 읽기 →</a>
             </div>
           ))}
         </div>
@@ -404,7 +400,7 @@ export default function HomeClient({ projects, engineeringArticles, experience }
 
       {/* Contact */}
       <section id="contact-home" className="px-6 py-24">
-        <div className="text-center max-w-40rem mx-auto">
+        <div className="text-center max-w-[40rem] mx-auto">
           <span className="inline-block text-sm font-medium uppercase tracking-wider text-text-secondary mb-3">Contact</span>
           <h2 className="section-title">연락하기</h2>
           <p className="contact-intro">
@@ -412,10 +408,10 @@ export default function HomeClient({ projects, engineeringArticles, experience }
           </p>
           <ul className="contact-list">
             <li className="contact-item">
-              <strong className="min-w-[80px] block font-600 text-text-secondary">Email:</strong> <a href="mailto:chansoo1280@naver.com">chansoo1280@naver.com</a>
+              <strong className="min-w-[80px] block font-semibold text-text-secondary">Email:</strong> <a href="mailto:chansoo1280@naver.com">chansoo1280@naver.com</a>
             </li>
             <li className="contact-item">
-              <strong className="min-w-[80px] block font-600 text-text-secondary">GitHub:</strong>
+              <strong className="min-w-[80px] block font-semibold text-text-secondary">GitHub:</strong>
               <ExternalLink href="https://github.com/chansoo1280">github.com/chansoo1280</ExternalLink>
             </li>
           </ul>
