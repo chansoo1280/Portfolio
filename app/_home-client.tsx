@@ -358,7 +358,7 @@ export default function HomeClient({ projects, engineeringArticles, experience }
             <span className="inline-block text-sm font-medium uppercase tracking-wider text-text-secondary mb-3">Experience</span>
             <h3 className="text-2xl font-semibold text-text mb-4">경력</h3>
             <p className="section-desc">
-              2020년부터 프론트엔드 개발자로 근무하며 다양한 도메인의 서비스 개발을 주도했습니다.
+              프론트엔드 개발자로 근무하며, 실제 사용자가 쓰는 서비스를 개발했습니다.
             </p>
           </div>
 
