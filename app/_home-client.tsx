@@ -399,7 +399,7 @@ export default function HomeClient({ projects, engineeringArticles, experience }
             전체 보기 →
           </Link>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {engineeringArticles.slice(0, 3).map((article) => (
             <div key={article.number} className="eng-card">
               <span className="eng-category">{article.category}</span>
