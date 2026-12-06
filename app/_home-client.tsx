@@ -46,11 +46,34 @@ const NAV_ITEMS: NavItem[] = [
   { href: '#contact', label: 'Contact' },
 ]
 
+// 홈 내 섹션으로 스크롤
+const sectionIdMap: Record<string, string> = {
+  about: 'about-home',
+  experience: 'experience-home',
+  works: 'works-home',
+  engineering: 'engineering-preview',
+  contact: 'contact-home',
+}
+
+// 모션 축소 설정이면 부드러운 스크롤 대신 즉시 이동
+const scrollBehavior = (): ScrollBehavior =>
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+
+const scrollToKey = (key: string, behavior: ScrollBehavior) => {
+  const targetId = sectionIdMap[key]
+  const el = targetId ? document.getElementById(targetId) : null
+  if (el) {
+    el.scrollIntoView({ behavior })
+  } else {
+    window.scrollTo({ top: 0, behavior })
+  }
+}
+
 function NavBar({ activeSection, onNavClick }: NavBarProps) {
   return (
-    <nav className="flex items-center justify-between h-[4.5rem] px-6 bg-bg border-b border-border">
+    <nav className="flex flex-col gap-3 py-4 md:flex-row md:items-center md:justify-between md:gap-0 md:py-0 md:h-[4.5rem] px-6 bg-bg border-b border-border">
       <div className="text-lg font-semibold tracking-tight text-text">포트폴리오</div>
-      <ul className="flex gap-6">
+      <ul className="flex flex-wrap gap-x-4 gap-y-2 md:gap-6">
         {NAV_ITEMS.map((item) => {
           const key = item.href.replace('#', '')
           return (
@@ -92,39 +115,21 @@ function ExternalLink({ children, href }: ExternalLinkProps) {
 export default function HomeClient({ projects, engineeringArticles, experience }: HomeClientProps) {
   const [activeSection, setActiveSection] = useState('home')
 
-  // 홈 내 섹션으로 스크롤
-  const sectionIdMap: Record<string, string> = {
-    about: 'about-home',
-    experience: 'experience-home',
-    works: 'works-home',
-    engineering: 'engineering-preview',
-    contact: 'contact-home',
-  }
-
   const handleNavClick = (key: string) => {
-    setActiveSection('home')
-
-    const targetId = sectionIdMap[key]
-    if (targetId) {
-      const el = document.getElementById(targetId)
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth' })
-      }
-    } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' })
-    }
+    // 주소창 해시를 갱신해 링크 공유·새로고침 시 같은 섹션으로 돌아오게 함
+    window.history.replaceState(null, '', `#${key}`)
+    scrollToKey(key, scrollBehavior())
   }
 
-  // Hash change from direct URL navigation
+  // #works 같은 메뉴 해시로 직접 들어오거나 해시가 바뀌면 해당 섹션으로 이동
   useEffect(() => {
-    const handleHashChange = () => {
-      const hash = window.location.hash.replace('#', '')
-      if (hash && NAV_ITEMS.some((i) => i.href.replace('#', '') === hash)) {
-        setActiveSection(hash)
-      }
+    const handleHash = () => {
+      const key = window.location.hash.replace('#', '')
+      if (key && Object.hasOwn(sectionIdMap, key)) scrollToKey(key, 'auto')
     }
-    window.addEventListener('hashchange', handleHashChange)
-    return () => window.removeEventListener('hashchange', handleHashChange)
+    handleHash()
+    window.addEventListener('hashchange', handleHash)
+    return () => window.removeEventListener('hashchange', handleHash)
   }, [])
 
   // Sequential word animations on scroll into view
@@ -178,12 +183,13 @@ export default function HomeClient({ projects, engineeringArticles, experience }
   useEffect(() => {
     const sectionIds = ['about-home', 'experience-home', 'works-home', 'engineering-preview', 'contact-home']
 
-    const sections = sectionIds.map((id) => {
-      const el = document.getElementById(id)
-      return { id, top: el ? el.offsetTop : 0 }
-    }).filter((s) => s.top > 0)
-
     const handleScroll = () => {
+      // 폰트 로딩·리사이즈로 레이아웃이 바뀌므로 위치를 매번 다시 계산
+      const sections = sectionIds.flatMap((id) => {
+        const el = document.getElementById(id)
+        return el ? [{ id, top: el.getBoundingClientRect().top + window.scrollY }] : []
+      })
+
       const scrollY = window.scrollY + window.innerHeight * 0.2
 
       // 페이지 맨 아래 도달 시 마지막 섹션 강제 활성화
@@ -208,14 +214,18 @@ export default function HomeClient({ projects, engineeringArticles, experience }
     }
 
     window.addEventListener('scroll', handleScroll, { passive: true })
+    window.addEventListener('resize', handleScroll)
     handleScroll()
 
-    return () => window.removeEventListener('scroll', handleScroll)
+    return () => {
+      window.removeEventListener('scroll', handleScroll)
+      window.removeEventListener('resize', handleScroll)
+    }
   }, [])
 
   return (
     <>
-      <header>
+      <header className="sticky top-0 z-50">
         <NavBar activeSection={activeSection} onNavClick={handleNavClick} />
       </header>
 
@@ -384,7 +394,7 @@ export default function HomeClient({ projects, engineeringArticles, experience }
         <div className="flex justify-between items-baseline mb-12">
           <span className="inline-block text-sm font-medium uppercase tracking-wider text-text-secondary mb-3">Engineering</span>
         </div>
-        <div className="grid grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
           {engineeringArticles.slice(0, 3).map((article) => (
             <div key={article.number} className="eng-card">
               <span className="eng-category">{article.category}</span>
