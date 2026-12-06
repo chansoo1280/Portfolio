@@ -6,7 +6,6 @@ title: 'Side Project Name'
 desc: '프로젝트를 설명하는 한 문장. 실제 구현 결과물과 기술적 선택을 시각적으로 강조합니다.'
 tech: ['Next.js', 'TypeScript', 'Tailwind']
 preview: '프로젝트 프리뷰 이미지 또는 스크린샷'
-caseStudy: '#'
 ---
 
 # Side Project Name

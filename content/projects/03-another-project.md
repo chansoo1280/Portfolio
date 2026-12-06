@@ -6,7 +6,6 @@ title: 'Another Project'
 desc: '제품으로서의 완성도와 지속 가능한 관리에 초점을 맞춘 소프트웨어 프로젝트입니다.'
 tech: ['React', 'Node.js', 'PostgreSQL']
 preview: '프로젝트 프리뷰 이미지 또는 스크린샷'
-caseStudy: '#'
 ---
 
 # Another Project

@@ -1,0 +1,77 @@
+import Link from 'next/link'
+import { notFound } from 'next/navigation'
+import type { Metadata } from 'next'
+import { loadProjects } from '../../../content/data-loader'
+
+interface Params {
+  params: Promise<{ slug: string }>
+}
+
+export async function generateStaticParams() {
+  const projects = await loadProjects()
+  return projects.map((p) => ({ slug: p.slug }))
+}
+
+export const dynamicParams = false
+
+export async function generateMetadata({ params }: Params): Promise<Metadata> {
+  const { slug } = await params
+  const project = (await loadProjects()).find((p) => p.slug === slug)
+  return project ? { title: `${project.title} — Works`, description: project.desc } : {}
+}
+
+export default async function ProjectPage({ params }: Params) {
+  const { slug } = await params
+  const projects = await loadProjects()
+  const index = projects.findIndex((p) => p.slug === slug)
+  if (index === -1) notFound()
+
+  const project = projects[index]
+  const prev = projects[index - 1]
+  const next = projects[index + 1]
+
+  return (
+    <article className="max-w-[48rem]">
+      <nav aria-label="현재 위치" className="mb-6 text-xs text-text-muted">
+        <Link href="/works" className="hover:text-text">Works</Link>
+        <span className="mx-2">/</span>
+        <span>{project.number}</span>
+      </nav>
+
+      <header className="mb-10 border-b border-border pb-8">
+        <div className="mb-4 flex items-center gap-3">
+          <span className="text-xs font-medium uppercase tracking-wider text-accent">{project.status}</span>
+          <span className="badge">{project.year}</span>
+        </div>
+        <h1 className="section-title">{project.title}</h1>
+        <p className="section-desc mb-6">{project.desc}</p>
+        <div className="project-tech mb-0">
+          {project.tech.map((t) => (
+            <span key={t} className="tech-chip">{t}</span>
+          ))}
+        </div>
+      </header>
+
+      <div className="project-preview mb-10">
+        <div className="project-preview-placeholder">{project.preview}</div>
+      </div>
+
+      <div className="doc-content" dangerouslySetInnerHTML={{ __html: project.html }} />
+
+      <nav aria-label="이전·다음 프로젝트" className="mt-16 grid grid-cols-1 gap-4 border-t border-border pt-8 sm:grid-cols-2">
+        {prev ? (
+          <Link href={`/works/${prev.slug}`} className="block border border-border p-4 hover:border-accent">
+            <span className="block text-xs text-text-muted">← 이전 프로젝트</span>
+            <span className="text-sm font-medium text-text">{prev.title}</span>
+          </Link>
+        ) : <span />}
+        {next && (
+          <Link href={`/works/${next.slug}`} className="block border border-border p-4 text-right hover:border-accent">
+            <span className="block text-xs text-text-muted">다음 프로젝트 →</span>
+            <span className="text-sm font-medium text-text">{next.title}</span>
+          </Link>
+        )}
+      </nav>
+    </article>
+  )
+}

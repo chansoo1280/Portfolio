@@ -6,7 +6,6 @@ title: 'KIYO — Offline Password Manager'
 desc: '개인정보 보호를 중심으로 설계한 Android 비밀번호 관리 애플리케이션입니다. 로컬 우선 오프라인 동작과 암호화된 볼트 저장을 지원합니다.'
 tech: ['React', 'TypeScript', 'Capacitor', 'SQLCipher']
 preview: 'KIYO 앱 프리뷰 (실제 화면 / 동작 영상 / 아키텍처 다이어그램)'
-caseStudy: '#'
 ---
 
 # KIYO — 오프라인 비밀번호 관리자

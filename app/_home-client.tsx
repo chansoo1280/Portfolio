@@ -343,9 +343,9 @@ export default function HomeClient({ projects, engineeringArticles, experience }
                 ))}
               </div>
               <div className="project-actions">
-                <a href={project.caseStudy} className="btn btn-external">
-                  프로젝트 상세 보기
-                </a>
+                <Link href={`/works/${project.slug}`} className="btn">
+                  프로젝트 상세 보기 →
+                </Link>
               </div>
             </div>
             <div className="project-preview">
