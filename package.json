@@ -9,7 +9,7 @@
     "lint": "oxlint",
     "typecheck": "tsc --noEmit",
     "preview": "npx serve out",
-    "deploy": "gh-pages -d out -b gh-pages"
+    "deploy": "gh-pages -d out -b gh-pages -t"
   },
   "dependencies": {
     "@tailwindcss/postcss": "^4.3.5",
