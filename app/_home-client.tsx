@@ -415,12 +415,12 @@ export default function HomeClient({ projects, engineeringArticles, experience }
           <p className="contact-intro">
             함께 성장할 팀을 찾고 있습니다. 아래 채널로 연락 주세요.
           </p>
-          <ul className="contact-list">
-            <li className="contact-item flex items-center justify-center gap-3 whitespace-nowrap">
+          <ul className="contact-list flex flex-col items-center gap-5 mt-10">
+            <li className="contact-item flex items-center justify-center gap-4 whitespace-nowrap">
               <strong className="font-semibold text-text-secondary">Email:</strong>
               <a href="mailto:chansoo1280@naver.com">chansoo1280@naver.com</a>
             </li>
-            <li className="contact-item flex items-center justify-center gap-3 whitespace-nowrap">
+            <li className="contact-item flex items-center justify-center gap-4 whitespace-nowrap">
               <strong className="font-semibold text-text-secondary">GitHub:</strong>
               <ExternalLink href="https://github.com/chansoo1280">github.com/chansoo1280</ExternalLink>
             </li>
