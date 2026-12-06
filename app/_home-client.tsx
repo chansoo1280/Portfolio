@@ -40,7 +40,6 @@ interface HomeClientProps {
 const NAV_ITEMS: NavItem[] = [
   { href: '#home', label: 'Home' },
   { href: '#about', label: 'About' },
-  { href: '#experience', label: 'Experience' },
   { href: '#works', label: 'Works' },
   { href: '#engineering', label: 'Engineering' },
   { href: '#contact', label: 'Contact' },
@@ -181,7 +180,7 @@ export default function HomeClient({ projects, engineeringArticles, experience }
 
   // 홈 내 스크롤 위치에 따라 active 섹션 업데이트
   useEffect(() => {
-    const sectionIds = ['about-home', 'experience-home', 'works-home', 'engineering-preview', 'contact-home']
+    const sectionIds = ['about-home', 'works-home', 'engineering-preview', 'contact-home']
 
     const handleScroll = () => {
       // 폰트 로딩·리사이즈로 레이아웃이 바뀌므로 위치를 매번 다시 계산
@@ -316,38 +315,6 @@ export default function HomeClient({ projects, engineeringArticles, experience }
 
       <Divider />
 
-      {/* Experience */}
-      <section id="experience-home" className="px-6 py-24">
-        <div className="mb-16 text-left">
-          <span className="inline-block text-sm font-medium uppercase tracking-wider text-text-secondary mb-3">Experience</span>
-          <h2 className="section-title">경력</h2>
-          <p className="section-desc">
-            2020년부터 프론트엔드 개발자로 근무하며 다양한 도메인의 서비스 개발을 주도했습니다.
-          </p>
-        </div>
-
-        {experience.map((exp) => (
-          <div key={exp.company} className="mb-16">
-            <div className="mb-4">
-              <span className="badge text-xs mb-2">{exp.period}</span>
-              <div className="flex items-baseline gap-4 flex-wrap">
-                <h3 className="text-lg font-semibold text-text">{exp.company}</h3>
-                <span className="text-sm text-text-secondary">{exp.role}</span>
-              </div>
-            </div>
-            <ul className="flex flex-col gap-2">
-              {exp.projects.map((proj, idx) => (
-                <li key={idx} className="text-sm text-text-secondary flex items-baseline gap-3">
-                  <span className="text-xs font-medium text-text-muted whitespace-nowrap">{proj.period}</span>
-                  <span className="text-text">{proj.name}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </section>
-
-      <Divider />
       <section id="works-home" className="px-6 py-24">
         <div className="flex justify-between items-baseline mb-20">
           <div>
@@ -385,6 +352,37 @@ export default function HomeClient({ projects, engineeringArticles, experience }
             </div>
           </div>
         ))}
+        {/* Experience (Works 안의 하위 섹션) */}
+        <div id="experience-home" className="pt-24">
+          <div className="mb-16 text-left">
+            <span className="inline-block text-sm font-medium uppercase tracking-wider text-text-secondary mb-3">Experience</span>
+            <h2 className="section-title">경력</h2>
+            <p className="section-desc">
+              2020년부터 프론트엔드 개발자로 근무하며 다양한 도메인의 서비스 개발을 주도했습니다.
+            </p>
+          </div>
+
+          {experience.map((exp) => (
+            <div key={exp.company} className="mb-16">
+              <div className="mb-4">
+                <span className="badge text-xs mb-2">{exp.period}</span>
+                <div className="flex items-baseline gap-4 flex-wrap">
+                  <h3 className="text-lg font-semibold text-text">{exp.company}</h3>
+                  <span className="text-sm text-text-secondary">{exp.role}</span>
+                </div>
+              </div>
+              <ul className="flex flex-col gap-2">
+                {exp.projects.map((proj, idx) => (
+                  <li key={idx} className="text-sm text-text-secondary flex items-baseline gap-3">
+                    <span className="text-xs font-medium text-text-muted whitespace-nowrap">{proj.period}</span>
+                    <span className="text-text">{proj.name}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+
+        </div>
       </section>
 
       <Divider />
