@@ -344,6 +344,7 @@
 
 /* Engineering card / category */
 .eng-card {
+  word-break: keep-all;
   border: 1px solid var(--border);
   padding: var(--space-6);
   border-radius: var(--radius);
@@ -357,6 +358,21 @@
   text-transform: uppercase;
   letter-spacing: 0.05em;
   margin-bottom: var(--space-3);
+}
+
+.eng-card h3 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.4;
+  margin-bottom: var(--space-3);
+}
+
+.eng-card p {
+  font-size: 0.9375rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: var(--space-4);
 }
 
 .read-time {
