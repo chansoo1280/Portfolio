@@ -320,7 +320,7 @@ export default function HomeClient({ projects, engineeringArticles, experience }
           <div>
             <span className="inline-block text-sm font-medium uppercase tracking-wider text-text-secondary mb-3">Works</span>
             <h2 className="section-title mb-0">
-              개인 프로젝트
+              프로젝트 &amp; 경력
             </h2>
           </div>
           <span className="text-sm font-medium text-text-secondary">{projects.length} projects</span>
