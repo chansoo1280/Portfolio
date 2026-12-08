@@ -251,7 +251,7 @@ export default function HomeClient({ projects, engineeringArticles, experience }
                 <span className="highlight-word" data-text="문제">문제</span>를 <span className="underline-word">정의</span>하고, <span className="highlight-word" data-text="끝">끝</span>까지 <span className="underline-word">해결</span>합니다.
               </p>
               <p className="hero-desc">
-                프론트엔드를 중심으로 백엔드와 배포까지, 실제로 동작하는 결과물이 될 때까지 책임집니다.
+                프론트엔드를 중심으로 백엔드와 배포, 출시 후 운영까지 책임집니다.
               </p>
               <div className="hero-cta">
                 <a href="#works-home" className="btn" onClick={(e) => { e.preventDefault(); handleNavClick('works') }}>
@@ -384,6 +384,11 @@ export default function HomeClient({ projects, engineeringArticles, experience }
             </ul>
           </div>
         ))}
+
+        <Link href="/engineering/why-i-started-developing-again" className="btn">
+          다시 개발을 시작한 이유
+          <ArrowIcon />
+        </Link>
       </section>
 
       <Divider />
