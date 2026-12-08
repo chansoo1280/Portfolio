@@ -84,7 +84,7 @@ const scrollToKey = (key: string, behavior: ScrollBehavior) => {
 function NavBar({ activeSection, onNavClick }: NavBarProps) {
   return (
     <nav className="bg-bg border-b border-border">
-      <div className="mx-auto flex max-w-[64rem] flex-col gap-3 py-4 md:flex-row md:items-center md:justify-between md:gap-0 md:py-0 md:h-[4.5rem] px-6">
+      <div className="mx-auto flex max-w-[64rem] flex-col gap-3 py-4 min-[480px]:flex-row min-[480px]:items-center min-[480px]:justify-between min-[480px]:gap-6 min-[480px]:py-0 min-[480px]:h-[4.5rem] px-6">
       <a
         href="#home"
         onClick={(e) => {
@@ -95,7 +95,7 @@ function NavBar({ activeSection, onNavClick }: NavBarProps) {
       >
         포트폴리오
       </a>
-      <ul className="nav-list flex justify-between whitespace-nowrap py-1 md:justify-start md:gap-6 md:py-0 md:text-base">
+      <ul className="nav-list flex justify-end whitespace-nowrap py-1 md:justify-start md:gap-6 md:py-0 md:text-base">
         {NAV_ITEMS.map((item) => {
           const key = item.href.replace('#', '')
           return (

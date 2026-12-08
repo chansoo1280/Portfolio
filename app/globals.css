@@ -680,7 +680,7 @@
 
 /* 모바일 메뉴: 화면 폭에 맞춰 글자 크기를 줄여 320px까지 한 줄에 들어가게 함 */
 .nav-list {
-  gap: 0.25rem;
+  gap: clamp(0.25rem, 2vw, 0.75rem);
   font-size: clamp(0.75rem, 3.7vw, 0.875rem);
 }
 
