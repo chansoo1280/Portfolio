@@ -293,11 +293,11 @@ export default function HomeClient({ projects, engineeringArticles, experience }
               개발 철학
             </h3>
             <div className="flex flex-col gap-3">
-              <div className="philosophy-item"><strong className="philosophy-title">사용자 중심</strong> — 사용자가 실제로 겪는 불편을 기준으로 기능을 만들고 개선합니다.</div>
-              <div className="philosophy-item"><strong className="philosophy-title">자동화</strong> — 반복 작업은 최대한 AI와 도구에 맡기고, 개발자는 무엇을 만들지 판단하고 결정하는 데 집중합니다.</div>
-              <div className="philosophy-item"><strong className="philosophy-title">지속 가능성</strong> — 양보다 꾸준한 개선을 목표로, 기능을 늘리기 전에 프로젝트의 완성도를 먼저 높입니다.</div>
-              <div className="philosophy-item"><strong className="philosophy-title">성장 마인드셋</strong> — 한계를 정하지 않고 계속 배우며 영역을 넓혀 갑니다.</div>
-              <div className="philosophy-item"><strong className="philosophy-title">오너십</strong> — AI 생성 코드를 포함해 결과물에 책임을 집니다.</div>
+              <div className="philosophy-item"><strong className="philosophy-title">사용자 중심</strong> — <span className="key-phrase">사용자가 실제로 겪는 불편</span>을 기준으로 기능을 만들고 개선합니다.</div>
+              <div className="philosophy-item"><strong className="philosophy-title">자동화</strong> — 반복 작업은 최대한 AI와 도구에 맡기고, 개발자는 <span className="key-phrase">무엇을 만들지 판단하고 결정</span>하는 데 집중합니다.</div>
+              <div className="philosophy-item"><strong className="philosophy-title">지속 가능성</strong> — 양보다 꾸준한 개선을 목표로, 기능을 늘리기 전에 <span className="key-phrase">프로젝트의 완성도</span>를 먼저 높입니다.</div>
+              <div className="philosophy-item"><strong className="philosophy-title">성장 마인드셋</strong> — 한계를 정하지 않고 <span className="key-phrase">계속 배우며</span> 영역을 넓혀 갑니다.</div>
+              <div className="philosophy-item"><strong className="philosophy-title">오너십</strong> — AI 생성 코드를 포함해 <span className="key-phrase">결과물에 책임</span>을 집니다.</div>
             </div>
           </div>
 
