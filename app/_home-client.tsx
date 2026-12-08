@@ -303,6 +303,7 @@ export default function HomeClient({ projects, engineeringArticles, experience }
             <div className="flex flex-wrap gap-3">
               <span className="stack-tag">React</span>
               <span className="stack-tag">TypeScript</span>
+              <span className="stack-tag">GitHub Actions</span>
             </div>
           </div>
         </div>
