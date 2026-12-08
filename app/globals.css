@@ -160,7 +160,13 @@
   border: 1px solid var(--border);
   border-radius: var(--radius);
   cursor: pointer;
-  transition: border-color 0.2s, color 0.2s;
+  transition: border-color 0.2s, color 0.2s, background-color 0.2s;
+}
+
+.btn:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent-light) 45%, transparent);
 }
 
 .btn:focus-visible {
@@ -168,9 +174,48 @@
   outline-offset: 2px;
 }
 
-.btn-external::after {
-  content: '\2197';
+/* 화살표 아이콘: 부모에 hover하면 가리키는 방향으로 살짝 이동 */
+.icon {
+  flex-shrink: 0;
+  width: 1em;
+  height: 1em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .icon {
+    transition: transform 0.2s ease;
+  }
+
+  :is(a, button):hover .icon-right { transform: translateX(3px); }
+  :is(a, button):hover .icon-left { transform: translateX(-3px); }
+  :is(a, button):hover .icon-up-right { transform: translate(2px, -2px); }
+  :is(a, button):hover .icon-down { transform: translateY(3px); }
+}
+
+/* 이전·다음 카드 */
+.pager-card {
+  display: block;
+  border: 1px solid var(--border);
+  padding: var(--space-4);
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.pager-card:hover {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent-light) 30%, transparent);
+}
+
+.pager-card-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
   font-size: 0.75rem;
+  color: var(--text-muted);
+  transition: color 0.2s;
+}
+
+.pager-card:hover .pager-card-label {
+  color: var(--accent);
 }
 
 /* Badge */
@@ -392,7 +437,7 @@
 }
 
 .read-link:hover {
-  text-decoration: underline;
+  color: var(--accent-hover);
 }
 
 /* Project */

@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import type { Project, EngineeringArticle } from '../content/data-loader'
 import { ProjectLinks } from './_components/project-links'
+import { ArrowIcon } from './_components/icon'
 
 interface NavItem {
   href: string
@@ -109,8 +110,9 @@ function Divider() {
 
 function ExternalLink({ children, href }: ExternalLinkProps) {
   return (
-    <a href={href} className="btn btn-external" target="_blank" rel="noopener noreferrer">
+    <a href={href} className="btn" target="_blank" rel="noopener noreferrer">
       {children}
+      <ArrowIcon direction="up-right" />
     </a>
   )
 }
@@ -252,9 +254,11 @@ export default function HomeClient({ projects, engineeringArticles, experience }
               <div className="hero-cta">
                 <a href="#works-home" className="btn" onClick={(e) => { e.preventDefault(); handleNavClick('works') }}>
                   프로젝트 보기
+                  <ArrowIcon />
                 </a>
-                <a href="#experience-home" className="btn btn-external" onClick={(e) => { e.preventDefault(); handleNavClick('experience') }}>
+                <a href="#experience-home" className="btn" onClick={(e) => { e.preventDefault(); handleNavClick('experience') }}>
                   경력 보기
+                  <ArrowIcon direction="down" />
                 </a>
               </div>
               <div className="hero-meta">
@@ -349,7 +353,8 @@ export default function HomeClient({ projects, engineeringArticles, experience }
               </div>
               <div className="project-actions">
                 <Link href={`/works/${project.slug}`} className="btn">
-                  프로젝트 상세 보기 →
+                  프로젝트 상세 보기
+                  <ArrowIcon />
                 </Link>
                 <ProjectLinks project={project} />
               </div>
@@ -401,8 +406,9 @@ export default function HomeClient({ projects, engineeringArticles, experience }
             <span className="inline-block text-sm font-medium uppercase tracking-wider text-text-secondary mb-3">Engineering</span>
             <h2 className="section-title mb-0">엔지니어링 글</h2>
           </div>
-          <Link href="/engineering" className="text-sm font-medium text-accent whitespace-nowrap hover:underline">
-            전체 보기 →
+          <Link href="/engineering" className="inline-flex items-center gap-1 text-sm font-medium text-accent whitespace-nowrap transition-colors hover:text-accent-hover">
+            전체 보기
+            <ArrowIcon />
           </Link>
         </div>
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -413,7 +419,8 @@ export default function HomeClient({ projects, engineeringArticles, experience }
               <p>{article.desc}</p>
               <span className="read-time">{article.readTime}</span>
               <Link href={`/engineering/${article.slug}`} className="read-link">
-                글 읽기 →
+                글 읽기
+                <ArrowIcon />
               </Link>
             </div>
           ))}

@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { ArrowIcon } from './icon'
 import DocsSidebar, { type SidebarItem } from './docs-sidebar'
 
 interface DocsShellProps {
@@ -19,8 +20,9 @@ export default function DocsShell({ base, title, listLabel, ariaLabel, items, ch
           <Link href={base} className="text-lg font-semibold tracking-tight text-text">
             {title} <span className="text-text-muted font-medium">Docs</span>
           </Link>
-          <Link href="/" className="text-sm text-text-secondary hover:text-text">
-            ← 포트폴리오로
+          <Link href="/" className="inline-flex items-center gap-1 text-sm text-text-secondary transition-colors hover:text-accent">
+            <ArrowIcon direction="left" />
+            포트폴리오로
           </Link>
         </div>
       </header>
