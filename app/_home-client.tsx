@@ -248,10 +248,10 @@ export default function HomeClient({ projects, engineeringArticles, experience }
                 프론트엔드 개발자 · 프로덕트 엔지니어
               </div>
               <p className="hero-tagline">
-                <span className="highlight-word" data-text="문제">문제</span>를 <span className="underline-word">이해</span>하고, <span className="highlight-word" data-text="끝">끝</span>까지 <span className="underline-word">해결</span>합니다.
+                <span className="highlight-word" data-text="문제">문제</span>를 <span className="underline-word">정의</span>하고, <span className="highlight-word" data-text="끝">끝</span>까지 <span className="underline-word">해결</span>합니다.
               </p>
               <p className="hero-desc">
-                무엇을 만들어야 하는지 고민하고, 실제 사용 가능한 결과물로 완성하는 개발자입니다.
+                프론트엔드를 중심으로 백엔드와 배포까지, 실제로 동작하는 결과물이 될 때까지 책임집니다.
               </p>
               <div className="hero-cta">
                 <a href="#works-home" className="btn" onClick={(e) => { e.preventDefault(); handleNavClick('works') }}>
