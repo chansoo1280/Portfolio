@@ -190,6 +190,7 @@
   :is(a, button):hover .icon-left { transform: translateX(-3px); }
   :is(a, button):hover .icon-up-right { transform: translate(2px, -2px); }
   :is(a, button):hover .icon-down { transform: translateY(3px); }
+  :is(a, button):hover .icon-up { transform: translateY(-3px); }
 }
 
 /* 이전·다음 카드 */
@@ -637,4 +638,43 @@
     padding-left: 1rem;
     color: var(--color-text-secondary);
   }
+}
+
+/* 맨 위로 버튼 (스크롤을 내리면 오른쪽 아래에 나타남) */
+.scroll-top {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s, opacity 0.2s, transform 0.2s;
+}
+
+.scroll-top:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.scroll-top[data-hidden='true'] {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(0.5rem);
+}
+
+/* 아주 좁은 화면에서는 메뉴를 가로 스크롤 (스크롤바는 숨김) */
+.nav-list {
+  scrollbar-width: none;
+}
+
+.nav-list::-webkit-scrollbar {
+  display: none;
 }
