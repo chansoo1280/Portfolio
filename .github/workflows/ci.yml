@@ -20,6 +20,8 @@ jobs:
       - run: npm run typecheck
       - run: npm run lint
       - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run e2e
 
   # dev로 가는 PR은 검사가 통과하면 자동으로 병합한다 (master 병합은 수동)
   automerge:
