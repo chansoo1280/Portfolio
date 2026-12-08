@@ -63,6 +63,15 @@ const sectionIdMap: Record<string, string> = {
 const scrollBehavior = (): ScrollBehavior =>
   window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
 
+// 뒤로/앞으로 가기로 홈에 돌아왔는지 기억해, 이전 스크롤 위치를 애니메이션 없이 복원
+const HOME_SCROLL_KEY = 'home-scroll-y'
+let cameBackViaHistory = false
+if (typeof window !== 'undefined') {
+  window.addEventListener('popstate', () => {
+    cameBackViaHistory = true
+  })
+}
+
 const scrollToKey = (key: string, behavior: ScrollBehavior) => {
   const targetId = sectionIdMap[key]
   const el = targetId ? document.getElementById(targetId) : null
@@ -129,14 +138,30 @@ export default function HomeClient({ projects, engineeringArticles, experience }
   }
 
   // #works 같은 메뉴 해시로 직접 들어오거나 해시가 바뀌면 해당 섹션으로 이동
+  // html의 scroll-behavior: smooth를 무시하도록 'instant'로 이동
   useEffect(() => {
     const handleHash = () => {
       const key = window.location.hash.replace('#', '')
-      if (key && Object.hasOwn(sectionIdMap, key)) scrollToKey(key, 'auto')
+      if (key && Object.hasOwn(sectionIdMap, key)) scrollToKey(key, 'instant')
     }
-    handleHash()
+
+    const savedY = sessionStorage.getItem(HOME_SCROLL_KEY)
+    if (cameBackViaHistory && savedY !== null) {
+      window.scrollTo({ top: Number(savedY), behavior: 'instant' })
+    } else {
+      handleHash()
+    }
+    cameBackViaHistory = false
+
+    // 링크를 누르는 순간의 위치를 저장 (페이지가 바뀌면 이미 맨 위로 이동해 있음)
+    const saveScroll = () => sessionStorage.setItem(HOME_SCROLL_KEY, String(window.scrollY))
+
     window.addEventListener('hashchange', handleHash)
-    return () => window.removeEventListener('hashchange', handleHash)
+    document.addEventListener('click', saveScroll, true)
+    return () => {
+      window.removeEventListener('hashchange', handleHash)
+      document.removeEventListener('click', saveScroll, true)
+    }
   }, [])
 
   // Sequential word animations on scroll into view
