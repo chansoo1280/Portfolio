@@ -318,7 +318,7 @@ export default function HomeClient({ projects, engineeringArticles, experience }
       <Divider />
 
       <section id="works-home" className="px-6 py-24">
-        <div className="flex justify-between items-baseline mb-20">
+        <div className="flex justify-between items-baseline mb-16">
           <div>
             <span className="inline-block text-sm font-medium uppercase tracking-wider text-text-secondary mb-3">Works</span>
             <h2 className="section-title mb-0">
@@ -328,10 +328,8 @@ export default function HomeClient({ projects, engineeringArticles, experience }
           <span className="text-sm font-medium text-text-secondary">{projects.length} projects</span>
         </div>
 
-        <Divider />
-
-        {projects.map((project) => (
-          <div key={project.number} className="grid grid-cols-1 gap-8 py-16 border-b border-border last:border-0 md:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] md:gap-12">
+        {projects.map((project, i) => (
+          <div key={project.number} className={`grid grid-cols-1 gap-8 py-16 ${i === 0 ? 'pt-0' : ''} border-b border-border last:border-0 md:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] md:gap-12`}>
             <div className="flex flex-col gap-2">
               <span className="text-sm font-medium text-text-muted">{project.number}</span>
               <span className="text-xs font-medium text-accent uppercase tracking-wider">{project.status}</span>
