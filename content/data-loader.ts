@@ -14,6 +14,7 @@ export interface Project {
   year: string
   tech: string[]
   preview: string
+  links?: { label: string; url: string }[]
   body: string
   html: string
   [key: string]: unknown

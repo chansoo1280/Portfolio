@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import type { Project, EngineeringArticle } from '../content/data-loader'
+import { ProjectLinks } from './_components/project-links'
 
 interface NavItem {
   href: string
@@ -346,6 +347,7 @@ export default function HomeClient({ projects, engineeringArticles, experience }
                 <Link href={`/works/${project.slug}`} className="btn">
                   프로젝트 상세 보기 →
                 </Link>
+                <ProjectLinks project={project} />
               </div>
             </div>
             <div className="project-preview">

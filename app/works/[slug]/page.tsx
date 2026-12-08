@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import { loadProjects } from '../../../content/data-loader'
+import { ProjectLinks } from '../../_components/project-links'
 
 interface Params {
   params: Promise<{ slug: string }>
@@ -50,6 +51,11 @@ export default async function ProjectPage({ params }: Params) {
             <span key={t} className="tech-chip">{t}</span>
           ))}
         </div>
+        {project.links?.length ? (
+          <div className="project-actions mt-6">
+            <ProjectLinks project={project} />
+          </div>
+        ) : null}
       </header>
 
       <div className="project-preview mb-10">
