@@ -45,6 +45,7 @@ const NAV_ITEMS: NavItem[] = [
   { href: '#home', label: 'Home' },
   { href: '#about', label: 'About' },
   { href: '#works', label: 'Works' },
+  { href: '#experience', label: 'Experience' },
   { href: '#engineering', label: 'Engineering' },
   { href: '#contact', label: 'Contact' },
 ]
@@ -187,7 +188,7 @@ export default function HomeClient({ projects, engineeringArticles, experience }
 
   // 홈 내 스크롤 위치에 따라 active 섹션 업데이트
   useEffect(() => {
-    const sectionIds = ['about-home', 'works-home', 'engineering-preview', 'contact-home']
+    const sectionIds = ['about-home', 'works-home', 'experience-home', 'engineering-preview', 'contact-home']
 
     const handleScroll = () => {
       // 폰트 로딩·리사이즈로 레이아웃이 바뀌므로 위치를 매번 다시 계산
@@ -318,7 +319,7 @@ export default function HomeClient({ projects, engineeringArticles, experience }
           <div>
             <span className="inline-block text-sm font-medium uppercase tracking-wider text-text-secondary mb-3">Works</span>
             <h2 className="section-title mb-0">
-              프로젝트 &amp; 경력
+              프로젝트
             </h2>
           </div>
           <span className="text-sm font-medium text-text-secondary">{projects.length} projects</span>
@@ -350,37 +351,39 @@ export default function HomeClient({ projects, engineeringArticles, experience }
             <ProjectPreview project={project} className="project-preview--fill" />
           </div>
         ))}
-        {/* Experience (Works 안의 하위 섹션) */}
-        <div id="experience-home" className="pt-24">
-          <div className="mb-16 text-left">
-            <span className="inline-block text-sm font-medium uppercase tracking-wider text-text-secondary mb-3">Experience</span>
-            <h3 className="text-2xl font-semibold text-text mb-4">경력</h3>
-            <p className="section-desc">
-              프론트엔드 개발자로 근무하며, 실제 사용자가 쓰는 서비스를 개발했습니다.
-            </p>
-          </div>
+      </section>
 
-          {experience.map((exp) => (
-            <div key={exp.company} className="mb-16">
-              <div className="mb-4">
-                <span className="badge text-xs mb-2">{exp.period}</span>
-                <div className="flex items-baseline gap-4 flex-wrap">
-                  <h4 className="text-lg font-semibold text-text">{exp.company}</h4>
-                  <span className="text-sm text-text-secondary">{exp.role}</span>
-                </div>
-              </div>
-              <ul className="flex flex-col gap-2">
-                {exp.projects.map((proj, idx) => (
-                  <li key={idx} className="text-sm text-text-secondary flex items-baseline gap-3">
-                    <span className="text-xs font-medium text-text-muted whitespace-nowrap">{proj.period}</span>
-                    <span className="text-text">{proj.name}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+      <Divider />
 
+      {/* Experience */}
+      <section id="experience-home" className="px-6 py-24">
+        <div className="mb-16 text-left">
+          <span className="inline-block text-sm font-medium uppercase tracking-wider text-text-secondary mb-3">Experience</span>
+          <h2 className="section-title">경력</h2>
+          <p className="section-desc">
+            프론트엔드 개발자로 근무하며, 실제 사용자가 쓰는 서비스를 개발했습니다.
+          </p>
         </div>
+
+        {experience.map((exp) => (
+          <div key={exp.company} className="mb-16">
+            <div className="mb-4">
+              <span className="badge text-xs mb-2">{exp.period}</span>
+              <div className="flex items-baseline gap-4 flex-wrap">
+                <h3 className="text-lg font-semibold text-text">{exp.company}</h3>
+                <span className="text-sm text-text-secondary">{exp.role}</span>
+              </div>
+            </div>
+            <ul className="flex flex-col gap-2">
+              {exp.projects.map((proj, idx) => (
+                <li key={idx} className="text-sm text-text-secondary flex items-baseline gap-3">
+                  <span className="text-xs font-medium text-text-muted whitespace-nowrap">{proj.period}</span>
+                  <span className="text-text">{proj.name}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </section>
 
       <Divider />
