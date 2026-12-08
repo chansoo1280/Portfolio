@@ -300,25 +300,9 @@ export default function HomeClient({ projects, engineeringArticles, experience }
             <h3 className="text-xl font-semibold text-text mb-4">
               기술 스택
             </h3>
-            <div className="stack-list">
-              <div className="stack-item">
-                <strong className="text-sm font-medium uppercase tracking-wider text-text-secondary block mb-3">프론트엔드</strong>
-                <div className="flex flex-wrap gap-3 mb-8">
-                  <span className="stack-tag">React</span>
-                  <span className="stack-tag">Next.js</span>
-                  <span className="stack-tag">TypeScript</span>
-                  <span className="stack-tag">Tailwind</span>
-                </div>
-              </div>
-              <div className="stack-item">
-                <strong className="text-sm font-medium uppercase tracking-wider text-text-secondary block mb-3">백엔드 & 인프라</strong>
-                <div className="flex flex-wrap gap-3 mb-8">
-                  <span className="stack-tag">Node.js</span>
-                  <span className="stack-tag">Database</span>
-                  <span className="stack-tag">Docker</span>
-                  <span className="stack-tag">AWS</span>
-                </div>
-              </div>
+            <div className="flex flex-wrap gap-3">
+              <span className="stack-tag">React</span>
+              <span className="stack-tag">TypeScript</span>
             </div>
           </div>
         </div>
