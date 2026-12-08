@@ -327,7 +327,9 @@ export default function HomeClient({ projects, engineeringArticles, experience }
                 프론트엔드 개발자 · 프로덕트 엔지니어
               </div>
               <p className="hero-tagline">
-                <span className="highlight-word" data-text="문제">문제</span>를 <span className="underline-word">정의</span>하고, <span className="highlight-word" data-text="끝">끝</span>까지 <span className="underline-word">해결</span>합니다.
+                {/* 좁은 화면에서는 '정의하고,' 뒤에서만 줄바꿈 */}
+                <span className="inline-block whitespace-nowrap"><span className="highlight-word" data-text="문제">문제</span>를 <span className="underline-word">정의</span>하고,</span>{' '}
+                <span className="inline-block whitespace-nowrap"><span className="highlight-word" data-text="끝">끝</span>까지 <span className="underline-word">해결</span>합니다.</span>
               </p>
               <p className="hero-desc">
                 프론트엔드를 중심으로 백엔드와 배포, 출시 후 운영까지 책임집니다.
