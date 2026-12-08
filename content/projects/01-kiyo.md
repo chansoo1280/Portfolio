@@ -2,7 +2,7 @@
 number: '01'
 year: '2026'
 status: 'In Progress'
-title: 'KIYO — 오프라인 비밀번호 관리자'
+title: 'KIYO — 비밀번호 관리자'
 desc: "비밀번호와 로그인 계정을 기기 안에만 암호화해 저장하는 Android 앱입니다.\n네트워크 권한과 클라우드 동기화 없이 PIN으로 만든 키로 볼트를 암호화하고, Android 자동완성과 생체인증을 지원합니다."
 tech: ['React', 'TypeScript', 'Capacitor', 'Kotlin']
 preview: 'KIYO 앱 프리뷰 (실제 화면 / 동작 영상 / 아키텍처 다이어그램)'
@@ -11,7 +11,7 @@ links:
     url: 'https://github.com/chansoo1280/KIYO'
 ---
 
-# KIYO — 오프라인 비밀번호 관리자
+# KIYO — 비밀번호 관리자
 
 KIYO는 비밀번호와 로그인 계정을 기기 안에만 저장하는 Android 앱입니다. 서버도, 클라우드 동기화도, 회원 가입도 없습니다. 앱에 네트워크 권한 자체가 없어서 데이터가 기기 밖으로 나갈 경로를 처음부터 막았습니다.
 
