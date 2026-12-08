@@ -493,6 +493,14 @@
   justify-content: center;
 }
 
+/* 홈 Works: PC에서는 왼쪽 본문 높이에 맞춰 늘어남 */
+@media (min-width: 48rem) {
+  .project-preview--fill {
+    aspect-ratio: auto;
+    height: 100%;
+  }
+}
+
 .project-preview-placeholder {
   color: var(--text-muted);
   font-size: 0.875rem;

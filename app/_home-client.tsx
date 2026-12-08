@@ -339,7 +339,7 @@ export default function HomeClient({ projects, engineeringArticles, experience }
         <Divider />
 
         {projects.map((project) => (
-          <div key={project.number} className="grid grid-cols-1 gap-8 py-16 border-b border-border last:border-0 md:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] md:items-center md:gap-12">
+          <div key={project.number} className="grid grid-cols-1 gap-8 py-16 border-b border-border last:border-0 md:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] md:gap-12">
             <div className="flex flex-col gap-2">
               <span className="text-sm font-medium text-text-muted">{project.number}</span>
               <span className="text-xs font-medium text-accent uppercase tracking-wider">{project.status}</span>
@@ -359,7 +359,7 @@ export default function HomeClient({ projects, engineeringArticles, experience }
                 <ProjectLinks project={project} />
               </div>
             </div>
-            <div className="project-preview">
+            <div className="project-preview project-preview--fill">
               <div className="project-preview-placeholder">{project.preview}</div>
             </div>
           </div>
