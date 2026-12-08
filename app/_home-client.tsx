@@ -72,7 +72,8 @@ const scrollToKey = (key: string, behavior: ScrollBehavior) => {
 
 function NavBar({ activeSection, onNavClick }: NavBarProps) {
   return (
-    <nav className="flex flex-col gap-3 py-4 md:flex-row md:items-center md:justify-between md:gap-0 md:py-0 md:h-[4.5rem] px-6 bg-bg border-b border-border">
+    <nav className="bg-bg border-b border-border">
+      <div className="mx-auto flex max-w-[64rem] flex-col gap-3 py-4 md:flex-row md:items-center md:justify-between md:gap-0 md:py-0 md:h-[4.5rem] px-6">
       <div className="text-lg font-semibold tracking-tight text-text">포트폴리오</div>
       <ul className="flex flex-wrap gap-x-4 gap-y-2 md:gap-6">
         {NAV_ITEMS.map((item) => {
@@ -97,6 +98,7 @@ function NavBar({ activeSection, onNavClick }: NavBarProps) {
           )
         })}
       </ul>
+      </div>
     </nav>
   )
 }
@@ -230,9 +232,11 @@ export default function HomeClient({ projects, engineeringArticles, experience }
         <NavBar activeSection={activeSection} onNavClick={handleNavClick} />
       </header>
 
+      {/* 넓은 화면에서 줄이 너무 길어지지 않도록 본문 폭을 제한 */}
+      <main className="mx-auto max-w-[64rem]">
       {/* Hero 섹션 */}
       <section id="home" className="min-h-screen min-h-dvh flex items-center px-6 py-32 pb-40">
-        <div className="max-w-[72rem] mx-auto px-6">
+        <div>
           <div className="grid grid-cols-1 gap-16 items-start py-8">
             <div>
               <h1 className="hero-name">KIM CHANSOO</h1>
@@ -439,8 +443,10 @@ export default function HomeClient({ projects, engineeringArticles, experience }
         </div>
       </section>
 
+      </main>
+
       <footer className="border-t border-border px-6 py-16 text-center text-sm text-text-muted">
-        <div className="max-w-[72rem] mx-auto px-6">
+        <div className="max-w-[64rem] mx-auto px-6">
           © 2026 KIM CHANSOO. All rights reserved.
         </div>
       </footer>
