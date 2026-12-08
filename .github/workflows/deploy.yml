@@ -1,0 +1,35 @@
+name: Deploy
+
+# master에 반영되면 Linux에서 빌드·테스트한 뒤 gh-pages에 배포한다.
+# Windows에서 빌드하면 Next.js가 RSC 파일(__next.*.txt)을 폴더로 나눠 써서
+# GitHub Pages에서 클라이언트 이동이 깨지므로, 배포는 이 워크플로로만 한다.
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run e2e
+      - name: Publish out/ to gh-pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./out
+          publish_branch: gh-pages
