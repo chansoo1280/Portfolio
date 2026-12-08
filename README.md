@@ -43,7 +43,20 @@ npm run dev
 | `npm run preview` | 빌드 결과(`out/`)를 로컬에서 확인 |
 | `npm run typecheck` | 타입 검사 |
 | `npm run lint` | oxlint 실행 |
+| `npm run e2e` | Playwright e2e 테스트 (빌드된 `out/` 기준) |
 | `npm run deploy` | `out/`을 `gh-pages` 브랜치로 배포 |
+
+## e2e 테스트
+
+`e2e/`의 Playwright 테스트는 빌드된 `out/`을 `http://localhost:4173/Portfolio/`로 띄워서 페이지가 제대로 열리는지와 페이지 이동을 확인합니다.
+
+```bash
+npx playwright install chromium   # 처음 한 번
+npm run build
+npm run e2e
+```
+
+CI에서도 빌드 다음에 같은 테스트가 돌아갑니다.
 
 ## 배포
 
