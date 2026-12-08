@@ -345,7 +345,7 @@ export default function HomeClient({ projects, engineeringArticles, experience }
               <span className="text-xs font-medium text-accent uppercase tracking-wider">{project.status}</span>
               <span className="badge self-start">{project.year}</span>
               <h3 className="project-title">{project.title}</h3>
-              <p className="project-desc">{project.desc}</p>
+              <p className="project-desc whitespace-pre-line">{project.desc}</p>
               <div className="project-tech">
                 {project.tech.map((t) => (
                   <span key={t} className="tech-chip">{t}</span>

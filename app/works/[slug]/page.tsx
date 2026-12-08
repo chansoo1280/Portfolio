@@ -46,7 +46,7 @@ export default async function ProjectPage({ params }: Params) {
           <span className="badge">{project.year}</span>
         </div>
         <h1 className="section-title">{project.title}</h1>
-        <p className="section-desc mb-6">{project.desc}</p>
+        <p className="section-desc mb-6 whitespace-pre-line">{project.desc}</p>
         <div className="project-tech mb-0">
           {project.tech.map((t) => (
             <span key={t} className="tech-chip">{t}</span>
