@@ -1,9 +1,15 @@
 import { expect, test, type Page } from '@playwright/test'
 
-/** 페이지에서 난 JS 에러를 모아 두었다가 테스트 끝에 0개인지 확인한다 */
+/**
+ * 페이지에서 난 JS 에러와 실패한 요청(404 등)을 모아 두었다가 테스트 끝에 0개인지 확인한다.
+ * 링크 프리페치용 RSC 파일(__next.*.txt)이 빠지면 클라이언트 이동이 깨지므로 요청 실패도 잡는다.
+ */
 function trackErrors(page: Page) {
   const errors: string[] = []
   page.on('pageerror', (err) => errors.push(err.message))
+  page.on('response', (res) => {
+    if (res.status() >= 400) errors.push(`${res.status()} ${res.url()}`)
+  })
   return errors
 }
 
@@ -90,6 +96,10 @@ test.describe('페이지 이동', () => {
     await page.getByRole('navigation', { name: '이전·다음 글' }).getByRole('link', { name: /다음 글/ }).click()
     await expect(page).not.toHaveURL(firstUrl)
     await expect(page.getByRole('heading', { level: 1 })).not.toHaveText(firstTitle)
+
+    await page.getByRole('link', { name: '포트폴리오로' }).click()
+    await expect(page).toHaveURL(/\/Portfolio\/$/)
+    await expect(page.getByRole('heading', { level: 1, name: 'KIM CHANSOO' })).toBeVisible()
     expect(errors).toEqual([])
   })
 })
