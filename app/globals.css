@@ -670,11 +670,15 @@
   transform: translateY(0.5rem);
 }
 
-/* 아주 좁은 화면에서는 메뉴를 가로 스크롤 (스크롤바는 숨김) */
+/* 모바일 메뉴: 화면 폭에 맞춰 글자 크기를 줄여 320px까지 한 줄에 들어가게 함 */
 .nav-list {
-  scrollbar-width: none;
+  gap: 0.25rem;
+  font-size: clamp(0.75rem, 3.7vw, 0.875rem);
 }
 
-.nav-list::-webkit-scrollbar {
-  display: none;
+@media (min-width: 768px) {
+  .nav-list {
+    gap: 1.5rem;
+    font-size: 1rem;
+  }
 }
