@@ -278,7 +278,7 @@ export default function HomeClient({ projects, engineeringArticles, experience }
           <span className="inline-block text-sm font-medium uppercase tracking-wider text-text-secondary mb-3">About</span>
           <h2 className="section-title">소개</h2>
           <p className="section-desc">
-            사용자 경험을 중심으로 제품을 설계하고, 간결하고 유지보수하기 쉬운 소프트웨어를 만드는 데 관심이 있습니다.
+            사용자가 실제로 쓰는 기능을 만들고, 반복 작업은 AI와 자동화에 맡겨 더 중요한 결정에 시간을 씁니다.
           </p>
         </div>
 
@@ -290,6 +290,7 @@ export default function HomeClient({ projects, engineeringArticles, experience }
             <div className="flex flex-col gap-3">
               <div className="philosophy-item"><strong className="text-text mr-3">사용자 중심</strong> — 사용자가 실제로 겪는 불편을 기준으로 기능을 만들고 개선합니다.</div>
               <div className="philosophy-item"><strong className="text-text mr-3">자동화</strong> — 반복 작업은 최대한 AI와 도구에 맡기고, 개발자는 무엇을 만들지 판단하고 결정하는 데 집중합니다.</div>
+              <div className="philosophy-item"><strong className="text-text mr-3">학습 민첩성</strong> — 분야를 한정하지 않고, 필요한 기술은 빠르게 익혀 바로 적용합니다.</div>
               <div className="philosophy-item"><strong className="text-text mr-3">오너십</strong> — AI 생성 코드를 포함해 결과물에 책임을 집니다.</div>
             </div>
           </div>
