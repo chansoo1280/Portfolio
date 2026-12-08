@@ -368,9 +368,10 @@
   color: var(--text-secondary);
 }
 
-.philosophy-item strong {
-  color: var(--text);
-  margin-right: var(--space-3);
+.philosophy-item .philosophy-title {
+  font-weight: 500;
+  color: var(--accent);
+  margin-right: var(--space-2);
 }
 
 /* Stack item / tag */
