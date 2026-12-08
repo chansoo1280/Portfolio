@@ -278,7 +278,7 @@ export default function HomeClient({ projects, engineeringArticles, experience }
           <span className="inline-block text-sm font-medium uppercase tracking-wider text-text-secondary mb-3">About</span>
           <h2 className="section-title">소개</h2>
           <p className="section-desc">
-            사용자 경험을 중심으로 제품을 설계하고, 간결하고 유지보수하기 쉬운 소프트웨어를 만드는 데 관심이 있습니다.
+            사용자가 실제로 쓰는 기능을 만들고, 반복 작업은 AI와 자동화에 맡겨 더 중요한 결정에 시간을 씁니다.
           </p>
         </div>
 
