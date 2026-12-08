@@ -7,8 +7,8 @@ desc: '서울시 생필품 가격을 서울 전체와 25개 자치구별로 비�
 tech: ['Next.js', 'TypeScript', 'Capacitor', 'PostgreSQL']
 preview: '프로젝트 프리뷰 이미지 또는 스크린샷'
 links:
-  - label: '서비스 바로가기'
-    url: 'https://price-view.vercel.app'
+  - label: 'Google Play'
+    url: 'https://play.google.com/store/apps/details?id=io.github.chansoo1280.priceview'
 ---
 
 # 알고싶은 서울물가
