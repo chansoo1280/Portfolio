@@ -43,7 +43,6 @@ interface HomeClientProps {
 }
 
 const NAV_ITEMS: NavItem[] = [
-  { href: '#home', label: 'Home' },
   { href: '#about', label: 'About' },
   { href: '#works', label: 'Works' },
   { href: '#experience', label: 'Experience' },
@@ -86,8 +85,17 @@ function NavBar({ activeSection, onNavClick }: NavBarProps) {
   return (
     <nav className="bg-bg border-b border-border">
       <div className="mx-auto flex max-w-[64rem] flex-col gap-3 py-4 md:flex-row md:items-center md:justify-between md:gap-0 md:py-0 md:h-[4.5rem] px-6">
-      <div className="text-lg font-semibold tracking-tight text-text">포트폴리오</div>
-      <ul className="flex flex-wrap gap-x-4 gap-y-2 md:gap-6">
+      <a
+        href="#home"
+        onClick={(e) => {
+          e.preventDefault()
+          onNavClick('home')
+        }}
+        className="text-lg font-semibold tracking-tight text-text"
+      >
+        포트폴리오
+      </a>
+      <ul className="nav-list flex gap-x-2.5 overflow-x-auto py-1 md:py-0 whitespace-nowrap text-sm md:gap-6 md:overflow-visible md:text-base">
         {NAV_ITEMS.map((item) => {
           const key = item.href.replace('#', '')
           return (
@@ -112,6 +120,31 @@ function NavBar({ activeSection, onNavClick }: NavBarProps) {
       </ul>
       </div>
     </nav>
+  )
+}
+
+/** 스크롤을 어느 정도 내리면 오른쪽 아래에 나타나는 '맨 위로' 버튼 */
+function ScrollTopButton({ onClick }: { onClick: () => void }) {
+  const [visible, setVisible] = useState(false)
+
+  useEffect(() => {
+    const update = () => setVisible(window.scrollY > window.innerHeight * 0.6)
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    return () => window.removeEventListener('scroll', update)
+  }, [])
+
+  return (
+    <button
+      type="button"
+      className="scroll-top"
+      data-hidden={!visible}
+      aria-label="맨 위로"
+      tabIndex={visible ? 0 : -1}
+      onClick={onClick}
+    >
+      <ArrowIcon direction="up" />
+    </button>
   )
 }
 
@@ -260,6 +293,7 @@ export default function HomeClient({ projects, engineeringArticles, experience }
 
   return (
     <>
+      <ScrollTopButton onClick={() => handleNavClick('home')} />
       <header className="sticky top-0 z-50">
         <NavBar activeSection={activeSection} onNavClick={handleNavClick} />
       </header>
