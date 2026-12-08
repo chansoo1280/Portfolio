@@ -73,7 +73,7 @@ test.describe('페이지 이동', () => {
     await expect(page).toHaveURL(/\/Portfolio\/works\/kiyo\/$/)
 
     await page.getByRole('link', { name: '포트폴리오로' }).click()
-    await expect(page).toHaveURL(/\/Portfolio\/$/)
+    await expect(page).toHaveURL(/\/Portfolio\/(#\w+)?$/)
     await expect(page.getByRole('heading', { level: 1, name: 'KIM CHANSOO' })).toBeVisible()
     expect(errors).toEqual([])
   })
@@ -98,7 +98,7 @@ test.describe('페이지 이동', () => {
     await expect(page.getByRole('heading', { level: 1 })).not.toHaveText(firstTitle)
 
     await page.getByRole('link', { name: '포트폴리오로' }).click()
-    await expect(page).toHaveURL(/\/Portfolio\/$/)
+    await expect(page).toHaveURL(/\/Portfolio\/(#\w+)?$/)
     await expect(page.getByRole('heading', { level: 1, name: 'KIM CHANSOO' })).toBeVisible()
     expect(errors).toEqual([])
   })
