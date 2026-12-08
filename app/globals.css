@@ -366,7 +366,7 @@
 .key-phrase {
   color: var(--text);
   text-decoration: underline;
-  text-decoration-color: var(--accent);
+  text-decoration-color: color-mix(in srgb, var(--accent) 30%, transparent);
   text-decoration-thickness: 2px;
   text-underline-offset: 4px;
 }
