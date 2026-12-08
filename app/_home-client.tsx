@@ -95,7 +95,7 @@ function NavBar({ activeSection, onNavClick }: NavBarProps) {
       >
         포트폴리오
       </a>
-      <ul className="nav-list flex justify-between whitespace-nowrap py-1 md:justify-start md:gap-6 md:py-0 md:text-base">
+      <ul className="nav-list flex justify-end whitespace-nowrap py-1 md:justify-start md:gap-6 md:py-0 md:text-base">
         {NAV_ITEMS.map((item) => {
           const key = item.href.replace('#', '')
           return (
