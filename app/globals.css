@@ -89,6 +89,11 @@
 
 /* 요소 기본 스타일은 base 레이어에 둬야 text-accent 같은 유틸리티가 덮어쓸 수 있음 */
 @layer base {
+  /* 섹션으로 이동할 때 상단 고정 메뉴 높이만큼 띄움 (--nav-height는 홈에서 측정) */
+  html {
+    scroll-padding-top: var(--nav-height, 0px);
+  }
+
   @media (prefers-reduced-motion: no-preference) {
     html {
       scroll-behavior: smooth;
