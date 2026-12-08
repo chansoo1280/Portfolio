@@ -265,7 +265,10 @@ export default function HomeClient({ projects, engineeringArticles, experience }
               </div>
               <div className="hero-meta">
                 <span>대한민국, 서울</span>
-                <span>협업 및 채용 제안 환영</span>
+                <a href="#contact-home" className="inline-flex items-center gap-1 text-accent transition-colors hover:text-accent-hover" onClick={(e) => { e.preventDefault(); handleNavClick('contact') }}>
+                  협업 및 채용 제안 환영
+                  <ArrowIcon direction="down" />
+                </a>
               </div>
             </div>
           </div>
