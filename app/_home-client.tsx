@@ -6,6 +6,7 @@ import type { Project, EngineeringArticle } from '../content/data-loader'
 import { ProjectLinks } from './_components/project-links'
 import { ArrowIcon } from './_components/icon'
 import { ProjectPreview } from './_components/project-preview'
+import { HOME_RESTORE_KEY, HOME_SCROLL_KEY } from './_components/home-scroll'
 
 interface NavItem {
   href: string
@@ -42,7 +43,6 @@ interface HomeClientProps {
 }
 
 const NAV_ITEMS: NavItem[] = [
-  { href: '#home', label: 'Home' },
   { href: '#about', label: 'About' },
   { href: '#works', label: 'Works' },
   { href: '#experience', label: 'Experience' },
@@ -64,7 +64,6 @@ const scrollBehavior = (): ScrollBehavior =>
   window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
 
 // 뒤로/앞으로 가기로 홈에 돌아왔는지 기억해, 이전 스크롤 위치를 애니메이션 없이 복원
-const HOME_SCROLL_KEY = 'home-scroll-y'
 let cameBackViaHistory = false
 if (typeof window !== 'undefined') {
   window.addEventListener('popstate', () => {
@@ -85,9 +84,18 @@ const scrollToKey = (key: string, behavior: ScrollBehavior) => {
 function NavBar({ activeSection, onNavClick }: NavBarProps) {
   return (
     <nav className="bg-bg border-b border-border">
-      <div className="mx-auto flex max-w-[64rem] flex-col gap-3 py-4 md:flex-row md:items-center md:justify-between md:gap-0 md:py-0 md:h-[4.5rem] px-6">
-      <div className="text-lg font-semibold tracking-tight text-text">포트폴리오</div>
-      <ul className="flex flex-wrap gap-x-4 gap-y-2 md:gap-6">
+      <div className="mx-auto flex max-w-[64rem] flex-col gap-3 py-4 min-[480px]:flex-row min-[480px]:items-center min-[480px]:justify-between min-[480px]:gap-6 min-[480px]:py-0 min-[480px]:h-[4.5rem] px-6">
+      <a
+        href="#home"
+        onClick={(e) => {
+          e.preventDefault()
+          onNavClick('home')
+        }}
+        className="text-lg font-semibold tracking-tight text-text"
+      >
+        포트폴리오
+      </a>
+      <ul className="nav-list flex justify-end whitespace-nowrap py-1 md:justify-start md:gap-6 md:py-0 md:text-base">
         {NAV_ITEMS.map((item) => {
           const key = item.href.replace('#', '')
           return (
@@ -115,6 +123,31 @@ function NavBar({ activeSection, onNavClick }: NavBarProps) {
   )
 }
 
+/** 스크롤을 어느 정도 내리면 오른쪽 아래에 나타나는 '맨 위로' 버튼 */
+function ScrollTopButton({ onClick }: { onClick: () => void }) {
+  const [visible, setVisible] = useState(false)
+
+  useEffect(() => {
+    const update = () => setVisible(window.scrollY > window.innerHeight * 0.6)
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    return () => window.removeEventListener('scroll', update)
+  }, [])
+
+  return (
+    <button
+      type="button"
+      className="scroll-top"
+      data-hidden={!visible}
+      aria-label="맨 위로"
+      tabIndex={visible ? 0 : -1}
+      onClick={onClick}
+    >
+      <ArrowIcon direction="up" />
+    </button>
+  )
+}
+
 function Divider() {
   return <hr className="divider" />
 }
@@ -138,6 +171,21 @@ export default function HomeClient({ projects, engineeringArticles, experience }
   }
 
   // #works 같은 메뉴 해시로 직접 들어오거나 해시가 바뀌면 해당 섹션으로 이동
+  // 상단 고정 메뉴 높이를 CSS 변수로 알려 섹션 이동 시 제목이 메뉴에 가리지 않게 함
+  // (globals.css의 html { scroll-padding-top: var(--nav-height) })
+  useEffect(() => {
+    const header = document.querySelector('header')
+    if (!header) return
+    const update = () => document.documentElement.style.setProperty('--nav-height', `${header.offsetHeight}px`)
+    update()
+    const observer = new ResizeObserver(update)
+    observer.observe(header)
+    return () => {
+      observer.disconnect()
+      document.documentElement.style.removeProperty('--nav-height')
+    }
+  }, [])
+
   // html의 scroll-behavior: smooth를 무시하도록 'instant'로 이동
   useEffect(() => {
     const handleHash = () => {
@@ -146,7 +194,10 @@ export default function HomeClient({ projects, engineeringArticles, experience }
     }
 
     const savedY = sessionStorage.getItem(HOME_SCROLL_KEY)
-    if (cameBackViaHistory && savedY !== null) {
+    // 뒤로가기 또는 상세 페이지의 '포트폴리오로'로 돌아오면 이전 위치로
+    const wantsRestore = cameBackViaHistory || sessionStorage.getItem(HOME_RESTORE_KEY) === '1'
+    sessionStorage.removeItem(HOME_RESTORE_KEY)
+    if (wantsRestore && savedY !== null) {
       window.scrollTo({ top: Number(savedY), behavior: 'instant' })
     } else {
       handleHash()
@@ -222,7 +273,9 @@ export default function HomeClient({ projects, engineeringArticles, experience }
         return el ? [{ id, top: el.getBoundingClientRect().top + window.scrollY }] : []
       })
 
-      const scrollY = window.scrollY + window.innerHeight * 0.2
+      // 상단 고정 메뉴가 가리는 높이를 빼고, 보이는 영역의 위쪽 20% 지점을 기준으로 판단
+      const navHeight = document.querySelector('header')?.offsetHeight ?? 0
+      const scrollY = window.scrollY + navHeight + (window.innerHeight - navHeight) * 0.2
 
       // 페이지 맨 아래 도달 시 마지막 섹션 강제 활성화
       const scrollHeight = Math.max(
@@ -257,6 +310,7 @@ export default function HomeClient({ projects, engineeringArticles, experience }
 
   return (
     <>
+      <ScrollTopButton onClick={() => handleNavClick('home')} />
       <header className="sticky top-0 z-50">
         <NavBar activeSection={activeSection} onNavClick={handleNavClick} />
       </header>
@@ -273,7 +327,9 @@ export default function HomeClient({ projects, engineeringArticles, experience }
                 프론트엔드 개발자 · 프로덕트 엔지니어
               </div>
               <p className="hero-tagline">
-                <span className="highlight-word" data-text="문제">문제</span>를 <span className="underline-word">정의</span>하고, <span className="highlight-word" data-text="끝">끝</span>까지 <span className="underline-word">해결</span>합니다.
+                {/* 좁은 화면에서는 '정의하고,' 뒤에서만 줄바꿈 */}
+                <span className="inline-block whitespace-nowrap"><span className="highlight-word" data-text="문제">문제</span>를 <span className="underline-word">정의</span>하고,</span>{' '}
+                <span className="inline-block whitespace-nowrap"><span className="highlight-word" data-text="끝">끝</span>까지 <span className="underline-word">해결</span>합니다.</span>
               </p>
               <p className="hero-desc">
                 프론트엔드를 중심으로 백엔드와 배포, 출시 후 운영까지 책임집니다.

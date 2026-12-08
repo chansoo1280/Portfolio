@@ -89,6 +89,11 @@
 
 /* 요소 기본 스타일은 base 레이어에 둬야 text-accent 같은 유틸리티가 덮어쓸 수 있음 */
 @layer base {
+  /* 섹션으로 이동할 때 상단 고정 메뉴 높이만큼 띄움 (--nav-height는 홈에서 측정) */
+  html {
+    scroll-padding-top: var(--nav-height, 0px);
+  }
+
   @media (prefers-reduced-motion: no-preference) {
     html {
       scroll-behavior: smooth;
@@ -96,6 +101,9 @@
   }
 
   body {
+    /* 한글 포함 단어 중간에서 줄바꿈하지 않음. 긴 URL·코드처럼 한 줄에 안 들어가는 것만 예외로 끊음 */
+    word-break: keep-all;
+    overflow-wrap: break-word;
     font-family: var(--font-sans);
     font-size: 1rem;
     line-height: 1.6;
@@ -190,6 +198,7 @@
   :is(a, button):hover .icon-left { transform: translateX(-3px); }
   :is(a, button):hover .icon-up-right { transform: translate(2px, -2px); }
   :is(a, button):hover .icon-down { transform: translateY(3px); }
+  :is(a, button):hover .icon-up { transform: translateY(-3px); }
 }
 
 /* 이전·다음 카드 */
@@ -636,5 +645,48 @@
     border-left: 3px solid var(--color-accent);
     padding-left: 1rem;
     color: var(--color-text-secondary);
+  }
+}
+
+/* 맨 위로 버튼 (스크롤을 내리면 오른쪽 아래에 나타남) */
+.scroll-top {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s, opacity 0.2s, transform 0.2s;
+}
+
+.scroll-top:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.scroll-top[data-hidden='true'] {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(0.5rem);
+}
+
+/* 모바일 메뉴: 화면 폭에 맞춰 글자 크기를 줄여 320px까지 한 줄에 들어가게 함 */
+.nav-list {
+  gap: clamp(0.25rem, 2vw, 0.75rem);
+  font-size: clamp(0.75rem, 3.7vw, 0.875rem);
+}
+
+@media (min-width: 768px) {
+  .nav-list {
+    gap: 1.5rem;
+    font-size: 1rem;
   }
 }
