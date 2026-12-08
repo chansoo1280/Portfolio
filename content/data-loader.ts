@@ -47,10 +47,11 @@ async function loadMarkdownFiles<T extends Record<string, unknown>>(
     files
       .filter((f) => f.endsWith('.md'))
       .sort()
-      .map(async (file) => {
+      .map(async (file): Promise<T | null> => {
         const filePath = path.join(dir, file)
         const fileContent = await fs.readFile(filePath, 'utf-8')
         const { data, content: raw } = matter(fileContent)
+        if (data.hidden === true) return null
         // 페이지가 제목을 따로 보여주므로 본문 맨 앞의 '# 제목' 줄은 뺀다
         const content = raw.replace(/^\s*# .*\n+/, '')
         return {
@@ -62,7 +63,7 @@ async function loadMarkdownFiles<T extends Record<string, unknown>>(
         } as unknown as T
       })
   )
-  return items
+  return items.filter((item): item is T => item !== null)
 }
 
 export async function loadProjects(): Promise<Project[]> {
