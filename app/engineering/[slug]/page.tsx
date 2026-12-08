@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { ArrowIcon } from '../../_components/icon'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import { loadEngineeringArticles } from '../../../content/data-loader'
@@ -48,15 +49,15 @@ export default async function EngineeringArticlePage({ params }: Params) {
 
       <nav aria-label="이전·다음 글" className="mt-16 grid grid-cols-1 gap-4 border-t border-border pt-8 sm:grid-cols-2">
         {prev ? (
-          <Link href={`/engineering/${prev.slug}`} className="block border border-border p-4 hover:border-accent">
-            <span className="block text-xs text-text-muted">← 이전 글</span>
-            <span className="text-sm font-medium text-text">{prev.title}</span>
+          <Link href={`/engineering/${prev.slug}`} className="pager-card">
+            <span className="pager-card-label"><ArrowIcon direction="left" />이전 글</span>
+            <span className="block text-sm font-medium text-text">{prev.title}</span>
           </Link>
         ) : <span />}
         {next && (
-          <Link href={`/engineering/${next.slug}`} className="block border border-border p-4 text-right hover:border-accent">
-            <span className="block text-xs text-text-muted">다음 글 →</span>
-            <span className="text-sm font-medium text-text">{next.title}</span>
+          <Link href={`/engineering/${next.slug}`} className="pager-card text-right">
+            <span className="pager-card-label">다음 글<ArrowIcon /></span>
+            <span className="block text-sm font-medium text-text">{next.title}</span>
           </Link>
         )}
       </nav>
