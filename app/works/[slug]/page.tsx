@@ -20,7 +20,16 @@ export const dynamicParams = false
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params
   const project = (await loadProjects()).find((p) => p.slug === slug)
-  return project ? { title: `${project.title} — Works`, description: project.desc } : {}
+  if (!project) return {}
+  const title = `${project.title} — Works`
+  const description = project.desc.replace(/\n/g, ' ')
+  const images = project.image ? [`/Portfolio${project.image}`] : undefined
+  return {
+    title,
+    description,
+    openGraph: { type: 'article', title, description, url: `/Portfolio/works/${project.slug}/`, images },
+    twitter: { card: images ? 'summary_large_image' : 'summary', title, description, images },
+  }
 }
 
 export default async function ProjectPage({ params }: Params) {
