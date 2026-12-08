@@ -171,6 +171,21 @@ export default function HomeClient({ projects, engineeringArticles, experience }
   }
 
   // #works 같은 메뉴 해시로 직접 들어오거나 해시가 바뀌면 해당 섹션으로 이동
+  // 상단 고정 메뉴 높이를 CSS 변수로 알려 섹션 이동 시 제목이 메뉴에 가리지 않게 함
+  // (globals.css의 html { scroll-padding-top: var(--nav-height) })
+  useEffect(() => {
+    const header = document.querySelector('header')
+    if (!header) return
+    const update = () => document.documentElement.style.setProperty('--nav-height', `${header.offsetHeight}px`)
+    update()
+    const observer = new ResizeObserver(update)
+    observer.observe(header)
+    return () => {
+      observer.disconnect()
+      document.documentElement.style.removeProperty('--nav-height')
+    }
+  }, [])
+
   // html의 scroll-behavior: smooth를 무시하도록 'instant'로 이동
   useEffect(() => {
     const handleHash = () => {
@@ -258,7 +273,9 @@ export default function HomeClient({ projects, engineeringArticles, experience }
         return el ? [{ id, top: el.getBoundingClientRect().top + window.scrollY }] : []
       })
 
-      const scrollY = window.scrollY + window.innerHeight * 0.2
+      // 상단 고정 메뉴가 가리는 높이를 빼고, 보이는 영역의 위쪽 20% 지점을 기준으로 판단
+      const navHeight = document.querySelector('header')?.offsetHeight ?? 0
+      const scrollY = window.scrollY + navHeight + (window.innerHeight - navHeight) * 0.2
 
       // 페이지 맨 아래 도달 시 마지막 섹션 강제 활성화
       const scrollHeight = Math.max(
