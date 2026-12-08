@@ -5,6 +5,7 @@ import Link from 'next/link'
 import type { Project, EngineeringArticle } from '../content/data-loader'
 import { ProjectLinks } from './_components/project-links'
 import { ArrowIcon } from './_components/icon'
+import { ProjectPreview } from './_components/project-preview'
 
 interface NavItem {
   href: string
@@ -346,9 +347,7 @@ export default function HomeClient({ projects, engineeringArticles, experience }
                 <ProjectLinks project={project} />
               </div>
             </div>
-            <div className="project-preview project-preview--fill">
-              <div className="project-preview-placeholder">{project.preview}</div>
-            </div>
+            <ProjectPreview project={project} className="project-preview--fill" />
           </div>
         ))}
         {/* Experience (Works 안의 하위 섹션) */}
