@@ -264,7 +264,7 @@ export default function HomeClient({ projects, engineeringArticles, experience }
       {/* 넓은 화면에서 줄이 너무 길어지지 않도록 본문 폭을 제한 */}
       <main className="mx-auto max-w-[64rem]">
       {/* Hero 섹션 */}
-      <section id="home" className="min-h-screen min-h-dvh flex items-center px-6 py-32 pb-40">
+      <section id="home" className="flex items-center px-6 pt-14 pb-14 md:min-h-screen md:min-h-dvh md:py-32 md:pb-40">
         <div>
           <div className="grid grid-cols-1 gap-16 items-start py-8">
             <div>
@@ -303,8 +303,8 @@ export default function HomeClient({ projects, engineeringArticles, experience }
       <Divider />
 
       {/* About */}
-      <section id="about-home" className="px-6 py-24">
-        <div className="mb-16 text-left">
+      <section id="about-home" className="px-6 py-14 md:py-24">
+        <div className="mb-10 text-left md:mb-16">
           <span className="inline-block text-sm font-medium uppercase tracking-wider text-text-secondary mb-3">About</span>
           <h2 className="section-title">소개</h2>
           <p className="section-desc">
@@ -312,7 +312,7 @@ export default function HomeClient({ projects, engineeringArticles, experience }
           </p>
         </div>
 
-        <div className="flex flex-col gap-16">
+        <div className="flex flex-col gap-10 md:gap-16">
           <div>
             <h3 className="text-xl font-semibold text-text mb-4">
               개발 철학
@@ -342,8 +342,8 @@ export default function HomeClient({ projects, engineeringArticles, experience }
 
       <Divider />
 
-      <section id="works-home" className="px-6 py-24">
-        <div className="flex justify-between items-baseline mb-16">
+      <section id="works-home" className="px-6 py-14 md:py-24">
+        <div className="flex justify-between items-baseline mb-10 md:mb-16">
           <div>
             <span className="inline-block text-sm font-medium uppercase tracking-wider text-text-secondary mb-3">Works</span>
             <h2 className="section-title mb-0">
@@ -354,7 +354,7 @@ export default function HomeClient({ projects, engineeringArticles, experience }
         </div>
 
         {projects.map((project, i) => (
-          <div key={project.number} className={`grid grid-cols-1 gap-8 py-16 ${i === 0 ? 'pt-0' : ''} border-b border-border last:border-0 md:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] md:gap-12`}>
+          <div key={project.number} className={`grid grid-cols-1 gap-8 py-10 md:py-16 ${i === 0 ? 'pt-0 md:pt-0' : ''} border-b border-border last:border-0 md:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] md:gap-12`}>
             <div className="flex flex-col gap-2">
               <span className="text-sm font-medium text-text-muted">{project.number}</span>
               <span className="text-xs font-medium text-accent uppercase tracking-wider">{project.status}</span>
@@ -382,8 +382,8 @@ export default function HomeClient({ projects, engineeringArticles, experience }
       <Divider />
 
       {/* Experience */}
-      <section id="experience-home" className="px-6 py-24">
-        <div className="mb-16 text-left">
+      <section id="experience-home" className="px-6 py-14 md:py-24">
+        <div className="mb-10 text-left md:mb-16">
           <span className="inline-block text-sm font-medium uppercase tracking-wider text-text-secondary mb-3">Experience</span>
           <h2 className="section-title">경력</h2>
           <p className="section-desc">
@@ -392,7 +392,7 @@ export default function HomeClient({ projects, engineeringArticles, experience }
         </div>
 
         {experience.map((exp) => (
-          <div key={exp.company} className="mb-16">
+          <div key={exp.company} className="mb-10 md:mb-16">
             <div className="mb-4">
               <span className="badge text-xs mb-2">{exp.period}</span>
               <div className="flex items-baseline gap-4 flex-wrap">
@@ -420,8 +420,8 @@ export default function HomeClient({ projects, engineeringArticles, experience }
       <Divider />
 
       {/* Engineering preview (3 items only) */}
-      <section id="engineering-preview" className="px-6 py-24">
-        <div className="flex justify-between items-end gap-4 mb-12">
+      <section id="engineering-preview" className="px-6 py-14 md:py-24">
+        <div className="flex justify-between items-end gap-4 mb-8 md:mb-12">
           <div>
             <span className="inline-block text-sm font-medium uppercase tracking-wider text-text-secondary mb-3">Engineering</span>
             <h2 className="section-title mb-0">엔지니어링 글</h2>
@@ -431,7 +431,7 @@ export default function HomeClient({ projects, engineeringArticles, experience }
             <ArrowIcon />
           </Link>
         </div>
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 md:gap-8">
           {engineeringArticles.slice(0, 3).map((article) => (
             <div key={article.number} className="eng-card">
               <span className="eng-category">{article.category}</span>
@@ -450,7 +450,7 @@ export default function HomeClient({ projects, engineeringArticles, experience }
       <Divider />
 
       {/* Contact */}
-      <section id="contact-home" className="px-6 py-24">
+      <section id="contact-home" className="px-6 py-14 md:py-24">
         <div className="text-center max-w-[40rem] mx-auto">
           <span className="inline-block text-sm font-medium uppercase tracking-wider text-text-secondary mb-3">Contact</span>
           <h2 className="section-title">연락하기</h2>
@@ -472,7 +472,7 @@ export default function HomeClient({ projects, engineeringArticles, experience }
 
       </main>
 
-      <footer className="border-t border-border px-6 py-16 text-center text-sm text-text-muted">
+      <footer className="border-t border-border px-6 py-10 md:py-16 text-center text-sm text-text-muted">
         <div className="max-w-[64rem] mx-auto px-6">
           © 2026 KIM CHANSOO. All rights reserved.
         </div>
