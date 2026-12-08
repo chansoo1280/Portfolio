@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { ArrowIcon } from './icon'
+import BackToHomeLink from './back-to-home-link'
 import DocsSidebar, { type SidebarItem } from './docs-sidebar'
 
 interface DocsShellProps {
@@ -20,10 +20,8 @@ export default function DocsShell({ base, title, listLabel, ariaLabel, items, ch
           <Link href={base} className="text-lg font-semibold tracking-tight text-text">
             {title} <span className="text-text-muted font-medium">Docs</span>
           </Link>
-          <Link href="/" className="inline-flex items-center gap-1 text-sm text-text-secondary transition-colors hover:text-accent">
-            <ArrowIcon direction="left" />
-            포트폴리오로
-          </Link>
+          {/* 이전 위치가 없으면 해당 섹션(#works, #engineering)으로 이동 */}
+          <BackToHomeLink section={base.replace('/', '')} />
         </div>
       </header>
 

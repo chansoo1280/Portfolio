@@ -6,6 +6,7 @@ import type { Project, EngineeringArticle } from '../content/data-loader'
 import { ProjectLinks } from './_components/project-links'
 import { ArrowIcon } from './_components/icon'
 import { ProjectPreview } from './_components/project-preview'
+import { HOME_RESTORE_KEY, HOME_SCROLL_KEY } from './_components/home-scroll'
 
 interface NavItem {
   href: string
@@ -64,7 +65,6 @@ const scrollBehavior = (): ScrollBehavior =>
   window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
 
 // 뒤로/앞으로 가기로 홈에 돌아왔는지 기억해, 이전 스크롤 위치를 애니메이션 없이 복원
-const HOME_SCROLL_KEY = 'home-scroll-y'
 let cameBackViaHistory = false
 if (typeof window !== 'undefined') {
   window.addEventListener('popstate', () => {
@@ -146,7 +146,10 @@ export default function HomeClient({ projects, engineeringArticles, experience }
     }
 
     const savedY = sessionStorage.getItem(HOME_SCROLL_KEY)
-    if (cameBackViaHistory && savedY !== null) {
+    // 뒤로가기 또는 상세 페이지의 '포트폴리오로'로 돌아오면 이전 위치로
+    const wantsRestore = cameBackViaHistory || sessionStorage.getItem(HOME_RESTORE_KEY) === '1'
+    sessionStorage.removeItem(HOME_RESTORE_KEY)
+    if (wantsRestore && savedY !== null) {
       window.scrollTo({ top: Number(savedY), behavior: 'instant' })
     } else {
       handleHash()
