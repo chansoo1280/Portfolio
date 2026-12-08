@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { ArrowIcon } from '../../_components/icon'
+import { ProjectPreview } from '../../_components/project-preview'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import { loadProjects } from '../../../content/data-loader'
@@ -59,9 +60,7 @@ export default async function ProjectPage({ params }: Params) {
         ) : null}
       </header>
 
-      <div className="project-preview mb-10">
-        <div className="project-preview-placeholder">{project.preview}</div>
-      </div>
+      <ProjectPreview project={project} className="mb-10" />
 
       <div className="doc-content" dangerouslySetInnerHTML={{ __html: project.html }} />
 

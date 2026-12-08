@@ -502,6 +502,19 @@
   }
 }
 
+.project-preview-image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* 이미지가 있으면 이미지 비율 그대로 보여 준다 (회색 여백 없이) */
+.project-preview:has(.project-preview-image) {
+  aspect-ratio: auto;
+  height: auto;
+  align-self: center;
+}
+
 .project-preview-placeholder {
   color: var(--text-muted);
   font-size: 0.875rem;

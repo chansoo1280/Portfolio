@@ -14,6 +14,8 @@ export interface Project {
   year: string
   tech: string[]
   preview: string
+  /** public/ 기준 이미지 경로 (예: /works/kiyo/feature-graphic.png) */
+  image?: string
   links?: { label: string; url: string }[]
   body: string
   html: string

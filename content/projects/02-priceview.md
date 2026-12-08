@@ -5,7 +5,8 @@ status: 'Released'
 title: '알고싶은 서울물가'
 desc: "서울시 생필품 가격을 서울 전체와 25개 자치구별로 비교하는 웹 앱이자 Android 앱입니다.\n서울 열린데이터광장 가격 자료를 매주 자동 수집·집계해 최근 4주 평균을 직전 4주와 비교해 보여 줍니다."
 tech: ['Next.js', 'TypeScript', 'Capacitor', 'PostgreSQL']
-preview: '프로젝트 프리뷰 이미지 또는 스크린샷'
+preview: '알고싶은 서울물가 대표 이미지'
+image: '/works/priceview/feature-graphic.png'
 links:
   - label: 'Google Play'
     url: 'https://play.google.com/store/apps/details?id=io.github.chansoo1280.priceview'
