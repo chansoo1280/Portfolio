@@ -288,7 +288,7 @@ export default function HomeClient({ projects, engineeringArticles, experience }
               개발 철학
             </h3>
             <div className="flex flex-col gap-3">
-              <div className="philosophy-item"><strong className="text-text mr-3">사용자 중심</strong> — 사용자 경험을 중심으로 제품을 설계합니다.</div>
+              <div className="philosophy-item"><strong className="text-text mr-3">사용자 중심</strong> — 사용자가 실제로 겪는 불편을 기준으로 기능을 만들고 개선합니다.</div>
               <div className="philosophy-item"><strong className="text-text mr-3">자동화</strong> — 반복 작업은 최대한 AI와 도구에 맡기고, 개발자는 무엇을 만들지 판단하고 결정하는 데 집중합니다.</div>
               <div className="philosophy-item"><strong className="text-text mr-3">오너십</strong> — AI 생성 코드를 포함해 결과물에 책임을 집니다.</div>
             </div>
