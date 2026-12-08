@@ -101,6 +101,9 @@
   }
 
   body {
+    /* 한글 포함 단어 중간에서 줄바꿈하지 않음. 긴 URL·코드처럼 한 줄에 안 들어가는 것만 예외로 끊음 */
+    word-break: keep-all;
+    overflow-wrap: break-word;
     font-family: var(--font-sans);
     font-size: 1rem;
     line-height: 1.6;
