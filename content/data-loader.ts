@@ -63,7 +63,7 @@ async function loadMarkdownFiles<T extends Record<string, unknown>>(
         } as unknown as T
       })
   )
-  return items.filter((item): item is T => item !== null)
+  return items.filter((item) => item !== null) as T[]
 }
 
 export async function loadProjects(): Promise<Project[]> {
