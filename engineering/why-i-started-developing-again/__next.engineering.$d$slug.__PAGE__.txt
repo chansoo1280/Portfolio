@@ -11,116 +11,32 @@ b:I[81550,["$2","$8"],"default"]
 17:"MetadataBoundary"
 18:I[97367,["$2"],"$17"]
 19:"$Sreact.suspense"
-:HL["/Portfolio/_next/static/chunks/29atnxc9uv8_2.css","style"]
+:HL["/Portfolio/_next/static/chunks/3wzypivoyc067.css","style"]
 6:X
 f:X
 f:C
-11:T23cf,<h2>개발자의 생산성에는 한계가 있을까?</h2>
-<p>2021년, 회사에서 프론트엔드 개발 파트를 혼자 담당하고 있었다.</p>
-<p>프로젝트의 전반적인 구조를 이해하고 코드 재사용을 적극적으로 활용한 덕분에 작업 속도는 상당히 빨랐다. 때로는 디자인이나 백엔드 API가 준비되기를 기다릴 정도였다.</p>
-<p>하지만 한편으로는 이런 생각이 들었다.</p>
+11:Tf82,<h2>개발자의 생산성에는 한계가 있을까?</h2>
+<p>2021년, 회사에서 프론트엔드 개발 파트를 혼자 담당하고 있었습니다.</p>
+<p>프로젝트의 전반적인 구조를 이해하고 코드 재사용을 적극적으로 활용한 덕분에 작업 속도는 상당히 빨랐습니다. 때로는 디자인이나 백엔드 API가 준비되기를 기다릴 정도였습니다.</p>
+<p>하지만 한편으로는 이런 생각이 들었습니다.</p>
 <p><strong>10년 차 개발자가 되더라도 지금보다 생산성을 극적으로 높일 수 있을까?</strong></p>
-<p>경험이 쌓이면 더 좋은 설계를 하고 문제를 빠르게 해결할 수 있겠지만, 결국 코드를 직접 작성하는 방식 자체는 크게 달라지지 않을 것 같았다.</p>
-<p>어느 순간 개발 업무의 상당 부분이 공장에서 조립 작업을 반복하는 것과 비슷하게 느껴졌다. 전문적인 지식과 창의적인 판단이 필요한 일도 있지만, 이미 알고 있는 패턴을 구현하고 수정하는 반복적인 작업 역시 많은 비중을 차지하고 있었기 때문이다.</p>
-<p>물론 이 한계를 넘어설 방법은 있었다. 팀을 구성하고 업무를 분담하는 것이다. 하지만 당시에는 사람을 모을 권한도, 다른 사람들의 업무를 조율하고 이끌어 갈 경험도 충분하지 않았다. 결국 혼자서 직접 코드를 작성하는 방식이 내가 선택할 수 있는 현실적인 방법이었다.</p>
+<p>어느 순간 개발 업무의 상당 부분이 공장에서 조립 작업을 반복하는 것과 비슷하게 느껴졌습니다. 전문적인 지식과 창의적인 판단이 필요한 일도 있지만, 이미 알고 있는 패턴을 구현하고 수정하는 반복적인 작업 역시 많은 비중을 차지하고 있었기 때문입니다.</p>
+<p>물론 경력이 쌓인 프론트엔드 개발자의 역할이 직접 코드를 구현하는 데서 그치지 않는다는 점은 알고 있었습니다. 서비스의 구조와 기술 방향을 설계하고, 코드 품질과 개발 기준을 높이며, 동료의 성장을 돕고 여러 직군과 협업하는 일도 맡게 됩니다. 이런 역할을 통해 개인의 작업 속도를 높이는 데서 나아가 팀 전체의 생산성에 기여할 수 있습니다.</p>
+<p>하지만 그런 성장은 개발자 개인의 전문성만으로 이루어지지 않습니다. 그 역량을 발휘하고 더 키워 갈 수 있는 프로젝트와 팀, 의사결정에 참여할 기회 같은 환경도 필요합니다. 당시 제가 맡은 프로젝트의 규모와 제 전문성을 생각하면, 앞으로 그런 환경에서 충분히 성장할 수 있을지 확신하기 어려웠습니다. 경력이 쌓이면 자연스럽게 더 큰 역할을 맡고 생산성의 한계를 넘어설 거라고 기대하기 힘들었습니다.</p>
 <h2>개발을 떠나 새로운 길을 걷다</h2>
-<p>이후 회사를 퇴사하고 군 복무를 하면서 새로운 전문성을 쌓아보고 싶다는 생각을 했다. 법학에 관심을 갖게 되었고, 전역 후에도 법무사 시험을 준비하며 2차 시험에 도전할 정도로 오랜 시간 공부에 몰두했다.</p>
-<p>그렇게 개발과는 다른 길을 걷고 있던 중, AI 기술이 빠르게 발전하고 있다는 이야기를 접하기 시작했다.</p>
+<p>이후 군 복무를 하면서 새로운 전문성을 쌓아보고 싶다는 생각을 했습니다. 법학에 관심을 갖게 되었고, 전역 후에도 법무사 시험을 준비하며 2차 시험에 도전할 정도로 오랜 시간 공부에 몰두했습니다.</p>
+<p>그렇게 개발과는 다른 길을 걷고 있던 중, AI 기술이 빠르게 발전하고 있다는 이야기를 접하기 시작했습니다.</p>
 <h2>다시 개발에 흥미를 느끼다</h2>
-<p>2025년 무렵, AI가 이전과 비교할 수 없을 정도로 발전했다는 이야기를 자주 들었다. 정말 그 정도인가 싶어 VS Code에 내장된 GitHub Copilot을 가볍게 사용해 봤다.</p>
-<p>결과는 예상보다 훨씬 놀라웠다.</p>
-<p>기존의 코드 자동완성 도구와는 달랐다. 단순히 현재 작성 중인 코드를 제안하는 수준을 넘어, 프로젝트 전체의 구조와 여러 파일의 관계를 파악하고 직접 수정하며 작업을 수행했다.</p>
-<p><strong>내가 직접 코드를 작성해야만 했던 개발 방식 자체가 달라질 수 있겠다는 생각이 들었다.</strong></p>
-<p>과거에는 생산성을 높이기 위해 더 숙련된 개발자가 되거나 팀을 구성해야 한다고 생각했다. 그런데 이제는 AI와 협업하는 방식으로 혼자서도 더 많은 역할을 수행할 수 있는 가능성이 생긴 것이다.</p>
-<p>이 경험은 다시 개발에 흥미를 느끼게 된 계기가 되었고, AI를 활용한 새로운 개발 방식과 워크플로를 본격적으로 탐구하기 시작했다.</p>
-<h2>개발자의 역할은 어떻게 달라지고 있을까?</h2>
-<p>다시 개발을 시작하게 된 계기는 AI를 활용한 소프트웨어 개발 방식에 대한 관심이었다.</p>
-<p>AI가 코드를 작성하고, 복잡한 로직을 분석하며, 테스트까지 수행할 수 있게 되면서 기존의 개발 방식에도 변화가 생기고 있다고 느꼈다.</p>
-<p>처음에는 단순히 코드 작성을 보조하는 도구로 생각했지만, 실제 프로젝트에 활용하면서 관심은 조금 다른 방향으로 확장되었다.</p>
-<p><strong>AI를 얼마나 잘 활용하는가보다, AI와 인간이 어떤 역할을 나누고 어떻게 협업해야 좋은 결과물을 만들 수 있는가.</strong></p>
-<p>이것이 내가 관심을 갖게 된 문제였다.</p>
-<h2>코드 작성보다 중요한 것</h2>
-<p>소프트웨어 개발은 단순히 코드를 작성하는 과정이 아니다.</p>
-<p>무엇을 만들 것인지 정의하고, 요구사항을 구체화하며, 적절한 구조를 설계하고, 구현 결과가 의도한 대로 동작하는지 검증하는 과정이 포함된다.</p>
-<p>AI는 이 과정의 상당 부분을 수행할 수 있다. 하지만 작업을 맡기는 것과 결과에 책임지는 것은 다른 문제다.</p>
-<p>모호한 요구사항을 전달하면 모호한 결과가 만들어지고, 잘못된 설계 방향을 제시하면 그 위에 더 많은 코드가 쌓일 수 있다.</p>
-<p>따라서 AI를 활용하는 개발자에게는 코드를 작성하는 능력뿐 아니라 다음과 같은 역량이 중요해진다고 생각한다.</p>
-<ul>
-<li><strong>문제 정의:</strong> 해결해야 할 문제와 목표를 명확하게 설정한다.</li>
-<li><strong>방향 설정:</strong> 기술적 제약과 우선순위를 고려해 구현 방향을 결정한다.</li>
-<li><strong>작업 설계:</strong> 복잡한 요구사항을 검증 가능한 작은 단위로 나눈다.</li>
-<li><strong>결과 검증:</strong> 구현 결과를 테스트하고 실제 동작을 확인한다.</li>
-<li><strong>의사결정:</strong> AI가 제안한 여러 방법 중 적절한 선택을 내린다.</li>
-</ul>
-<p>AI에게 작업을 맡기는 것보다 어떤 작업을 맡겨야 하는지 판단하는 일이 중요하다고 느꼈다.</p>
-<h2>인간과 AI의 역할을 나누다</h2>
-<p>이러한 고민을 실제 개발 과정에 적용하기 위해 AI 에이전트를 활용한 워크플로를 구축하기 시작했다.</p>
-<p>현재는 Hermes를 중심으로 프로젝트 분석부터 구현과 검증까지 다양한 작업을 AI와 함께 진행하고 있다.</p>
-<p>내가 지향하는 역할 분담은 다음과 같다.</p>
-<table>
-<thead>
-<tr>
-<th>영역</th>
-<th>인간의 역할</th>
-<th>AI의 역할</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>문제 정의</td>
-<td>목표와 우선순위 결정</td>
-<td>요구사항 분석 및 정리</td>
-</tr>
-<tr>
-<td>설계</td>
-<td>핵심 의사결정</td>
-<td>설계 대안과 트레이드오프 분석</td>
-</tr>
-<tr>
-<td>계획</td>
-<td>작업 범위와 완료 기준 결정</td>
-<td>작업 분해 및 구현 계획 작성</td>
-</tr>
-<tr>
-<td>구현</td>
-<td>방향 검토 및 결과 판단</td>
-<td>코드 작성 및 수정</td>
-</tr>
-<tr>
-<td>검증</td>
-<td>테스트 기준과 최종 판단</td>
-<td>테스트 작성 및 실행, 오류 분석</td>
-</tr>
-</tbody></table>
-<p>물론 모든 작업을 이처럼 엄격하게 분리할 수는 없다. 실제 개발에서는 인간과 AI가 서로의 결과물을 검토하고 수정하는 과정이 반복된다.</p>
-<p>중요한 것은 AI에게 모든 결정을 위임하는 것이 아니라, 각 작업에 적합한 역할을 부여하고 결과를 확인하는 것이다.</p>
-<h2>워크플로를 구축하는 과정</h2>
-<p>실제 프로젝트에서는 다음과 같은 흐름으로 작업을 진행하고 있다.</p>
-<h3>01. Analyze</h3>
-<p>기존 코드와 프로젝트 구조를 분석하고 해결해야 할 문제를 파악한다.</p>
-<h3>02. Specify</h3>
-<p>요구사항과 제약 조건을 정리하고 구체적인 스펙을 작성한다.</p>
-<h3>03. Plan</h3>
-<p>구현 범위를 작은 작업 단위로 나누고 작업 순서와 완료 조건을 정의한다.</p>
-<h3>04. Implement</h3>
-<p>정의된 스펙과 계획을 바탕으로 AI가 구현을 진행한다.</p>
-<h3>05. Verify</h3>
-<p>테스트를 작성하고 실행하며 구현 결과가 요구사항을 충족하는지 검증한다.</p>
-<h3>06. Iterate</h3>
-<p>검증 과정에서 발견한 문제를 분석하고 필요한 부분을 수정한다.</p>
-<p>이 과정에서 중요하게 생각하는 것은 각 단계의 결과물이 다음 단계의 입력으로 사용될 수 있어야 한다는 점이다.</p>
-<p>예를 들어 구현이 완료되었다는 사실만으로 작업을 종료하지 않는다. 요구사항에 정의된 완료 조건을 충족하는지 확인하고, 테스트를 통해 실제 동작을 검증해야 한다.</p>
-<p>AI가 작업을 수행했다는 사실과 작업이 올바르게 완료되었다는 사실은 구분되어야 하기 때문이다.</p>
-<h2>아직 진행 중인 실험</h2>
-<p>AI를 활용한 개발 방식에 정답이 있다고 생각하지 않는다.</p>
-<p>작업을 지나치게 세분화하면 오히려 문서와 검토에 더 많은 시간이 소요될 수 있고, 반대로 너무 많은 작업을 한 번에 위임하면 의도와 다른 방향으로 구현이 진행될 수 있다.</p>
-<p>어떤 작업을 AI에게 맡기고, 어느 시점에 인간이 개입해야 하는지에 대해서도 계속 실험하고 있다.</p>
-<p>내가 궁극적으로 만들고 싶은 것은 AI가 코드를 대신 작성하는 환경이 아니다.</p>
-<p><strong>인간이 문제와 방향에 집중하고, AI가 실행과 반복을 효율적으로 지원하며, 최종 결과물은 인간이 이해하고 책임질 수 있는 개발 환경이다.</strong></p>
-<p>앞으로도 실제 프로젝트를 통해 이러한 워크플로를 검증하고 개선해 나가려고 한다.</p>
-10:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"className":"max-w-[48rem]","children":[["$","nav",null,{"aria-label":"현재 위치","className":"mb-6 text-xs text-text-muted","children":[["$","$L9",null,{"href":"/engineering","className":"hover:text-text","children":"Engineering"}],["$","span",null,{"className":"mx-2","children":"/"}],["$","span",null,{"children":"Career"}]]}],["$","header",null,{"className":"mb-10 border-b border-border pb-8","children":[["$","h1",null,{"className":"section-title","children":"다시 개발을 시작한 이유"}],["$","p",null,{"className":"section-desc mb-3","children":"AI와 협업하는 방식으로 혼자서도 더 많은 역할을 수행할 수 있는 가능성을 보고 다시 개발을 시작했습니다."}],["$","span",null,{"className":"text-xs text-text-muted","children":"5 min read"}]]}],["$","div",null,{"className":"doc-content","dangerouslySetInnerHTML":{"__html":"$11"}}],"$L12"]}],null,"$L13"]}],"p":"$@14","v":null,"s":"$6"}}]]
+<p>2025년 무렵, AI가 이전과 비교할 수 없을 정도로 발전했다는 이야기를 자주 들었습니다. 정말 그 정도인가 싶어 VS Code에 내장된 GitHub Copilot을 가볍게 사용해 봤습니다.</p>
+<p>막상 사용해 보니, 기대했던 것보다 훨씬 많은 일을 해냈습니다.</p>
+<p>기존의 코드 자동완성 도구와는 달랐습니다. 현재 작성 중인 코드의 다음 내용을 제안하는 데 그치지 않고, 프로젝트 전체의 구조와 파일 간 관계를 파악해 여러 파일을 직접 수정하며 작업을 이어 갔습니다. 특히 그렇게 만들어진 결과물의 완성도가 기대보다 높다는 점이 인상적이었습니다. 조금만 다듬으면 실제 프로젝트에 적용할 수 있겠다고 느낄 만큼 구체적이고 잘 정리되어 있었습니다.</p>
+<p><strong>제가 직접 코드를 작성해야만 했던 개발 방식 자체가 달라질 수 있겠다는 생각이 들었습니다.</strong></p>
+<p>과거에는 생산성을 높이기 위해 더 숙련된 개발자가 되거나 팀을 구성해야 한다고 생각했습니다. 그런데 이제는 AI와 협업하는 방식으로 혼자서도 더 많은 역할을 수행할 수 있는 가능성이 생긴 것입니다.</p>
+<p>이 경험은 다시 개발에 흥미를 느끼게 된 계기가 되었고, AI를 활용한 새로운 개발 방식과 워크플로를 본격적으로 탐구하기 시작했습니다.</p>
+10:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"className":"max-w-[48rem]","children":[["$","nav",null,{"aria-label":"현재 위치","className":"mb-6 text-xs text-text-muted","children":[["$","$L9",null,{"href":"/engineering","className":"hover:text-text","children":"Engineering"}],["$","span",null,{"className":"mx-2","children":"/"}],["$","span",null,{"children":"Career"}]]}],["$","header",null,{"className":"mb-10 border-b border-border pb-8","children":[["$","h1",null,{"className":"section-title","children":"다시 개발을 시작한 이유"}],["$","p",null,{"className":"section-desc mb-3","children":"AI와 협업하는 방식으로 혼자서도 더 많은 역할을 수행할 수 있는 가능성을 보고 다시 개발을 시작했습니다."}],["$","span",null,{"className":"text-xs text-text-muted","children":"3 min read"}]]}],["$","div",null,{"className":"doc-content","dangerouslySetInnerHTML":{"__html":"$11"}}],"$L12"]}],null,"$L13"]}],"p":"$@14","v":null,"s":"$6"}}]]
 d:[["children",{"s":{"n":"slug","t":"d","k":"why-i-started-developing-again","s":[]},"h":65632,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@e","v":"$f","s":"$6"},"c":"$Q10"}]]
 7:[["children",{"s":"engineering","h":131168,"d":{"r":["$","$1","c",{"children":[[["$","script","script-0",{"src":"/Portfolio/_next/static/chunks/02fzfu2kmfxez.js","async":true}]],["$","div",null,{"className":"min-h-screen","children":[["$","header",null,{"className":"sticky top-0 z-50 bg-bg border-b border-border","children":["$","div",null,{"className":"flex items-center justify-between h-[4.5rem] px-6","children":[["$","$L9",null,{"href":"/engineering","className":"text-lg font-semibold tracking-tight text-text","children":["Engineering"," ",["$","span",null,{"className":"text-text-muted font-medium","children":"Docs"}]]}],["$","$La",null,{"section":"engineering"}]]}]}],["$","div",null,{"className":"mx-auto max-w-[72rem] md:flex","children":[["$","$Lb",null,{"base":"/engineering","listLabel":"Articles","ariaLabel":"엔지니어링 글 목록","items":[{"slug":"why-i-started-developing-again","title":"다시 개발을 시작한 이유","label":"Career"},{"slug":"developing-with-ai","title":"AI와 협업하는 개발 방식","label":"AI Collaboration"},{"slug":"trusting-ai-output","title":"AI의 작업물을 신뢰하고 책임질 수 있는 방법","label":"Verification"},{"slug":"changing-how-developers-work","title":"AI와 협업하는 개발자, 일하는 방식도 바뀌어야 한다","label":"Workflow"}]}],["$","main",null,{"id":"home","className":"min-w-0 flex-1 px-6 py-12 md:px-12","children":["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]}]]}]]}]]}],"p":"$@c","v":null,"s":"$6"},"c":"$Qd"}]]
-0:{"t":{"t":{"s":"","h":131152,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/Portfolio/_next/static/chunks/29atnxc9uv8_2.css","precedence":"next"}],["$","script","script-0",{"src":"/Portfolio/_next/static/chunks/3qfy96eoyh-ek.js","async":true}]],["$","html",null,{"lang":"ko","data-scroll-behavior":"smooth","children":[["$","head",null,{"children":[["$","link",null,{"rel":"preconnect","href":"https://fonts.googleapis.com"}],["$","link",null,{"rel":"preconnect","href":"https://fonts.gstatic.com","crossOrigin":"anonymous"}]]}],["$","body",null,{"children":[["$","a",null,{"href":"#home","className":"skip-to-content","children":"본문으로 건너뛰기"}],["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}]]}]]}]]}],"p":"$@5","v":null,"s":"$6"},"c":"$Q7"},"h":{"r":["$","$1","h",{"children":[null,["$","$L16",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L18",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$19",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"다시 개발을 시작한 이유 — Engineering"}],["$","meta","1",{"name":"description","content":"AI와 협업하는 방식으로 혼자서도 더 많은 역할을 수행할 수 있는 가능성을 보고 다시 개발을 시작했습니다."}],["$","meta","2",{"property":"og:title","content":"KIM CHANSOO — Portfolio"}],["$","meta","3",{"property":"og:description","content":"프론트엔드 개발자 KIM CHANSOO의 포트폴리오입니다. 직접 만든 앱과 경력, 개발하며 고민한 글을 소개합니다."}],["$","meta","4",{"property":"og:url","content":"https://chansoo1280.github.io/Portfolio/"}],["$","meta","5",{"property":"og:site_name","content":"KIM CHANSOO — Portfolio"}],["$","meta","6",{"property":"og:locale","content":"ko_KR"}],["$","meta","7",{"property":"og:type","content":"website"}],["$","meta","8",{"name":"twitter:card","content":"summary"}],["$","meta","9",{"name":"twitter:title","content":"KIM CHANSOO — Portfolio"}],["$","meta","10",{"name":"twitter:description","content":"프론트엔드 개발자 KIM CHANSOO의 포트폴리오입니다. 직접 만든 앱과 경력, 개발하며 고민한 글을 소개합니다."}]]}]}],null]}],null]}],"p":"$@1a","v":null,"s":"$6"}},"a":"$@1b","u":"$@1c","b":"yQV5lxPOCT3KvpozP1ZQz"}
+0:{"t":{"t":{"s":"","h":131152,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/Portfolio/_next/static/chunks/3wzypivoyc067.css","precedence":"next"}],["$","script","script-0",{"src":"/Portfolio/_next/static/chunks/3qfy96eoyh-ek.js","async":true}]],["$","html",null,{"lang":"ko","data-scroll-behavior":"smooth","children":[["$","head",null,{"children":[["$","link",null,{"rel":"preconnect","href":"https://fonts.googleapis.com"}],["$","link",null,{"rel":"preconnect","href":"https://fonts.gstatic.com","crossOrigin":"anonymous"}]]}],["$","body",null,{"children":[["$","a",null,{"href":"#home","className":"skip-to-content","children":"본문으로 건너뛰기"}],["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}]]}]]}]]}],"p":"$@5","v":null,"s":"$6"},"c":"$Q7"},"h":{"r":["$","$1","h",{"children":[null,["$","$L16",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L18",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$19",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"다시 개발을 시작한 이유 — Engineering"}],["$","meta","1",{"name":"description","content":"AI와 협업하는 방식으로 혼자서도 더 많은 역할을 수행할 수 있는 가능성을 보고 다시 개발을 시작했습니다."}],["$","meta","2",{"property":"og:title","content":"KIM CHANSOO — Portfolio"}],["$","meta","3",{"property":"og:description","content":"프론트엔드 개발자 KIM CHANSOO의 포트폴리오입니다. 직접 만든 앱과 경력, 개발하며 고민한 글을 소개합니다."}],["$","meta","4",{"property":"og:url","content":"https://chansoo1280.github.io/Portfolio/"}],["$","meta","5",{"property":"og:site_name","content":"KIM CHANSOO — Portfolio"}],["$","meta","6",{"property":"og:locale","content":"ko_KR"}],["$","meta","7",{"property":"og:type","content":"website"}],["$","meta","8",{"name":"twitter:card","content":"summary"}],["$","meta","9",{"name":"twitter:title","content":"KIM CHANSOO — Portfolio"}],["$","meta","10",{"name":"twitter:description","content":"프론트엔드 개발자 KIM CHANSOO의 포트폴리오입니다. 직접 만든 앱과 경력, 개발하며 고민한 글을 소개합니다."}]]}]}],null]}],null]}],"p":"$@1a","v":null,"s":"$6"}},"a":"$@1b","u":"$@1c","b":"Yd24cxQGW7xjy4gdB2rCK"}
 1d:I[97367,["$2"],"OutletBoundary"]
 12:["$","nav",null,{"aria-label":"이전·다음 글","className":"mt-16 grid grid-cols-1 gap-4 border-t border-border pt-8 sm:grid-cols-2","children":[["$","span",null,{}],["$","$L9",null,{"href":"/engineering/developing-with-ai","className":"pager-card text-right","children":[["$","span",null,{"className":"pager-card-label","children":["다음 글",["$","svg",null,{"className":"icon icon-right ","width":"16","height":"16","viewBox":"0 0 24 24","fill":"none","stroke":"currentColor","strokeWidth":"2","strokeLinecap":"round","strokeLinejoin":"round","aria-hidden":"true","focusable":"false","children":["$","path",null,{"d":"M5 12h14M13 6l6 6-6 6"}]}]]}],["$","span",null,{"className":"block text-sm font-medium text-text","children":"AI와 협업하는 개발 방식"}]]}]]}]
 13:["$","$L1d",null,{"children":["$","$19",null,{"name":"Next.MetadataOutlet","children":"$@1e"}]}]
