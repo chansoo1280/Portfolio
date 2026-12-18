@@ -791,12 +791,28 @@
   line-height: 1.2;
 }
 
+/* 모바일: 한글 이름 아래 줄에 한 줄로. 넓은 화면·인쇄: 한글 이름 옆. */
 .resume-name-en {
-  margin-left: var(--space-2);
+  display: block;
   font-size: 0.9375rem;
   font-weight: 500;
   letter-spacing: 0.02em;
+  white-space: nowrap;
   color: var(--text-secondary);
+}
+
+@media (min-width: 48rem) {
+  .resume-name-en {
+    display: inline;
+    margin-left: var(--space-2);
+  }
+}
+
+@media print {
+  .resume-name-en {
+    display: inline;
+    margin-left: var(--space-2);
+  }
 }
 
 .resume-headline {
