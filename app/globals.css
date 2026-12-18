@@ -1103,3 +1103,41 @@
     text-decoration: none;
   }
 }
+
+/* 모바일 이력서: 왼쪽 단 내용이 전체 폭을 쓰므로 이름표와 값을 한 줄에 나란히 둔다.
+   넓은 화면과 인쇄는 좁은 왼쪽 단에 맞춘 세로 배치를 그대로 쓴다. */
+@media screen and (max-width: 47.999rem) {
+  .resume-contacts > div {
+    display: grid;
+    grid-template-columns: 5rem 1fr;
+    align-items: baseline;
+    gap: var(--space-3);
+  }
+
+  .resume-contacts dt {
+    font-size: 0.75rem;
+  }
+
+  .resume-skill-group {
+    display: grid;
+    grid-template-columns: 5rem 1fr;
+    align-items: baseline;
+    gap: var(--space-3);
+  }
+
+  .resume-skill-group .resume-label {
+    margin-bottom: 0;
+  }
+
+  .resume-dated li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0 var(--space-3);
+  }
+
+  .resume-dated-note {
+    flex-basis: 100%;
+  }
+}
