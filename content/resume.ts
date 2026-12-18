@@ -135,11 +135,10 @@ export interface Resume {
 
 export const RESUME: Resume = {
   name: 'KIM CHANSOO',
-  nameKo: todo('한글 이름'),
+  nameKo: "김찬수",
   headline: '프론트엔드 개발자 · 프로덕트 엔지니어',
-  intro:
-    '문제를 정의하고, 끝까지 해결합니다. 프론트엔드를 중심으로 백엔드와 배포, 출시 후 운영까지 책임집니다. 반복 작업은 AI와 자동화에 맡기고 무엇을 만들지 판단하는 데 시간을 씁니다.',
-  photo: null,
+  intro: '문제를 정의하고, 끝까지 해결합니다. 프론트엔드를 중심으로 백엔드와 배포, 출시 후 운영까지 책임집니다. 반복 작업은 AI와 자동화에 맡기고 무엇을 만들지 판단하는 데 시간을 씁니다.',
+  photo: "\\resume\\20261215_111110_2.jpg",
   contacts: [
     { label: 'Email', value: 'chansoo1280@naver.com', href: 'mailto:chansoo1280@naver.com' },
     { label: 'Phone', value: todo('연락처') },
@@ -167,8 +166,7 @@ export const RESUME: Resume = {
       name: 'KIYO — 비밀번호 관리자',
       period: todo('개발 기간 (예: 2026.00 - 진행 중)'),
       status: '개인 · 비공개 테스트 중',
-      summary:
-        '비밀번호와 로그인 계정을 기기 안에만 암호화해 저장하는 Android 앱. 네트워크 권한과 클라우드 동기화가 없습니다.',
+      summary: '비밀번호와 로그인 계정을 기기 안에만 암호화해 저장하는 Android 앱. 네트워크 권한과 클라우드 동기화가 없습니다.',
       tech: ['React', 'TypeScript', 'Capacitor', 'Kotlin', 'Vitest', 'Playwright'],
       points: [
         'PIN에서 PBKDF2(100,000회)로 AES-GCM 256비트 키를 만들어 볼트 전체를 암호화하고, 키는 메모리에만 둠',
@@ -182,8 +180,7 @@ export const RESUME: Resume = {
       name: '알고싶은 서울물가',
       period: todo('개발 기간'),
       status: '개인 · Google Play',
-      summary:
-        '서울시 생필품 가격을 서울 전체와 25개 자치구별로 비교하는 웹 앱이자 Android 앱. 최근 4주 평균을 직전 4주와 비교합니다.',
+      summary: '서울시 생필품 가격을 서울 전체와 25개 자치구별로 비교하는 웹 앱이자 Android 앱. 최근 4주 평균을 직전 4주와 비교합니다.',
       tech: ['Next.js', 'TypeScript', 'Capacitor', 'PostgreSQL', 'Drizzle ORM', 'GitHub Actions'],
       points: [
         'pnpm 모노레포로 웹 앱, Android 앱, 데이터 수집 작업, DB 스키마를 한 저장소에서 관리',
@@ -216,8 +213,6 @@ export const RESUME: Resume = {
     { label: '포트폴리오 사이트', value: 'chansoo1280.github.io/Portfolio', href: 'https://chansoo1280.github.io/Portfolio/' },
     { label: '엔지니어링 글', value: '개발하며 고민한 글 5편', href: 'https://chansoo1280.github.io/Portfolio/engineering/' },
   ],
-  awards: [{ title: todo('수상 내역 (없으면 이 줄을 지우세요)'), period: todo('날짜') }],
-  activities: [{ title: todo('교육·대외활동 (없으면 이 줄을 지우세요)'), period: todo('기간') }],
   values: [
     { title: '사용자 중심', text: '사용자가 실제로 겪는 불편을 기준으로 기능을 만들고 개선합니다.' },
     { title: '자동화', text: '반복 작업은 AI와 도구에 맡기고, 무엇을 만들지 판단하는 데 집중합니다.' },
@@ -229,8 +224,10 @@ export const RESUME: Resume = {
     { name: 'Notion', note: '하루 기록과 작업 관리' },
     { name: 'Claude Code', note: 'AI에게 작업을 맡기고 감독하는 방식으로 개발' },
   ],
-  education: [{ title: todo('학교 · 전공 (디자인 계열)'), period: todo('입학 - 졸업') }],
-  certificates: [{ title: todo('자격증 · 어학'), period: todo('취득일') }],
-  military: todo('병역 사항 (예: 육군 병장 만기전역, 0000.00 - 0000.00)'),
+  education: [{ title: '서울문화고등학교 · 전공 (디자인 계열)', period: '2017.03 - 2020.02' }],
+  certificates: [{ title: '자격증 · 어학', period: '2020.12' }],
+  military: '병역 사항 (예: 육군 병장 만기전역, 0000.00 - 2023.12)',
   etc: [],
+  awards: [],
+  activities: []
 }
