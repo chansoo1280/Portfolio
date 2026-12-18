@@ -731,11 +731,40 @@
   overflow-wrap: break-word;
 }
 
+/* 모바일: 사진 옆에 이름, 소개 글은 그 아래 전체 폭. 넓은 화면·인쇄: 소개 글도 사진 오른쪽. */
 .resume-header {
-  display: flex;
-  gap: var(--space-6);
+  display: grid;
+  grid-template-columns: 28mm 1fr;
+  align-items: start;
+  gap: var(--space-4) var(--space-6);
   padding-bottom: var(--space-6);
   border-bottom: 2px solid var(--text);
+}
+
+.resume-identity {
+  align-self: center;
+}
+
+.resume-intro {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 48rem) {
+  .resume-header {
+    row-gap: var(--space-3);
+  }
+
+  .resume-photo {
+    grid-row: span 2;
+  }
+
+  .resume-identity {
+    align-self: start;
+  }
+
+  .resume-intro {
+    grid-column: 2;
+  }
 }
 
 .resume-photo {
@@ -778,7 +807,6 @@
 }
 
 .resume-intro {
-  margin-top: var(--space-3);
   color: var(--text-secondary);
 }
 
@@ -1023,6 +1051,22 @@
     font-size: 9pt;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
+  }
+
+  .resume-header {
+    row-gap: var(--space-3);
+  }
+
+  .resume-photo {
+    grid-row: span 2;
+  }
+
+  .resume-identity {
+    align-self: start;
+  }
+
+  .resume-intro {
+    grid-column: 2;
   }
 
   .resume-columns {
