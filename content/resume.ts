@@ -220,7 +220,7 @@ export const RESUME: Resume = {
   tools: [],
   education: [{ title: '서울문화고등학교 · 전공 (디자인 계열)', period: '2017.03 - 2020.02' }],
   certificates: [],
-  military: { title: todo('군별 · 계급 · 전역 구분 (예: 육군 병장 만기전역)'), period: '2022.06 - 2023.12' },
+  military: { title: '육군 병장 만기전역', period: '2022.06 - 2023.12' },
   etc: [],
   awards: [],
   activities: []
