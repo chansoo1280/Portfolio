@@ -217,11 +217,7 @@ export const RESUME: Resume = {
     { title: '지속 가능성', text: '기능을 늘리기 전에 프로젝트의 완성도를 먼저 높입니다.' },
     { title: '오너십', text: 'AI가 만든 코드를 포함해 결과물에 책임을 집니다.' },
   ],
-  tools: [
-    { name: 'Photoshop', note: '디자인 전공, 이미지 편집과 화면 시안' },
-    { name: 'Notion', note: '하루 기록과 작업 관리' },
-    { name: 'Claude Code', note: 'AI에게 작업을 맡기고 감독하는 방식으로 개발' },
-  ],
+  tools: [],
   education: [{ title: '서울문화고등학교 · 전공 (디자인 계열)', period: '2017.03 - 2020.02' }],
   certificates: [],
   military: '병역 사항 (예: 육군 병장 만기전역, 0000.00 - 2023.12)',

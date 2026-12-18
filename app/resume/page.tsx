@@ -111,16 +111,18 @@ export default function ResumePage() {
               ))}
             </Section>
 
-            <Section title="개발 외 툴">
-              <ul className="resume-tools">
-                {r.tools.map((t) => (
-                  <li key={t.name}>
-                    <strong>{t.name}</strong>
-                    <span>{t.note}</span>
-                  </li>
-                ))}
-              </ul>
-            </Section>
+            {r.tools.length > 0 && (
+              <Section title="개발 외 툴">
+                <ul className="resume-tools">
+                  {r.tools.map((t) => (
+                    <li key={t.name}>
+                      <strong>{t.name}</strong>
+                      <span>{t.note}</span>
+                    </li>
+                  ))}
+                </ul>
+              </Section>
+            )}
 
             <Section title="가치관">
               <ul className="resume-tools">
