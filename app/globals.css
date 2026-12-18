@@ -789,10 +789,19 @@
   margin-top: var(--space-6);
 }
 
+/* 한 줄로 쌓이는 좁은 화면(모바일)에서는 핵심 역량·프로젝트 쪽을 연락처 쪽보다 먼저 보여 준다. */
+.resume-main {
+  order: -1;
+}
+
 @media (min-width: 48rem) {
   .resume-columns {
     grid-template-columns: 34% 1fr;
     gap: 7mm;
+  }
+
+  .resume-main {
+    order: 0;
   }
 
   .resume-side {
@@ -1019,6 +1028,10 @@
   .resume-columns {
     grid-template-columns: 34% 1fr;
     gap: 7mm;
+  }
+
+  .resume-main {
+    order: 0;
   }
 
   .resume-side {
