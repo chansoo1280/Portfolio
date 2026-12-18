@@ -135,6 +135,10 @@ export default function ResumePage() {
               </ul>
             </Section>
 
+            <Section title="병역">
+              <DatedList items={[r.military]} />
+            </Section>
+
             <Section title="학력">
               <DatedList items={r.education} />
             </Section>
@@ -144,10 +148,6 @@ export default function ResumePage() {
                 <DatedList items={r.certificates} />
               </Section>
             )}
-
-            <Section title="병역">
-              <DatedList items={[r.military]} />
-            </Section>
           </aside>
 
           <div className="resume-main">
