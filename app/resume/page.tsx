@@ -74,7 +74,8 @@ export default function ResumePage() {
           </div>
           <div className="resume-identity">
             <h1 className="resume-name">
-              <Value value={r.nameKo} /> <span className="resume-name-en">{r.name}</span>
+              <Value value={r.nameKo} />
+              <span className="resume-name-en">{r.name}</span>
             </h1>
             <p className="resume-headline">{r.headline}</p>
           </div>
