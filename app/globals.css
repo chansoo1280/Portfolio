@@ -690,3 +690,343 @@
     font-size: 1rem;
   }
 }
+
+/* ───────────────────────── 이력서 (/resume) ─────────────────────────
+   화면에서는 A4 한 장처럼 보이고, 인쇄(PDF로 저장)하면 A4 2단으로 나온다. */
+
+.resume-screen {
+  min-height: 100vh;
+  padding: var(--space-8) var(--space-4) var(--space-16);
+  background: var(--bg-off);
+}
+
+.resume-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  max-width: 210mm;
+  margin: 0 auto var(--space-6);
+}
+
+.resume-toolbar code {
+  font-size: 0.8125rem;
+  color: var(--text);
+}
+
+.resume-sheet {
+  width: 100%;
+  max-width: 210mm;
+  min-height: 297mm;
+  margin: 0 auto;
+  padding: 14mm;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 0.8125rem;
+  line-height: 1.55;
+}
+
+.resume-header {
+  display: flex;
+  gap: var(--space-6);
+  padding-bottom: var(--space-6);
+  border-bottom: 2px solid var(--text);
+}
+
+.resume-photo {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28mm;
+  height: 36mm;
+  background: var(--bg-muted);
+  overflow: hidden;
+}
+
+.resume-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.resume-name {
+  font-size: 1.75rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.resume-name-ko {
+  margin-left: var(--space-2);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--text-secondary);
+}
+
+.resume-headline {
+  margin-top: var(--space-1);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.resume-intro {
+  margin-top: var(--space-3);
+  color: var(--text-secondary);
+}
+
+.resume-columns {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+  margin-top: var(--space-6);
+}
+
+@media (min-width: 48rem) {
+  .resume-columns {
+    grid-template-columns: 34% 1fr;
+    gap: 7mm;
+  }
+
+  .resume-side {
+    padding-right: 7mm;
+    border-right: 1px solid var(--border);
+  }
+}
+
+.resume-section + .resume-section {
+  margin-top: var(--space-6);
+}
+
+.resume-section-title {
+  margin-bottom: var(--space-3);
+  padding-bottom: var(--space-1);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  border-bottom: 1px solid var(--border);
+}
+
+.resume-label {
+  margin-bottom: var(--space-1);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.resume-contacts > div {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr;
+  gap: var(--space-2);
+}
+
+.resume-contacts > div + div {
+  margin-top: var(--space-1);
+}
+
+.resume-contacts dt {
+  color: var(--text-secondary);
+}
+
+.resume-contacts dd {
+  word-break: break-all;
+}
+
+.resume-sheet a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 2px;
+}
+
+.resume-sheet a:hover {
+  color: var(--accent);
+}
+
+.resume-skill-group + .resume-skill-group {
+  margin-top: var(--space-3);
+}
+
+.resume-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.resume-chips .tech-chip {
+  padding: 1px var(--space-2);
+  font-size: 0.6875rem;
+  color: var(--text);
+}
+
+.resume-tools li + li {
+  margin-top: var(--space-2);
+}
+
+.resume-tools strong {
+  display: block;
+  font-weight: 600;
+}
+
+.resume-tools span {
+  color: var(--text-secondary);
+}
+
+.resume-dated li + li {
+  margin-top: var(--space-2);
+}
+
+.resume-dated li > span {
+  display: block;
+}
+
+.resume-dated-title {
+  font-weight: 500;
+}
+
+.resume-dated-note {
+  color: var(--text-secondary);
+}
+
+.resume-entry + .resume-entry {
+  margin-top: var(--space-5);
+}
+
+.resume-entry,
+.resume-subentry {
+  break-inside: avoid;
+}
+
+.resume-entry-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-3);
+}
+
+.resume-entry-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.resume-subentry {
+  margin-top: var(--space-3);
+  padding-left: var(--space-3);
+  border-left: 2px solid var(--accent-light);
+}
+
+.resume-subentry-title {
+  font-weight: 600;
+}
+
+.resume-period {
+  flex-shrink: 0;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.resume-meta {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.resume-text {
+  margin-top: var(--space-1);
+}
+
+.resume-bullets {
+  margin-top: var(--space-1);
+  padding-left: 1.1em;
+  list-style: disc;
+}
+
+.resume-bullets li::marker {
+  color: var(--text-muted);
+}
+
+.resume-bullets li + li {
+  margin-top: 2px;
+}
+
+.resume-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+/* 아직 채우지 않은 칸. 인쇄해도 보이므로 채우거나 지운 뒤 PDF로 저장한다. */
+.resume-todo {
+  display: inline-block;
+  padding: 0 var(--space-2);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--accent-hover);
+  background: color-mix(in srgb, var(--accent-light) 50%, transparent);
+  border: 1px dashed var(--accent);
+}
+
+.resume-review {
+  font-size: 0.6875rem;
+}
+
+@page {
+  size: A4;
+  margin: 12mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #fff;
+  }
+
+  .skip-to-content,
+  .resume-toolbar {
+    display: none !important;
+  }
+
+  .resume-screen {
+    min-height: 0;
+    padding: 0;
+    background: none;
+  }
+
+  .resume-sheet {
+    max-width: none;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    font-size: 9pt;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .resume-columns {
+    grid-template-columns: 34% 1fr;
+    gap: 7mm;
+  }
+
+  .resume-side {
+    padding-right: 7mm;
+    border-right: 1px solid var(--border);
+  }
+
+  .resume-sheet a {
+    text-decoration: none;
+  }
+}
