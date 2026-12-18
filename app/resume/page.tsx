@@ -146,9 +146,7 @@ export default function ResumePage() {
             )}
 
             <Section title="병역">
-              <p className="resume-text">
-                <Value value={r.military} />
-              </p>
+              <DatedList items={[r.military]} />
             </Section>
           </aside>
 
