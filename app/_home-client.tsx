@@ -523,6 +523,10 @@ export default function HomeClient({ projects, engineeringArticles, experience }
               <ExternalLink href="https://github.com/chansoo1280">github.com/chansoo1280</ExternalLink>
             </li>
           </ul>
+          <Link href="/resume" className="btn mt-10">
+            이력서 보기
+            <ArrowIcon />
+          </Link>
         </div>
       </section>
 
