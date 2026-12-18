@@ -516,7 +516,7 @@ export default function HomeClient({ projects, engineeringArticles, experience }
           <ul className="contact-list flex flex-col items-center gap-5 mt-10">
             <li className="contact-item flex items-center justify-center gap-4 whitespace-nowrap">
               <strong className="font-semibold text-text-secondary">Email:</strong>
-              <a href="mailto:chansoo1280@naver.com">chansoo1280@naver.com</a>
+              <a href="mailto:chansoo1280@gmail.com">chansoo1280@gmail.com</a>
             </li>
             <li className="contact-item flex items-center justify-center gap-4 whitespace-nowrap">
               <strong className="font-semibold text-text-secondary">GitHub:</strong>
