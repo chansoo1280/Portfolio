@@ -218,7 +218,7 @@ export const RESUME: Resume = {
     { title: '오너십', text: 'AI가 만든 코드를 포함해 결과물에 책임을 집니다.' },
   ],
   tools: [],
-  education: [{ title: '서울문화고등학교 · 전공 (디자인 계열)', period: '2017.03 - 2020.02' }],
+  education: [{ title: '서울문화고등학교 · 문화콘텐츠디자인과', period: '2017.03 - 2020.02' }],
   certificates: [],
   military: { title: '육군 병장 만기전역', period: '2022.06 - 2023.12' },
   etc: [],
