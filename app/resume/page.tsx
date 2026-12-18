@@ -217,18 +217,20 @@ export default function ResumePage() {
               ))}
             </Section>
 
-            <Section title="포트폴리오">
-              <dl className="resume-contacts">
-                {r.portfolio.map((l) => (
-                  <div key={l.label}>
-                    <dt>{l.label}</dt>
-                    <dd>
-                      {l.href && !isTodo(l.value) ? <a href={l.href}>{l.value}</a> : <Value value={l.value} />}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            </Section>
+            {r.portfolio.length > 0 && (
+              <Section title="포트폴리오">
+                <dl className="resume-contacts">
+                  {r.portfolio.map((l) => (
+                    <div key={l.label}>
+                      <dt>{l.label}</dt>
+                      <dd>
+                        {l.href && !isTodo(l.value) ? <a href={l.href}>{l.value}</a> : <Value value={l.value} />}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </Section>
+            )}
 
             {r.awards.length > 0 && (
               <Section title="수상">

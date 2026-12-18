@@ -209,10 +209,8 @@ export const RESUME: Resume = {
       needsReview: true,
     },
   ],
-  portfolio: [
-    { label: '포트폴리오 사이트', value: 'chansoo1280.github.io/Portfolio', href: 'https://chansoo1280.github.io/Portfolio/' },
-    { label: '엔지니어링 글', value: '개발하며 고민한 글 5편', href: 'https://chansoo1280.github.io/Portfolio/engineering/' },
-  ],
+  // 포트폴리오 주소는 연락처에 있으므로 따로 섹션을 두지 않는다. 항목을 넣으면 섹션이 다시 나온다.
+  portfolio: [],
   values: [
     { title: '사용자 중심', text: '사용자가 실제로 겪는 불편을 기준으로 기능을 만들고 개선합니다.' },
     { title: '자동화', text: '반복 작업은 AI와 도구에 맡기고, 무엇을 만들지 판단하는 데 집중합니다.' },
@@ -225,7 +223,7 @@ export const RESUME: Resume = {
     { name: 'Claude Code', note: 'AI에게 작업을 맡기고 감독하는 방식으로 개발' },
   ],
   education: [{ title: '서울문화고등학교 · 전공 (디자인 계열)', period: '2017.03 - 2020.02' }],
-  certificates: [{ title: '자격증 · 어학', period: '2020.12' }],
+  certificates: [],
   military: '병역 사항 (예: 육군 병장 만기전역, 0000.00 - 2023.12)',
   etc: [],
   awards: [],
