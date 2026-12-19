@@ -1035,6 +1035,8 @@
 
 .resume-text {
   margin-top: var(--space-1);
+  /* 내용에 \n을 넣으면 그 자리에서 줄을 바꾼다. */
+  white-space: pre-line;
 }
 
 .resume-bullets {
