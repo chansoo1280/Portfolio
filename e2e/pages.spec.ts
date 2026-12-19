@@ -20,6 +20,7 @@ test.describe('페이지 로드', () => {
     { path: '/Portfolio/works/kiyo/', heading: /KIYO/ },
     { path: '/Portfolio/works/priceview/', heading: '알고싶은 서울물가' },
     { path: '/Portfolio/engineering/', heading: '엔지니어링 글' },
+    { path: '/Portfolio/resume/', heading: /KIM CHANSOO/ },
   ]
 
   for (const { path, heading } of pages) {
