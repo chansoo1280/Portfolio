@@ -159,10 +159,10 @@ export const RESUME: Resume = {
   ],
   strengths: [
     {
-      text: '기획부터 화면, 서버·DB, 배포까지 혼자 맡아 서비스 세 개를 만들었고, 그중 앱 두 개는 Google Play 출시 단계입니다.',
+      text: '기획부터 화면, 서버·DB, 배포까지 혼자 맡아 웹앱 세 개를 만들었고, 그중 두 개는 Android 앱으로 Google Play 출시 단계입니다.',
     },
     {
-      text: 'AI와 협업해 개발합니다. 스펙 문서로 방향을 정하고 구현은 AI에게 맡기되, 단위·E2E·뮤테이션 테스트와 CI 검증 기준으로 결과물을 확인해 AI가 만든 코드까지 책임집니다.',
+      text: '스펙으로 방향을 정하고 구현은 AI에게 맡기되, 테스트와 CI로 검증해 결과물에 책임집니다.',
       link: { label: '관련 글', href: 'https://chansoo1280.github.io/Portfolio/engineering/trusting-ai-output/' },
     },
   ],
