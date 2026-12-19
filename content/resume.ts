@@ -177,9 +177,9 @@ export const RESUME: Resume = {
       summary: '비밀번호와 로그인 계정을 기기 안에만 암호화해 저장하는 Android 앱. 네트워크 권한과 클라우드 동기화가 없습니다.',
       tech: ['React', 'TypeScript', 'Capacitor', 'Vitest', 'Playwright'],
       points: [
-        'PIN에서 PBKDF2(100,000회)로 AES-GCM 256비트 키를 만들어 볼트 전체를 암호화하고, 키는 메모리에만 둠',
+        'Web Crypto API로 데이터를 기기 안에서 암호화하고, PIN으로 만든 키는 메모리에만 보관',
         '웹앱에서 Android 로그인 폼 자동완성, 생체인증 잠금 해제 같은 네이티브 기능 구현',
-        '클립보드 30초 자동 삭제, 스크린샷 차단, 자동 백업은 별도 비밀번호로 한 번 더 암호화',
+        '클립보드 자동 삭제, 스크린샷 차단, 암호화된 자동 백업',
         'Vitest·Playwright·Stryker로 단위, E2E, 뮤테이션 테스트까지 구성',
         '2021년에 만든 첫 버전(2021.10 - 2021.12)을 2026년에 React·TypeScript·Capacitor로 새로 만듦',
       ],
