@@ -188,7 +188,7 @@ export const RESUME: Resume = {
       name: '알고싶은 서울물가',
       period: '2026.12 - 진행 중',
       status: '개인 · Google Play',
-      summary: '서울시 생필품 가격을 서울 전체와 25개 자치구별로 비교하는 웹앱(Android에서도 제공). 품목별 가격 흐름을 보여 줘서 언제 사면 싼지 알 수 있습니다.',
+      summary: '서울시 생필품 가격을 서울 전체와 25개 자치구별로 비교하는 웹앱(Android에서도 제공).\n품목별 가격 흐름을 보여 줘서 언제 사면 싼지 알 수 있습니다.',
       tech: ['Next.js', 'TypeScript', 'Capacitor', 'PostgreSQL', 'Drizzle ORM', 'GitHub Actions'],
       points: [
         'pnpm 모노레포로 웹앱, Android 빌드, 데이터 수집 작업, DB 스키마를 한 저장소에서 관리',
@@ -209,7 +209,7 @@ export const RESUME: Resume = {
       period: '2026.12 - 진행 중',
       status: '개인 · 개발 중',
       summary:
-        '법무사 2차 논술을 판례로 공부하는 웹 서비스. 판례·개념 학습, 쟁점 추출, 답안 작성, 기출 응시까지 한 흐름으로 연습합니다.',
+        '법무사 2차 논술을 판례로 공부하는 웹 서비스.\n판례·개념 학습, 쟁점 추출, 답안 작성, 기출 응시까지 한 흐름으로 연습합니다.',
       tech: ['Next.js', 'TypeScript', 'PostgreSQL', 'Drizzle ORM', 'NextAuth', 'OpenRouter', 'Vitest', 'Playwright'],
       points: [
         '국가법령정보 API로 받은 판례를 관리자 화면(GitHub 로그인)에서 검수해 학습 콘텐츠로 DB에 저장',
