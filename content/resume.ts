@@ -165,6 +165,9 @@ export const RESUME: Resume = {
       text: '스펙으로 방향을 정하고 구현은 AI에게 맡기되, 테스트와 CI로 검증해 결과물에 책임집니다.',
       link: { label: '관련 글', href: 'https://chansoo1280.github.io/Portfolio/engineering/trusting-ai-output/' },
     },
+    {
+      text: '실무에서 홈페이지, 데이터 시각화, A4 인쇄 페이지 같은 업무 화면을 직접 만들어본 경험이 있습니다.',
+    },
   ],
   projects: [
     {
