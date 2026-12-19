@@ -180,7 +180,7 @@ export const RESUME: Resume = {
         'Web Crypto API로 데이터를 기기 안에서 암호화하고, PIN으로 만든 키는 메모리에만 보관',
         '웹앱에서 Android 로그인 폼 자동완성, 생체인증 잠금 해제 같은 네이티브 기능 구현',
         'SAF(Storage Access Framework)로 사용자가 고른 폴더에 자동 백업 지원',
-        'Vitest·Playwright·Stryker로 단위, E2E, 뮤테이션 테스트까지 구성',
+        'GitHub Actions에서 Android 에뮬레이터로 자동완성·생체인증·백업 등 주요 네이티브 기능 E2E 테스트를 자동화하고, 릴리스 PR마다 난독화 빌드로 검증',
         '2021년에 만든 첫 버전(2021.10 - 2021.12)을 2026년에 React·TypeScript·Capacitor로 새로 만듦',
       ],
       links: [{ label: 'GitHub', href: 'https://github.com/chansoo1280/KIYO' }],
