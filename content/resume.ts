@@ -152,10 +152,9 @@ export const RESUME: Resume = {
     },
   ],
   skills: [
-    { group: '프론트엔드', items: ['TypeScript', 'React', 'Next.js', 'Tailwind CSS', 'Zustand', 'Chart.js'] },
-    { group: '앱', items: ['Capacitor', '웹앱 네이티브 기능 연동'] },
-    { group: '백엔드·데이터', items: ['PostgreSQL', 'Drizzle ORM', 'Neon'] },
-    { group: '테스트·배포', items: ['Vitest', 'Playwright', 'Stryker', 'GitHub Actions'] },
+    { group: '프론트엔드', items: ['TypeScript', 'React', 'Next.js', 'Tailwind CSS', 'Zustand'] },
+    { group: '앱·백엔드', items: ['Capacitor', 'PostgreSQL'] },
+    { group: '테스트·배포', items: ['Vitest', 'Playwright', 'GitHub Actions'] },
   ],
   strengths: [
     '기획부터 프론트엔드, 백엔드, 배포까지 혼자 맡아 Android 앱 두 개를 만들고 Google Play 출시를 진행하고 있습니다.',
