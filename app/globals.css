@@ -1103,6 +1103,21 @@
   .resume-sheet a {
     text-decoration: none;
   }
+
+  /* 페이지가 나뉠 때 한 항목(제목과 기간, 이름표와 값)이 두 쪽으로 갈라지지 않게 묶는다. */
+  .resume-dated li,
+  .resume-contacts > div,
+  .resume-skill-group,
+  .resume-tools li,
+  .resume-bullets li,
+  .resume-side .resume-section {
+    break-inside: avoid;
+  }
+
+  .resume-section-title,
+  .resume-entry-head {
+    break-after: avoid;
+  }
 }
 
 /* 모바일 이력서: 왼쪽 단 내용이 전체 폭을 쓰므로 이름표와 값을 한 줄에 나란히 둔다.
