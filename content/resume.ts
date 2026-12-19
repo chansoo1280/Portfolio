@@ -71,6 +71,7 @@ export const EXPERIENCE: ExperienceEntry[] = [
       {
         name: '스포츠다이어리 앱 - 대한유도회 실시간 경기영상 조회 기능 추가',
         period: '2021.03',
+        tech: 'YouTube API',
         details: [
           'YouTube API를 활용한 실시간 경기 영상 스트리밍 연동',
           '경기 진행 시간과 영상 재생 시간 간의 차이를 초 단위로 동기화하는 기능 구현',
