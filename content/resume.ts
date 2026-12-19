@@ -173,6 +173,7 @@ export const RESUME: Resume = {
         '웹앱에서 Android 로그인 폼 자동완성, 생체인증 잠금 해제 같은 네이티브 기능 구현',
         '클립보드 30초 자동 삭제, 스크린샷 차단, 자동 백업은 별도 비밀번호로 한 번 더 암호화',
         'Vitest·Playwright·Stryker로 단위, E2E, 뮤테이션 테스트까지 구성',
+        '2021년에 만든 첫 버전(2021.10 - 2021.12)을 2026년에 React·TypeScript·Capacitor로 새로 만듦',
       ],
       links: [{ label: 'GitHub', href: 'https://github.com/chansoo1280/KIYO' }],
     },
@@ -187,6 +188,7 @@ export const RESUME: Resume = {
         'GitHub Actions가 매주 서울 열린데이터광장 API에서 가격을 수집·집계하고 웹 페이지 재검증까지 호출',
         'Neon PostgreSQL과 Drizzle ORM으로 스키마와 마이그레이션 관리',
         '버튼을 눌렀을 때만 위치 권한을 요청하는 등 회원 가입 없이 바로 쓰는 흐름으로 설계',
+        '2021년에 만든 첫 버전(2021.12)을 2026년에 모노레포와 자동 수집 구조로 새로 만듦',
       ],
       links: [
         {
