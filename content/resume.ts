@@ -141,7 +141,9 @@ export const RESUME: Resume = {
   photo: '/resume/20261215_111110_2.jpg',
   contacts: [
     { label: 'Email', value: 'chansoo1280@gmail.com', href: 'mailto:chansoo1280@gmail.com' },
-    { label: 'Phone', value: todo('연락처') },
+    // 전화번호는 공개 사이트에 올리지 않는다. 내 PC의 .env.local에 RESUME_PHONE=010-... 을 적어 두면
+    // 로컬에서 띄운 이력서(그리고 거기서 저장한 PDF)에만 나온다. GitHub Pages 빌드에는 값이 없어 줄이 빠진다.
+    ...(process.env.RESUME_PHONE ? [{ label: 'Phone', value: process.env.RESUME_PHONE }] : []),
     { label: 'GitHub', value: 'github.com/chansoo1280', href: 'https://github.com/chansoo1280' },
     {
       label: 'Portfolio',
@@ -225,5 +227,5 @@ export const RESUME: Resume = {
   military: { title: '육군 병장 만기전역', period: '2022.06 - 2023.12' },
   etc: [],
   awards: [],
-  activities: []
+  activities: [{ title: '법무사 시험 준비', period: '2024 - 2025' }],
 }
