@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default async function WorksLayout({ children }: { children: React.ReactNode }) {
   const projects = await loadProjects()
-  const items = projects.map(({ slug, title, year, status }) => ({ slug, title, label: `${year} · ${status}` }))
+  const items = projects.map(({ slug, title, year, status }) => ({ slug, title, label: `${year}, ${status}` }))
 
   return (
     <DocsShell base="/works" title="Works" listLabel="Projects" ariaLabel="프로젝트 목록" items={items}>

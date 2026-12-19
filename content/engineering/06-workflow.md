@@ -1,3 +1,12 @@
+---
+number: '06'
+hidden: true
+category: 'Workflow'
+title: '나의 자동화 방법'
+desc: ''
+readTime: '초안'
+---
+
 # 나의 자동화 방법
 
 ## 개발 프로세스 전체를 자동화하다
