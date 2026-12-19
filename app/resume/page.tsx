@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { EXPERIENCE, RESUME, isTodo } from '../../content/resume'
-import type { DatedItem, Text } from '../../content/resume'
+import type { DatedItem, ResumeProject, Text } from '../../content/resume'
 import PrintButton from './print-button'
 
 export const metadata: Metadata = {
@@ -46,6 +46,46 @@ function DatedList({ items }: { items: DatedItem[] }) {
     </ul>
   )
 }
+
+/** 프로젝트 한 건. */
+function ProjectEntry({ p }: { p: ResumeProject }) {
+  return (
+    <div className="resume-entry">
+      <div className="resume-entry-head">
+        <h3 className="resume-entry-title">
+          {p.name}
+          {p.needsReview && <span className="resume-todo resume-review">내용 확인 필요</span>}
+        </h3>
+        <span className="resume-period">
+          <Value value={p.period} />
+        </span>
+      </div>
+      <p className="resume-meta">{p.status}</p>
+      <p className="resume-text">{p.summary}</p>
+      <ul className="resume-bullets">
+        {p.points.map((point, i) => (
+          <li key={i}>
+            <Value value={point} />
+          </li>
+        ))}
+      </ul>
+      <p className="resume-stack">
+        {p.tech.join(' · ')}
+        {p.links.map((l) => (
+          <a key={l.href} href={l.href}>
+            {l.label}
+          </a>
+        ))}
+      </p>
+    </div>
+  )
+}
+
+/**
+ * 첫 쪽 오른쪽 단에 들어가는 프로젝트 수. 나머지 프로젝트와 그 아래 섹션은
+ * 인쇄할 때 2단이 끝난 뒤 전체 폭으로 이어진다(화면에서는 오른쪽 단 그대로).
+ */
+const FIRST_PAGE_PROJECTS = 2
 
 export default function ResumePage() {
   const r = RESUME
@@ -164,37 +204,20 @@ export default function ResumePage() {
             </Section>
 
             <Section title="프로젝트">
-              {r.projects.map((p) => (
-                <div key={p.name} className="resume-entry">
-                  <div className="resume-entry-head">
-                    <h3 className="resume-entry-title">
-                      {p.name}
-                      {p.needsReview && <span className="resume-todo resume-review">내용 확인 필요</span>}
-                    </h3>
-                    <span className="resume-period">
-                      <Value value={p.period} />
-                    </span>
-                  </div>
-                  <p className="resume-meta">{p.status}</p>
-                  <p className="resume-text">{p.summary}</p>
-                  <ul className="resume-bullets">
-                    {p.points.map((point, i) => (
-                      <li key={i}>
-                        <Value value={point} />
-                      </li>
-                    ))}
-                  </ul>
-                  <p className="resume-stack">
-                    {p.tech.join(' · ')}
-                    {p.links.map((l) => (
-                      <a key={l.href} href={l.href}>
-                        {l.label}
-                      </a>
-                    ))}
-                  </p>
-                </div>
+              {r.projects.slice(0, FIRST_PAGE_PROJECTS).map((p) => (
+                <ProjectEntry key={p.name} p={p} />
               ))}
             </Section>
+          </div>
+
+          <div className="resume-rest">
+            {r.projects.length > FIRST_PAGE_PROJECTS && (
+              <section className="resume-section" aria-label="프로젝트 (계속)">
+                {r.projects.slice(FIRST_PAGE_PROJECTS).map((p) => (
+                  <ProjectEntry key={p.name} p={p} />
+                ))}
+              </section>
+            )}
 
             {/* 활동과 병역은 내용이 짧아 한 줄에 나란히 둔다(좁은 화면에서는 위아래). */}
             <div className="resume-pair">
