@@ -1097,7 +1097,8 @@
   }
 
   .skip-to-content,
-  .resume-toolbar {
+  .resume-toolbar,
+  .resume-inline-link {
     display: none !important;
   }
 
