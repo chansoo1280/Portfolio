@@ -137,7 +137,7 @@ export interface Resume {
 export const RESUME: Resume = {
   name: 'KIM CHANSOO',
   nameKo: "김찬수",
-  headline: '프론트엔드 개발자, 프로덕트 엔지니어',
+  headline: '프론트엔드 개발자 · 프로덕트 엔지니어',
   intro: '문제를 정의하고, 끝까지 해결합니다. 프론트엔드를 중심으로 백엔드와 배포, 출시 후 운영까지 책임집니다. 반복 작업은 AI와 자동화에 맡기고 무엇을 만들지 판단하는 데 시간을 씁니다.',
   photo: '/resume/20261215_111110_2.jpg',
   contacts: [

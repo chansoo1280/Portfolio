@@ -14,7 +14,7 @@ export default async function WorksIndex() {
         {projects.map((project) => (
           <li key={project.slug} className="border-b border-border">
             <Link href={`/works/${project.slug}`} className="group block py-6">
-              <span className="eng-category">{project.year} · {project.status}</span>
+              <span className="eng-category">{project.year}, {project.status}</span>
               <h2 className="text-lg font-semibold text-text group-hover:text-accent">{project.title}</h2>
               <p className="mt-1 text-sm text-text-secondary">{project.desc}</p>
             </Link>
