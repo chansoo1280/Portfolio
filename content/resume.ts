@@ -181,7 +181,7 @@ export const RESUME: Resume = {
         '웹앱에서 Android 로그인 폼 자동완성, 생체인증 잠금 해제 같은 네이티브 기능 구현',
         'SAF(Storage Access Framework)로 사용자가 고른 폴더에 자동 백업 지원',
         'GitHub Actions에서 Android 에뮬레이터로 자동완성·생체인증·백업 등 주요 네이티브 기능 E2E 테스트를 자동화하고, 릴리스 PR마다 난독화 빌드로 검증',
-        '2021년에 만든 첫 버전(2021.10 - 2021.12)을 2026년에 React·TypeScript·Capacitor로 새로 만듦',
+        '2021년 첫 버전을 React·TypeScript·Capacitor로 리뉴얼',
       ],
       links: [{ label: 'GitHub', href: 'https://github.com/chansoo1280/KIYO' }],
     },
@@ -196,7 +196,7 @@ export const RESUME: Resume = {
         'GitHub Actions가 매주 서울 열린데이터광장 API에서 가격을 수집·집계하고 웹 페이지 재검증까지 호출',
         'Neon PostgreSQL과 Drizzle ORM으로 스키마와 마이그레이션 관리',
         '버튼을 눌렀을 때만 위치 권한을 요청하는 등 회원 가입 없이 바로 쓰는 흐름으로 설계',
-        '2021년에 만든 첫 버전(2021.12)을 2026년에 모노레포와 자동 수집 구조로 새로 만듦',
+        '2021년 첫 버전을 모노레포와 자동 수집 구조로 리뉴얼',
       ],
       links: [
         {
