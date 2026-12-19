@@ -164,7 +164,7 @@ export const RESUME: Resume = {
   projects: [
     {
       name: 'KIYO — 비밀번호 관리자',
-      period: todo('개발 기간 (예: 2026.00 - 진행 중)'),
+      period: '2026.07 - 진행 중',
       status: '개인 · 비공개 테스트 중',
       summary: '비밀번호와 로그인 계정을 기기 안에만 암호화해 저장하는 Android 앱. 네트워크 권한과 클라우드 동기화가 없습니다.',
       tech: ['React', 'TypeScript', 'Capacitor', 'Vitest', 'Playwright'],
@@ -178,7 +178,7 @@ export const RESUME: Resume = {
     },
     {
       name: '알고싶은 서울물가',
-      period: todo('개발 기간'),
+      period: '2026.12 - 진행 중',
       status: '개인 · Google Play',
       summary: '서울시 생필품 가격을 서울 전체와 25개 자치구별로 비교하는 웹 앱이자 Android 앱. 최근 4주 평균을 직전 4주와 비교합니다.',
       tech: ['Next.js', 'TypeScript', 'Capacitor', 'PostgreSQL', 'Drizzle ORM', 'GitHub Actions'],
