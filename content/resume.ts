@@ -159,7 +159,7 @@ export const RESUME: Resume = {
   ],
   strengths: [
     {
-      text: '기획부터 화면, 서버·DB, 배포까지 혼자 맡아 웹앱 세 개를 만들었고, 그중 두 개는 Android 앱으로 Google Play 출시 단계입니다.',
+      text: '기획부터 화면, 서버·DB, 배포까지 혼자 맡아 웹앱 세 개를 만들었고, 그중 두 개는 Google Play 출시 단계입니다.',
     },
     {
       text: '구현은 AI에게 맡기고 무엇을 왜 만들지 결정하는 데 집중하며, 결과물은 테스트와 CI로 검증해 책임집니다.',
@@ -174,7 +174,7 @@ export const RESUME: Resume = {
       name: 'KIYO — 비밀번호 관리자',
       period: '2026.07 - 진행 중',
       status: '개인 · 비공개 테스트 중',
-      summary: '비밀번호와 로그인 계정을 기기 안에만 암호화해 저장하는 Android 앱. 네트워크 권한과 클라우드 동기화가 없습니다.',
+      summary: '비밀번호와 로그인 계정을 기기 안에만 암호화해 저장하는 Android용 웹앱. 네트워크 권한과 클라우드 동기화가 없습니다.',
       tech: ['React', 'TypeScript', 'Capacitor', 'Vitest', 'Playwright'],
       points: [
         'Web Crypto API로 데이터를 기기 안에서 암호화하고, PIN으로 만든 키는 메모리에만 보관',
@@ -188,10 +188,10 @@ export const RESUME: Resume = {
       name: '알고싶은 서울물가',
       period: '2026.12 - 진행 중',
       status: '개인 · Google Play',
-      summary: '서울시 생필품 가격을 서울 전체와 25개 자치구별로 비교하는 웹 앱이자 Android 앱. 최근 4주 평균을 직전 4주와 비교합니다.',
+      summary: '서울시 생필품 가격을 서울 전체와 25개 자치구별로 비교하는 웹앱(Android에서도 제공). 최근 4주 평균을 직전 4주와 비교합니다.',
       tech: ['Next.js', 'TypeScript', 'Capacitor', 'PostgreSQL', 'Drizzle ORM', 'GitHub Actions'],
       points: [
-        'pnpm 모노레포로 웹 앱, Android 앱, 데이터 수집 작업, DB 스키마를 한 저장소에서 관리',
+        'pnpm 모노레포로 웹앱, Android 빌드, 데이터 수집 작업, DB 스키마를 한 저장소에서 관리',
         'GitHub Actions가 매주 서울 열린데이터광장 API에서 가격을 수집·집계하고 웹 페이지 재검증까지 호출',
         'Neon PostgreSQL과 Drizzle ORM으로 스키마와 마이그레이션 관리',
         '버튼을 눌렀을 때만 위치 권한을 요청하는 등 회원 가입 없이 바로 쓰는 흐름으로 설계',
