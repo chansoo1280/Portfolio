@@ -193,6 +193,12 @@ export default function ResumePage() {
               ))}
             </Section>
 
+            {r.activities.length > 0 && (
+              <Section title="활동">
+                <DatedList items={r.activities} />
+              </Section>
+            )}
+
             <Section title="경력">
               {EXPERIENCE.map((job) => (
                 <div key={job.company} className="resume-entry">
@@ -236,12 +242,6 @@ export default function ResumePage() {
             {r.awards.length > 0 && (
               <Section title="수상">
                 <DatedList items={r.awards} />
-              </Section>
-            )}
-
-            {r.activities.length > 0 && (
-              <Section title="활동">
-                <DatedList items={r.activities} />
               </Section>
             )}
 
