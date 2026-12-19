@@ -175,7 +175,7 @@ export const RESUME: Resume = {
       period: '2026.07 - 진행 중',
       status: '개인 · 비공개 테스트 중',
       summary: '비밀번호와 로그인 계정을 기기 안에만 암호화해 저장하는 Android용 웹앱.\n네트워크 권한과 클라우드 동기화가 없습니다.',
-      tech: ['React', 'TypeScript', 'Capacitor', 'Vitest', 'Playwright'],
+      tech: ['React', 'TypeScript', 'Zustand', 'Capacitor', 'Vitest', 'Playwright'],
       points: [
         'Web Crypto API로 데이터를 기기 안에서 암호화하고, PIN으로 만든 키는 메모리에만 보관',
         '웹앱에서 Android 로그인 폼 자동완성, 생체인증 잠금 해제, SAF로 고른 폴더에 자동 백업 같은 네이티브 기능 구현',
