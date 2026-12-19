@@ -1127,6 +1127,24 @@
     break-inside: avoid;
   }
 
+  /* 왼쪽 단 세로 여백을 줄여 학력까지 첫 쪽에 들어가게 한다. */
+  .resume-side .resume-section + .resume-section {
+    margin-top: var(--space-4);
+  }
+
+  .resume-side .resume-section-title {
+    margin-bottom: var(--space-2);
+  }
+
+  .resume-side .resume-skill-group + .resume-skill-group {
+    margin-top: var(--space-2);
+  }
+
+  .resume-side .resume-tools li + li,
+  .resume-side .resume-contacts > div + div {
+    margin-top: var(--space-1);
+  }
+
   .resume-side {
     padding-right: 7mm;
     border-right: 1px solid var(--border);
