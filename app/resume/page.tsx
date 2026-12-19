@@ -135,18 +135,21 @@ export default function ResumePage() {
             </Section>
 
             <Section title="기술 스택">
-              {r.skills.map((s) => (
-                <div key={s.group} className="resume-skill-group">
-                  <p className="resume-label">{s.group}</p>
-                  <ul className="resume-chips">
-                    {s.items.map((item) => (
-                      <li key={item} className="tech-chip">
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
+              {/* 짧은 묶음(앱, CI/CD 등)은 한 줄에 나란히 놓인다. */}
+              <div className="resume-skills">
+                {r.skills.map((s) => (
+                  <div key={s.group} className="resume-skill-group">
+                    <p className="resume-label">{s.group}</p>
+                    <ul className="resume-chips">
+                      {s.items.map((item) => (
+                        <li key={item} className="tech-chip">
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
             </Section>
 
             {r.tools.length > 0 && (

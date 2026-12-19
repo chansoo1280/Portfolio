@@ -940,8 +940,10 @@
   color: var(--accent);
 }
 
-.resume-skill-group + .resume-skill-group {
-  margin-top: var(--space-3);
+.resume-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-6);
 }
 
 .resume-chips {
@@ -1173,8 +1175,8 @@
     margin-bottom: var(--space-2);
   }
 
-  .resume-side .resume-skill-group + .resume-skill-group {
-    margin-top: var(--space-2);
+  .resume-side .resume-skills {
+    row-gap: var(--space-2);
   }
 
   .resume-side .resume-tools li + li,
@@ -1219,6 +1221,11 @@
 
   .resume-contacts dt {
     font-size: 0.75rem;
+  }
+
+  .resume-skills {
+    display: grid;
+    gap: var(--space-2);
   }
 
   .resume-skill-group {
