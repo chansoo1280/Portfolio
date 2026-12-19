@@ -142,7 +142,7 @@ export const RESUME: Resume = {
   name: 'KIM CHANSOO',
   nameKo: "김찬수",
   headline: '프론트엔드 개발자 · 프로덕트 엔지니어',
-  intro: '문제를 정의하고, 끝까지 해결합니다. 프론트엔드를 중심으로 백엔드와 배포, 출시 후 운영까지 책임집니다.',
+  intro: '문제를 정의하고, 끝까지 해결합니다.\n프론트엔드를 중심으로 백엔드와 배포, 출시 후 운영까지 책임집니다.',
   photo: '/resume/20261215_111110_2.jpg',
   contacts: [
     { label: 'Email', value: 'chansoo1280@gmail.com', href: 'mailto:chansoo1280@gmail.com' },

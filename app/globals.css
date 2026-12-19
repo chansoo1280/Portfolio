@@ -751,7 +751,9 @@
 
 @media (min-width: 48rem) {
   .resume-header {
-    row-gap: var(--space-3);
+    /* 사진이 두 줄에 걸쳐 남는 높이는 아래 줄로 보내, 소개 글이 이름 바로 아래에 붙게 한다. */
+    grid-template-rows: auto 1fr;
+    row-gap: var(--space-2);
   }
 
   .resume-photo {
@@ -825,6 +827,7 @@
 
 .resume-intro {
   color: var(--text-secondary);
+  white-space: pre-line;
 }
 
 .resume-columns {
@@ -1119,7 +1122,9 @@
   }
 
   .resume-header {
-    row-gap: var(--space-3);
+    /* 사진이 두 줄에 걸쳐 남는 높이는 아래 줄로 보내, 소개 글이 이름 바로 아래에 붙게 한다. */
+    grid-template-rows: auto 1fr;
+    row-gap: var(--space-2);
   }
 
   .resume-photo {
