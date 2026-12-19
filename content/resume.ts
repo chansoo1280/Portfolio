@@ -120,7 +120,8 @@ export interface Resume {
   photo: string | null
   contacts: LabeledLink[]
   skills: { group: string; items: string[] }[]
-  strengths: string[]
+  /** link가 있으면 줄 끝에 글 링크를 붙인다(예: 엔지니어링 글). */
+  strengths: { text: string; link?: { label: string; href: string } }[]
   projects: ResumeProject[]
   portfolio: LabeledLink[]
   awards: DatedItem[]
@@ -157,10 +158,13 @@ export const RESUME: Resume = {
     { group: '테스트·배포', items: ['Vitest', 'Playwright', 'GitHub Actions'] },
   ],
   strengths: [
-    '기획부터 프론트엔드, 백엔드, 배포까지 혼자 맡아 Android 앱 두 개를 만들고 Google Play 출시를 진행하고 있습니다.',
-    '단위 테스트부터 E2E, 뮤테이션 테스트까지 갖춰 보안 로직의 회귀를 막습니다.',
-    '웹앱을 Capacitor로 Android 앱으로 만들고, 자동완성·생체인증 같은 네이티브 기능까지 구현합니다.',
-    '실무에서 데이터 시각화, 예약 그리드, A4 인쇄 페이지 같은 업무 화면을 만들었습니다.',
+    {
+      text: '기획부터 화면, 서버·DB, 배포까지 혼자 맡아 서비스 세 개를 만들었고, 그중 앱 두 개는 Google Play 출시 단계입니다.',
+    },
+    {
+      text: 'AI와 협업해 개발합니다. 스펙 문서로 방향을 정하고 구현은 AI에게 맡기되, 단위·E2E·뮤테이션 테스트와 CI 검증 기준으로 결과물을 확인해 AI가 만든 코드까지 책임집니다.',
+      link: { label: '관련 글', href: 'https://chansoo1280.github.io/Portfolio/engineering/trusting-ai-output/' },
+    },
   ],
   projects: [
     {

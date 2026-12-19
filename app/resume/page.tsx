@@ -152,7 +152,17 @@ export default function ResumePage() {
             <Section title="핵심 역량">
               <ul className="resume-bullets">
                 {r.strengths.map((s) => (
-                  <li key={s}>{s}</li>
+                  <li key={s.text}>
+                    {s.text}
+                    {s.link && (
+                      <>
+                        {' '}
+                        <a href={s.link.href} className="resume-inline-link">
+                          {s.link.label}
+                        </a>
+                      </>
+                    )}
+                  </li>
                 ))}
               </ul>
             </Section>

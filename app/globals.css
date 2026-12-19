@@ -1023,6 +1023,12 @@
   color: var(--text-secondary);
 }
 
+.resume-sheet .resume-inline-link {
+  font-size: 0.75rem;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
 /* 아직 채우지 않은 칸. 인쇄해도 보이므로 채우거나 지운 뒤 PDF로 저장한다. */
 .resume-todo {
   display: inline-block;
