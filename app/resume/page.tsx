@@ -56,9 +56,6 @@ export default function ResumePage() {
         <Link href="/" className="text-sm text-text-secondary transition-colors hover:text-accent">
           ← 포트폴리오로
         </Link>
-        <p className="text-sm text-text-secondary">
-          점선 상자는 아직 채우지 않은 칸입니다. <code>content/resume.ts</code>에서 고칠 수 있어요.
-        </p>
         <PrintButton />
       </div>
 
