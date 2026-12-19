@@ -153,7 +153,7 @@ export const RESUME: Resume = {
     },
   ],
   skills: [
-    { group: '프론트엔드', items: ['TypeScript', 'React', 'Tailwind CSS'] },
+    { group: '프론트엔드', items: ['TypeScript', 'React'] },
     { group: '앱', items: ['Capacitor'] },
     { group: 'CI/CD', items: ['GitHub Actions'] },
   ],
