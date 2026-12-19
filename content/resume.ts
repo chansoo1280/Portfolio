@@ -52,7 +52,7 @@ export const EXPERIENCE: ExperienceEntry[] = [
         name: '이천선수촌 숙소배정 시스템 개발',
         period: '2021.04 - 2021.06',
         details: [
-          '날짜·객실·침대 기반의 장기 숙박 예약 현황 그리드 UI 개발',
+          '날짜, 객실, 침대 기반의 장기 숙박 예약 현황 그리드 UI 개발',
           '기간 및 침대별 다중 선택을 통한 유연한 숙소 배정 기능 구현',
           '예약 불가 구간을 고려한 숙박 기간 분할 및 복수 침대 배정 지원',
         ],
@@ -137,7 +137,7 @@ export interface Resume {
 export const RESUME: Resume = {
   name: 'KIM CHANSOO',
   nameKo: "김찬수",
-  headline: '프론트엔드 개발자 · 프로덕트 엔지니어',
+  headline: '프론트엔드 개발자, 프로덕트 엔지니어',
   intro: '문제를 정의하고, 끝까지 해결합니다. 프론트엔드를 중심으로 백엔드와 배포, 출시 후 운영까지 책임집니다. 반복 작업은 AI와 자동화에 맡기고 무엇을 만들지 판단하는 데 시간을 씁니다.',
   photo: '/resume/20261215_111110_2.jpg',
   contacts: [
@@ -159,7 +159,7 @@ export const RESUME: Resume = {
   ],
   strengths: [
     {
-      text: '기획부터 화면, 서버·DB, 배포까지 혼자 맡아 웹앱 세 개를 만들었고, 그중 두 개는 Google Play 출시 단계입니다.',
+      text: '기획부터 화면, 서버와 DB, 배포까지 혼자 맡아 웹앱 세 개를 만들었고, 그중 두 개는 Google Play 출시 단계입니다.',
     },
     {
       text: '구현은 AI에게 맡기고 무엇을 왜 만들지 결정하는 데 집중하며, 결과물은 테스트와 CI로 검증해 책임집니다.',
@@ -173,26 +173,26 @@ export const RESUME: Resume = {
     {
       name: 'KIYO — 비밀번호 관리자',
       period: '2026.07 - 진행 중',
-      status: '개인 · 비공개 테스트 중',
+      status: '개인 프로젝트, 비공개 테스트 중',
       summary: '비밀번호와 로그인 계정을 기기 안에만 암호화해 저장하는 Android용 웹앱.\n네트워크 권한과 클라우드 동기화가 없습니다.',
       tech: ['React', 'TypeScript', 'Zustand', 'Capacitor', 'Vitest', 'Playwright'],
       points: [
         'Web Crypto API로 데이터를 기기 안에서 암호화하고, PIN으로 만든 키는 메모리에만 보관',
         '웹앱에서 Android 로그인 폼 자동완성, 생체인증 잠금 해제, SAF로 고른 폴더에 자동 백업 같은 네이티브 기능 구현',
         'GitHub Actions에서 Android 에뮬레이터로 위 네이티브 기능의 E2E 테스트를 자동화하고, 릴리스 PR마다 난독화 빌드로 검증',
-        '2021년 첫 버전을 React·TypeScript·Capacitor로 리뉴얼',
+        '2021년 첫 버전을 React, TypeScript, Capacitor로 리뉴얼',
       ],
       links: [{ label: 'GitHub', href: 'https://github.com/chansoo1280/KIYO' }],
     },
     {
       name: '알고싶은 서울물가',
       period: '2026.12 - 진행 중',
-      status: '개인 · Google Play',
+      status: '개인 프로젝트, Google Play',
       summary: '서울시 생필품 가격을 서울 전체와 25개 자치구별로 비교하는 웹앱(Android에서도 제공).\n품목별 가격 흐름을 보여 줘서 언제 사면 싼지 알 수 있습니다.',
       tech: ['Next.js', 'TypeScript', 'Capacitor', 'PostgreSQL', 'Drizzle ORM', 'GitHub Actions'],
       points: [
         'pnpm 모노레포로 웹앱, Android 빌드, 데이터 수집 작업, DB 스키마를 한 저장소에서 관리',
-        'GitHub Actions가 매주 서울 열린데이터광장 API에서 가격을 수집·집계하고 웹 페이지 재검증까지 호출',
+        'GitHub Actions가 매주 서울 열린데이터광장 API에서 가격을 수집하고 집계한 뒤 웹 페이지 재검증까지 호출',
         'Neon PostgreSQL과 Drizzle ORM으로 스키마와 마이그레이션 관리',
         '위치 정보를 바탕으로 내 자치구를 찾아 주는 자치구 선택 기능 구현',
         '2021년 첫 버전을 모노레포와 자동 수집 구조로 리뉴얼',
@@ -207,9 +207,9 @@ export const RESUME: Resume = {
     {
       name: 'CaseLogic — 법무사 2차 논술 학습',
       period: '2026.12 - 진행 중',
-      status: '개인 · 개발 중',
+      status: '개인 프로젝트, 개발 중',
       summary:
-        '법무사 2차 논술을 판례로 공부하는 웹 서비스.\n판례·개념 학습, 쟁점 추출, 답안 작성, 기출 응시까지 한 흐름으로 연습합니다.',
+        '법무사 2차 논술을 판례로 공부하는 웹 서비스.\n판례와 개념 학습, 쟁점 추출, 답안 작성, 기출 응시까지 한 흐름으로 연습합니다.',
       tech: ['Next.js', 'TypeScript', 'PostgreSQL', 'Drizzle ORM', 'NextAuth', 'OpenRouter', 'Vitest', 'Playwright'],
       points: [
         '국가법령정보 API로 받은 판례를 관리자 화면(GitHub 로그인)에서 검수해 학습 콘텐츠로 DB에 저장',

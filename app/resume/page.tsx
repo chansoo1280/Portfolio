@@ -70,7 +70,7 @@ function ProjectEntry({ p }: { p: ResumeProject }) {
         ))}
       </ul>
       <p className="resume-stack">
-        {p.tech.join(' · ')}
+        {p.tech.join(', ')}
         {p.links.map((l) => (
           <a key={l.href} href={l.href}>
             {l.label}
@@ -181,7 +181,7 @@ export default function ResumePage() {
             </Section>
 
             {r.certificates.length > 0 && (
-              <Section title="자격증 · 어학">
+              <Section title="자격증 및 어학">
                 <DatedList items={r.certificates} />
               </Section>
             )}
