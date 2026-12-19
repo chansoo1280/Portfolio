@@ -233,5 +233,5 @@ export const RESUME: Resume = {
   military: { title: '육군 병장 만기전역', period: '2022.06 - 2023.12' },
   etc: [],
   awards: [],
-  activities: [{ title: '법무사 시험 준비', period: '2024 - 2025' }],
+  activities: [{ title: '법무사 시험 준비', period: '2024 - 2026', note: '2025년 1차 합격, 2026년 2차 응시' }],
 }
