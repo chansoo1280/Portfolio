@@ -201,16 +201,20 @@ export const RESUME: Resume = {
     },
     {
       name: 'CaseLogic — 법무사 2차 논술 학습',
-      period: todo('개발 기간'),
+      period: '2026.12 - 진행 중',
       status: '개인 · 개발 중',
-      summary: '법무사 2차 논술을 판례로 공부하는 웹 서비스. 답안을 AI로 채점하는 기능을 만들고 있습니다.',
-      tech: ['React', 'Vite', 'TypeScript'],
+      summary:
+        '법무사 2차 논술을 판례로 공부하는 웹 서비스. 판례·개념 학습부터 답안 작성과 AI 채점까지 한 흐름으로 연습합니다.',
+      tech: ['Next.js', 'TypeScript', 'PostgreSQL', 'Drizzle ORM', 'NextAuth', 'OpenRouter', 'Vitest', 'Playwright'],
       points: [
-        '국가법령정보 API로 판례 원문을 가져와 학습용 데이터로 정리',
-        todo('AI 채점 등 실제로 구현한 내용과 성과'),
+        '판례 학습, 개념 학습, 쟁점 추출, 답안 작성, 기출문제 응시 화면 구현',
+        'OpenRouter로 답안을 AI 채점: 채점 작업 생성·조회·이의 제기 API와 폴링 워커, 답안 화면의 결과 패널까지 구현',
+        '모델 연결부를 분리하고 가짜 모델 어댑터를 두어 실제 AI 호출 없이도 채점 흐름을 테스트',
+        '국가법령정보 API로 판례 원문을 받아 학습 콘텐츠로 만들고, 게시 회차별로 DB에 저장해 학습·채점에 연결',
+        'GitHub 로그인 관리자 화면에서 판례 추출·검수와 채점 기준 관리',
+        '진행 중: 사례형 답안 작성, 관리자 화면의 판례 추출 스트리밍',
       ],
       links: [],
-      needsReview: true,
     },
   ],
   // 포트폴리오 주소는 연락처에 있으므로 따로 섹션을 두지 않는다. 항목을 넣으면 섹션이 다시 나온다.
