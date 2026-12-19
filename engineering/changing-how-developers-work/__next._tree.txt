@@ -1,5 +1,5 @@
-:HL["/Portfolio/_next/static/chunks/3wzypivoyc067.css","style"]
+:HL["/Portfolio/_next/static/chunks/2o1s-6lrc5dov.css","style"]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"changing-how-developers-work","s":[]},"h":65632,"c":"$Q3"}]]
 1:[["children",{"s":"engineering","h":131168,"c":"$Q2"}]]
-0:{"b":"Yd24cxQGW7xjy4gdB2rCK","t":{"t":{"s":"","h":131152,"c":"$Q1"}}}
+0:{"b":"BE6bKBq8pgNMJ2zLHwIx7","t":{"t":{"s":"","h":131152,"c":"$Q1"}}}

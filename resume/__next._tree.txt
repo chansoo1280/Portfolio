@@ -1,0 +1,5 @@
+:HL["/Portfolio/_next/static/chunks/2o1s-6lrc5dov.css","style"]
+:HL["/Portfolio/resume/20261215_111110_2.jpg","image"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"resume","h":96,"c":"$Q2"}]]
+0:{"b":"BE6bKBq8pgNMJ2zLHwIx7","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
