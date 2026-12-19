@@ -23,6 +23,8 @@ export const isTodo = (value: Text): value is Todo => typeof value !== 'string'
 export interface ProjectDetail {
   name: string
   period: string
+  /** 그 일에 쓴 기술 (이력서에만 표시) */
+  tech?: string
   details: string[]
 }
 
@@ -42,6 +44,7 @@ export const EXPERIENCE: ExperienceEntry[] = [
       {
         name: '대한체육회 체육단체 혁신평가 결과조회 개발',
         period: '2021.07 - 2021.09',
+        tech: 'Vue (라이브러리 방식), Chart.js',
         details: [
           'Chart.js를 활용한 평가 결과 데이터 시각화 및 다양한 유형의 그래프 및 애니메이션 구현',
           '서비스 디자인 요구사항에 맞춰 그래프 스타일 및 표현 방식 커스터마이징',
@@ -51,6 +54,7 @@ export const EXPERIENCE: ExperienceEntry[] = [
       {
         name: '이천선수촌 숙소배정 시스템 개발',
         period: '2021.04 - 2021.06',
+        tech: 'Vue (라이브러리 방식)',
         details: [
           '날짜, 객실, 침대 기반의 장기 숙박 예약 현황 그리드 UI 개발',
           '기간 및 침대별 다중 선택을 통한 유연한 숙소 배정 기능 구현',
@@ -75,6 +79,7 @@ export const EXPERIENCE: ExperienceEntry[] = [
       {
         name: '한체대 경기력 향상 통합관리 시스템 개발',
         period: '2020.08 - 2021.03',
+        tech: 'Vue (라이브러리 방식)',
         details: [
           '종목별 훈련 일정, 식단 등 통합 관리 시스템의 다수 업무 화면 개발',
           '다양한 관리 기능과 데이터 구조에 맞춘 UI 및 사용자 인터페이스 구현',

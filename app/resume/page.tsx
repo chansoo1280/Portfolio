@@ -248,6 +248,7 @@ export default function ResumePage() {
                         <h4 className="resume-subentry-title">{p.name}</h4>
                         <span className="resume-period">{p.period}</span>
                       </div>
+                      {p.tech && <p className="resume-meta">{p.tech}</p>}
                       <ul className="resume-bullets">
                         {p.details.map((d) => (
                           <li key={d}>{d}</li>
