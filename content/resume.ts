@@ -162,7 +162,7 @@ export const RESUME: Resume = {
       text: '기획부터 화면, 서버·DB, 배포까지 혼자 맡아 웹앱 세 개를 만들었고, 그중 두 개는 Android 앱으로 Google Play 출시 단계입니다.',
     },
     {
-      text: '스펙으로 방향을 정하고 구현은 AI에게 맡기되, 테스트와 CI로 검증해 결과물에 책임집니다.',
+      text: '구현은 AI에게 맡기고 무엇을 왜 만들지 결정하는 데 집중하며, 결과물은 테스트와 CI로 검증해 책임집니다.',
       link: { label: '관련 글', href: 'https://chansoo1280.github.io/Portfolio/engineering/trusting-ai-output/' },
     },
     {
