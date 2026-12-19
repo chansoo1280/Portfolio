@@ -133,10 +133,6 @@ export default function ResumePage() {
               </ul>
             </Section>
 
-            <Section title="병역">
-              <DatedList items={[r.military]} />
-            </Section>
-
             <Section title="학력">
               <DatedList items={r.education} />
             </Section>
@@ -200,11 +196,17 @@ export default function ResumePage() {
               ))}
             </Section>
 
-            {r.activities.length > 0 && (
-              <Section title="활동">
-                <DatedList items={r.activities} />
+            {/* 활동과 병역은 내용이 짧아 한 줄에 나란히 둔다(좁은 화면에서는 위아래). */}
+            <div className="resume-pair">
+              {r.activities.length > 0 && (
+                <Section title="활동">
+                  <DatedList items={r.activities} />
+                </Section>
+              )}
+              <Section title="병역">
+                <DatedList items={[r.military]} />
               </Section>
-            )}
+            </div>
 
             <Section title="경력">
               {EXPERIENCE.map((job) => (

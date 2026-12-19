@@ -859,6 +859,27 @@
   margin-top: var(--space-6);
 }
 
+.resume-pair {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+  margin-top: var(--space-6);
+}
+
+.resume-pair + .resume-section {
+  margin-top: var(--space-6);
+}
+
+.resume-pair > .resume-section + .resume-section {
+  margin-top: 0;
+}
+
+@media (min-width: 48rem) {
+  .resume-pair {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
 .resume-section-title {
   margin-bottom: var(--space-3);
   padding-bottom: var(--space-1);
@@ -1099,6 +1120,11 @@
 
   .resume-main {
     order: 0;
+  }
+
+  .resume-pair {
+    grid-template-columns: 1fr 1fr;
+    break-inside: avoid;
   }
 
   .resume-side {
