@@ -66,7 +66,7 @@ export const EXPERIENCE: ExperienceEntry[] = [
     projects: [
       {
         name: '스포츠다이어리 앱 - 대한유도회 실시간 경기영상 조회 기능 추가',
-        period: '2021.03 - 2021.03',
+        period: '2021.03',
         details: [
           'YouTube API를 활용한 실시간 경기 영상 스트리밍 연동',
           '경기 진행 시간과 영상 재생 시간 간의 차이를 초 단위로 동기화하는 기능 구현',
@@ -138,7 +138,7 @@ export const RESUME: Resume = {
   name: 'KIM CHANSOO',
   nameKo: "김찬수",
   headline: '프론트엔드 개발자 · 프로덕트 엔지니어',
-  intro: '문제를 정의하고, 끝까지 해결합니다. 프론트엔드를 중심으로 백엔드와 배포, 출시 후 운영까지 책임집니다. 반복 작업은 AI와 자동화에 맡기고 무엇을 만들지 판단하는 데 시간을 씁니다.',
+  intro: '문제를 정의하고, 끝까지 해결합니다. 프론트엔드를 중심으로 백엔드와 배포, 출시 후 운영까지 책임집니다.',
   photo: '/resume/20261215_111110_2.jpg',
   contacts: [
     { label: 'Email', value: 'chansoo1280@gmail.com', href: 'mailto:chansoo1280@gmail.com' },
@@ -187,7 +187,7 @@ export const RESUME: Resume = {
     {
       name: '알고싶은 서울물가',
       period: '2026.12 - 진행 중',
-      status: '개인 프로젝트, Google Play',
+      status: '개인 프로젝트, 비공개 테스트 중',
       summary: '서울시 생필품 가격을 서울 전체와 25개 자치구별로 비교하는 웹앱(Android에서도 제공).\n품목별 가격 흐름을 보여 줘서 언제 사면 싼지 알 수 있습니다.',
       tech: ['Next.js', 'TypeScript', 'Capacitor', 'PostgreSQL', 'Drizzle ORM', 'GitHub Actions'],
       points: [
@@ -223,7 +223,6 @@ export const RESUME: Resume = {
   portfolio: [],
   values: [
     { title: '사용자 중심', text: '사용자가 실제로 겪는 불편을 기준으로 기능을 만들고 개선합니다.' },
-    { title: '자동화', text: '반복 작업은 AI와 도구에 맡기고, 무엇을 만들지 판단하는 데 집중합니다.' },
     { title: '지속 가능성', text: '기능을 늘리기 전에 프로젝트의 완성도를 먼저 높입니다.' },
     { title: '오너십', text: 'AI가 만든 코드를 포함해 결과물에 책임을 집니다.' },
   ],
