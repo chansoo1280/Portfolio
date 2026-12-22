@@ -339,10 +339,6 @@ export default function HomeClient({ projects, engineeringArticles, experience }
                   프로젝트 보기
                   <ArrowIcon />
                 </a>
-                <a href="#experience-home" className="btn" onClick={(e) => { e.preventDefault(); handleNavClick('experience') }}>
-                  경력 보기
-                  <ArrowIcon direction="down" />
-                </a>
               </div>
               <div className="hero-meta">
                 <span>대한민국, 서울</span>
