@@ -43,11 +43,11 @@ interface HomeClientProps {
 }
 
 const NAV_ITEMS: NavItem[] = [
-  { href: '#about', label: 'About' },
-  { href: '#works', label: 'Works' },
-  { href: '#experience', label: 'Experience' },
-  { href: '#engineering', label: 'Engineering' },
-  { href: '#contact', label: 'Contact' },
+  { href: '#about', label: '소개' },
+  { href: '#works', label: '프로젝트' },
+  { href: '#experience', label: '경력' },
+  { href: '#engineering', label: '글' },
+  { href: '#contact', label: '연락하기' },
 ]
 
 // 홈 내 섹션으로 스크롤
