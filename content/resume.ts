@@ -163,7 +163,7 @@ export const RESUME: Resume = {
   ],
   strengths: [
     {
-      text: '기획부터 화면, 서버와 DB, 배포까지 혼자 맡아 웹앱 세 개를 만들었고, 그중 두 개는 Google Play 출시 단계입니다.',
+      text: '기획부터 화면, 서버와 DB, 배포까지 혼자 맡아 웹앱 두 개를 만들어 Google Play 출시 단계까지 왔습니다.',
     },
     {
       text: '구현은 AI에게 맡기고 무엇을 왜 만들지 결정하는 데 집중하며, 결과물은 테스트와 CI로 검증해 책임집니다.',
@@ -207,20 +207,6 @@ export const RESUME: Resume = {
           href: 'https://play.google.com/store/apps/details?id=io.github.chansoo1280.priceview',
         },
       ],
-    },
-    {
-      name: 'CaseLogic — 법무사 2차 논술 학습',
-      period: '2026.12 - 진행 중',
-      status: '개인 프로젝트, 개발 중',
-      summary:
-        '법무사 2차 논술을 판례로 공부하는 웹 서비스.\n판례와 개념 학습, 쟁점 추출, 답안 작성, 기출 응시까지 한 흐름으로 연습합니다.',
-      tech: ['Next.js', 'TypeScript', 'PostgreSQL', 'Drizzle ORM', 'NextAuth', 'OpenRouter', 'Vitest', 'Playwright'],
-      points: [
-        '국가법령정보 API로 받은 판례를 관리자 화면(GitHub 로그인)에서 검수해 학습 콘텐츠로 DB에 저장',
-        'OpenRouter로 답안 AI 채점: 채점 API와 폴링 워커, 결과 패널을 만들고, 가짜 모델로 AI 호출 없이 테스트',
-        '진행 중: 사례형 답안 작성, 관리자 화면의 판례 추출 스트리밍',
-      ],
-      links: [],
     },
   ],
   // 포트폴리오 주소는 연락처에 있으므로 따로 섹션을 두지 않는다. 항목을 넣으면 섹션이 다시 나온다.
