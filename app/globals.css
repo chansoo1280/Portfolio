@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600&display=swap');
 @import "tailwindcss";
 
 :root {
@@ -24,7 +23,7 @@
 
   --text: #11181a;
   --text-secondary: #6b7280;
-  --text-muted: #9ca3af;
+  --text-muted: #545c73;
   --text-inverse: #ffffff;
 
   --bg: #ffffff;
@@ -51,7 +50,7 @@
   /* 색상 토큰 (기존 CSS 변수와 동일 값 유지) */
   --color-text: #11181a;
   --color-text-secondary: #6b7280;
-  --color-text-muted: #9ca3af;
+  --color-text-muted: #545c73;
   --color-text-inverse: #ffffff;
   --color-bg: #ffffff;
   --color-bg-off: #fafafa;
@@ -838,11 +837,7 @@
   margin-top: var(--space-6);
 }
 
-/* 한 줄로 쌓이는 좁은 화면(모바일)에서는 핵심 역량·프로젝트 쪽을 연락처 쪽보다 먼저 보여 준다. */
-.resume-main,
-.resume-rest {
-  order: -1;
-}
+/* 좁은 화면은 DOM 순서(핵심 역량, 프로젝트, 경력, 보조 정보)대로 읽는다. */
 
 /* 넓은 화면: 왼쪽 단이 두 줄을 차지하고, 오른쪽 단에 첫 부분(main)과 나머지(rest)가 이어진다. */
 @media (min-width: 48rem) {
@@ -1258,4 +1253,22 @@
   .resume-dated-note {
     flex-basis: 100%;
   }
+}
+
+/* Resume is a paper document: the screen gets home palette and mobile readability; A4 print metrics stay unchanged. */
+@media screen {
+  .resume-screen { background: #f3f4f9; --accent: #5447e5; --text: #1c2036; --text-secondary: #545c73; --border: #e4e6ef; }
+  .resume-toolbar .btn { border-radius: 8px; background: #fff; min-height: 44px; }
+  .resume-back { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; color: #545c73; }
+  .resume-contacts dd a { display: inline-block; min-height: 24px; }
+  .resume-screen :is(a,button):focus-visible { outline: 2px solid #5447e5; outline-offset: 3px; }
+}
+@media screen and (max-width: 47.999rem) {
+  .resume-screen { padding: 16px 10px 40px; }
+  .resume-toolbar { margin-bottom: 14px; }
+  .resume-sheet { padding: clamp(15px, 4.6vw, 24px); min-height: 0; font-size: 14px; line-height: 1.65; border-radius: 8px; }
+  .resume-header { grid-template-columns: minmax(0, 90px) minmax(0, 1fr); gap: 13px; }
+  .resume-photo { width: 90px; height: 116px; }
+  .resume-name { font-size: 25px; }
+  .resume-contacts dd { white-space: normal; min-width: 0; overflow-wrap: anywhere; }
 }

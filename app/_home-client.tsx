@@ -1,182 +1,272 @@
 "use client"
-
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
 import type { Project, EngineeringArticle } from '../content/data-loader'
-import { ProjectLinks } from './_components/project-links'
-import { ArrowIcon } from './_components/icon'
-import { ProjectPreview } from './_components/project-preview'
+import type { ExperienceEntry } from '../content/resume'
+import { ArrowIcon, DocumentIcon, BrandMark } from './_components/icon'
 import { HOME_RESTORE_KEY, HOME_SCROLL_KEY } from './_components/home-scroll'
-
-interface NavItem {
-  href: string
-  label: string
-}
-
-interface NavBarProps {
-  activeSection: string
-  onNavClick: (key: string) => void
-}
-
-interface ExternalLinkProps {
-  children: React.ReactNode
-  href: string
-}
-
-interface ProjectDetail {
-  name: string
-  period: string
-  details: string[]
-}
-
-interface ExperienceEntry {
-  company: string
-  period: string
-  role: string
-  projects: ProjectDetail[]
-}
+import HomeArticleDiagram from './_components/home-article-diagram'
+import './home.css'
 
 interface HomeClientProps {
   projects: Project[]
   engineeringArticles: EngineeringArticle[]
   experience: ExperienceEntry[]
 }
-
-const NAV_ITEMS: NavItem[] = [
-  { href: '#about', label: '소개' },
-  { href: '#works', label: '프로젝트' },
-  { href: '#experience', label: '경력' },
-  { href: '#engineering', label: '글' },
-  { href: '#contact', label: '연락하기' },
-]
-
-// 홈 내 섹션으로 스크롤
-const sectionIdMap: Record<string, string> = {
-  about: 'about-home',
-  experience: 'experience-home',
-  works: 'works-home',
-  engineering: 'engineering-preview',
-  contact: 'contact-home',
+const NAV_ITEMS = [
+  { key: 'works', label: '프로젝트', id: 'works-home' },
+  { key: 'about', label: '소개', id: 'about-home' },
+  { key: 'experience', label: '경력', id: 'experience-home' },
+  { key: 'engineering', label: '엔지니어링', id: 'engineering-preview' },
+  { key: 'contact', label: '연락하기', id: 'contact-home' },
+] as const
+type SectionKey = 'home' | typeof NAV_ITEMS[number]['key']
+type NavProps = { activeSection: SectionKey; onNavClick: (key: SectionKey) => void }
+const BASE_PATH = '/Portfolio'
+const sectionIdMap = new Map<string, string>(NAV_ITEMS.map(({ key, id }) => [key, id]))
+function scrollToKey(key: string, behavior: ScrollBehavior) {
+  const target = document.getElementById(sectionIdMap.get(key) ?? key)
+  if (key === 'home') window.scrollTo({ top: 0, behavior })
+  else if (target) target.scrollIntoView({ behavior, block: 'start' })
 }
-
-// 모션 축소 설정이면 부드러운 스크롤 대신 즉시 이동
 const scrollBehavior = (): ScrollBehavior =>
-  window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
-
-// 뒤로/앞으로 가기로 홈에 돌아왔는지 기억해, 이전 스크롤 위치를 애니메이션 없이 복원
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
 let cameBackViaHistory = false
-if (typeof window !== 'undefined') {
-  window.addEventListener('popstate', () => {
-    cameBackViaHistory = true
-  })
-}
+if (typeof window !== 'undefined') window.addEventListener('popstate', () => { cameBackViaHistory = true })
 
-const scrollToKey = (key: string, behavior: ScrollBehavior) => {
-  const targetId = sectionIdMap[key]
-  const el = targetId ? document.getElementById(targetId) : null
-  if (el) {
-    el.scrollIntoView({ behavior })
-  } else {
-    window.scrollTo({ top: 0, behavior })
-  }
-}
-
-function NavBar({ activeSection, onNavClick }: NavBarProps) {
+function NavBar({ activeSection, onNavClick }: NavProps) {
   return (
-    <nav className="bg-bg border-b border-border">
-      <div className="mx-auto flex max-w-[64rem] flex-col gap-3 py-4 min-[480px]:flex-row min-[480px]:items-center min-[480px]:justify-between min-[480px]:gap-6 min-[480px]:py-0 min-[480px]:h-[4.5rem] px-6">
-      <a
-        href="#home"
-        onClick={(e) => {
-          e.preventDefault()
-          onNavClick('home')
-        }}
-        className="text-lg font-semibold tracking-tight text-text"
-      >
-        포트폴리오
-      </a>
-      <ul className="nav-list flex justify-end whitespace-nowrap py-1 md:justify-start md:gap-6 md:py-0 md:text-base">
-        {NAV_ITEMS.map((item) => {
-          const key = item.href.replace('#', '')
-          return (
-            <li key={item.href}>
-              <a
-                href={item.href}
-                onClick={(e) => {
-                  e.preventDefault()
-                  onNavClick(key)
-                }}
-                className={
-                  activeSection === key
-                    ? 'text-text border-b-2 border-accent pb-1'
-                    : 'text-text-secondary border-b-2 border-transparent pb-1 transition-colors duration-200 hover:text-text hover:border-accent'
-                }
-              >
-                {item.label}
-              </a>
-            </li>
-          )
-        })}
-      </ul>
+    <nav className="home-nav" aria-label="주 메뉴">
+      <div className="home-container home-nav-inner">
+        <a href="#home" className="home-brand" aria-label="KIM CHANSOO 포트폴리오 처음으로" aria-current={activeSection === 'home' ? 'location' : undefined}
+          onClick={(event) => { event.preventDefault(); onNavClick('home') }}>
+          <BrandMark className="home-brand-mark" />
+          <h1>KIM CHANSOO<span aria-hidden="true">.</span></h1>
+        </a>
+        <ul className="home-nav-list">
+          {NAV_ITEMS.map(({ key, label }) => (
+            <li key={key}><a href={'#' + key} aria-current={activeSection === key ? 'location' : undefined}
+                onClick={(event) => { event.preventDefault(); onNavClick(key) }}>{label}</a></li>
+          ))}
+        </ul>
       </div>
     </nav>
   )
 }
 
-/** 스크롤을 어느 정도 내리면 오른쪽 아래에 나타나는 '맨 위로' 버튼 */
 function ScrollTopButton({ onClick }: { onClick: () => void }) {
   const [visible, setVisible] = useState(false)
-
   useEffect(() => {
     const update = () => setVisible(window.scrollY > window.innerHeight * 0.6)
     update()
     window.addEventListener('scroll', update, { passive: true })
     return () => window.removeEventListener('scroll', update)
   }, [])
-
   return (
-    <button
-      type="button"
-      className="scroll-top"
-      data-hidden={!visible}
-      aria-label="맨 위로"
-      tabIndex={visible ? 0 : -1}
-      onClick={onClick}
-    >
+    <button className="scroll-top" data-hidden={!visible} type="button" aria-label="맨 위로" tabIndex={visible ? 0 : -1} onClick={onClick}>
       <ArrowIcon direction="up" />
     </button>
   )
 }
 
-function Divider() {
-  return <hr className="divider" />
+const BUILD_STEPS = [
+  { label: 'Define', title: '문제 정의', description: '사용자의 불편과 요구사항' },
+  { label: 'Build', title: '설계 · 구현', description: '프론트엔드, 서버, DB' },
+  { label: 'Verify', title: '검증 · 판단', description: '테스트, CI, 코드 리뷰' },
+  { label: 'Ship', title: '배포 · 운영', description: '자동 배포와 운영 점검' },
+]
+
+function Hero({ onNavClick }: Pick<NavProps, 'onNavClick'>) {
+  return (
+    <section className="home-hero" aria-labelledby="home-tagline">
+      <div className="home-hero-copy">
+        <p className="home-hero-identity">김찬수 · 프론트엔드 개발자 · 프로덕트 엔지니어</p>
+        <p id="home-tagline" className="home-hero-tagline"><span>문제를 정의하고,</span><span><strong>끝까지 해결</strong>합니다.</span></p>
+        <p className="home-hero-desc">프론트엔드를 중심으로 백엔드와 배포,<br className="home-desktop-break" /> 출시 후 운영까지 책임집니다.</p>
+        <div className="home-actions">
+          <a href="#works" className="home-button home-button-primary" onClick={(event) => { event.preventDefault(); onNavClick('works') }}>프로젝트 보기 <ArrowIcon /></a>
+          <Link prefetch={false} href="/resume" className="home-button home-button-outline">이력서 보기 <DocumentIcon /></Link>
+        </div>
+        <p className="home-meta"><span>대한민국, 서울</span><span aria-hidden="true">·</span><a href="#contact" onClick={(event) => { event.preventDefault(); onNavClick('contact') }}>협업 및 채용 제안 환영</a></p>
+      </div>
+      <div className="home-build">
+        <div className="home-build-label" lang="en">How I Build</div>
+        <h2>개발 과정</h2>
+        <ol className="home-build-steps">
+          {BUILD_STEPS.map((step, index) => (
+            <li key={step.label}><small lang="en">{index + 1} / {step.label}</small><strong>{step.title}</strong><span>{step.description}</span></li>
+          ))}
+        </ol>
+        <div className="home-build-footer"><strong>AI 협업</strong><Link prefetch={false} href="/engineering/developing-with-ai">AI와 협업하는 개발 방식 <ArrowIcon /></Link></div>
+      </div>
+    </section>
+  )
 }
 
-function ExternalLink({ children, href }: ExternalLinkProps) {
+interface Spotlight {
+  category: string
+  title: [string, string]
+  summary: string
+  headline: string
+  description: string
+  screenshot: string
+  screenshotAlt: string
+  tone: 'violet' | 'green'
+}
+const SPOTLIGHTS: Partial<Record<string, Spotlight>> = {
+  kiyo: {
+    category: 'Offline-first', title: ['KIYO', '비밀번호 관리자'],
+    summary: '네트워크 권한 없이 오직 기기 안에 안전하게 보관', headline: 'Android의 보안과 사용성',
+    description: 'PIN 기반 암호화 볼트, 시스템 자동완성, 생체인증을 지원하는 오프라인 앱.',
+    screenshot: '/works/kiyo/phone-01-account-list.png', screenshotAlt: 'KIYO 계정 목록 실제 화면', tone: 'violet',
+  },
+  priceview: {
+    category: 'Data product', title: ['알고싶은', '서울물가'],
+    summary: '서울 전체와 25개 자치구 생필품 가격의 변화', headline: '공공데이터를 실제 서비스로',
+    description: '매주 가격 자료를 자동 수집·집계해 최근 4주와 직전 4주 평균을 비교.',
+    screenshot: '/works/priceview/phone-03-district-comparison.png', screenshotAlt: '서울물가 자치구별 가격 비교 실제 화면', tone: 'green',
+  },
+}
+
+function ProjectCard({ project }: { project: Project }) {
+  const spotlight = SPOTLIGHTS[project.slug]
   return (
-    <a href={href} className="btn" target="_blank" rel="noopener noreferrer">
-      {children}
-      <ArrowIcon direction="up-right" />
-    </a>
+    <article className="home-project">
+      <div className={'home-showcase home-showcase-' + (spotlight?.tone ?? 'violet')}>
+        <div className="home-showcase-copy">
+          <p lang="en">{spotlight?.category ?? 'Project'}</p>
+          <h3 aria-label={project.title}>{spotlight ? spotlight.title.map((part) => <span key={part}>{part}</span>) : project.title}</h3>
+          {spotlight && <div className="home-showcase-summary">{spotlight.summary}</div>}
+        </div>
+        {spotlight ? (
+          <div className="home-phone"><img src={BASE_PATH + spotlight.screenshot} width="780" height="1386" loading="eager" alt={spotlight.screenshotAlt} /></div>
+        ) : project.image ? (
+          <img className="home-showcase-fallback" src={BASE_PATH + project.image} alt={project.preview} loading="lazy" />
+        ) : null}
+      </div>
+      <div className="home-project-info">
+        <div className="home-project-title"><strong>{spotlight?.headline ?? project.title}</strong><span className="home-project-status">{project.status === 'In Progress' ? '개발 중' : project.status === 'Released' ? '출시' : project.status} · {project.year}</span></div>
+        <p>{spotlight?.description ?? project.desc}</p>
+        <ul className="home-tags" aria-label="사용 기술">{project.tech.map((tech) => <li key={tech}>{tech}</li>)}</ul>
+        <div className="home-project-links">
+          <Link prefetch={false} href={'/works/' + project.slug}>프로젝트 상세 보기 <ArrowIcon /></Link>
+          <div className="home-external-links">
+            {project.links?.map((link) => <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer">{link.label} <ArrowIcon direction="up-right" /></a>)}
+          </div>
+        </div>
+      </div>
+    </article>
+  )
+}
+function Works({ projects }: { projects: Project[] }) {
+  return (
+    <section id="works-home" className="home-section" aria-labelledby="works-title" tabIndex={-1}>
+      <div className="home-section-head">
+        <div><p className="home-section-label" lang="en">Selected Works</p><h2 id="works-title">프로젝트</h2></div>
+        <p>기획부터 개발·운영까지 직접 진행한 프로젝트 <strong>{projects.length}개</strong></p>
+      </div>
+      <div className="home-project-grid">{projects.map((project) => <ProjectCard key={project.slug} project={project} />)}</div>
+    </section>
+  )
+}
+
+const PRINCIPLES = [
+  { title: '사용자 중심', description: '실제로 겪는 불편을 기준으로 개선' },
+  { title: '자동화', description: '반복 업무는 도구에, 판단은 개발자에게' },
+  { title: '지속 가능성 · 성장', description: '기능 수보다 완성도와 지속적인 학습에 집중' },
+  { title: '오너십', description: 'AI 생성 코드를 포함해 결과에 책임' },
+]
+const HOME_STACK = ['React', 'TypeScript', 'Capacitor', 'GitHub Actions']
+function About() {
+  return (
+    <section id="about-home" aria-labelledby="about-title" tabIndex={-1}>
+      <p className="home-section-label" lang="en">About</p><h2 id="about-title">개발 철학</h2>
+      <p className="home-about-intro">사용자가 실제로 쓰는 기능을 만들고, 반복 작업은 AI와 자동화에 맡겨 더 중요한 결정에 시간을 씁니다.</p>
+      <ul className="home-principles" aria-label="개발 철학">
+        {PRINCIPLES.map((principle) => (
+          <li key={principle.title}><strong>{principle.title}</strong><p>{principle.description}</p></li>
+        ))}
+      </ul>
+      <ul className="home-tags" aria-label="기술 스택">{HOME_STACK.map((tech) => <li key={tech}>{tech}</li>)}</ul>
+    </section>
+  )
+}
+
+const CAREER_SUMMARY: Partial<Record<string, { title: string; description: string }>> = {
+  '대한체육회 체육단체 혁신평가 결과조회 개발': { title: '대한체육회 혁신평가 결과조회', description: 'Chart.js 시각화 · A4 인쇄 화면 구현' },
+  '이천선수촌 숙소배정 시스템 개발': { title: '이천선수촌 숙소배정 시스템', description: '날짜·객실·침대별 그리드와 기간 선택 기능' },
+  '스포츠다이어리 앱 - 대한유도회 실시간 경기영상 조회 기능 추가': { title: '대한유도회 실시간 경기 영상 조회', description: '경기 시간과 YouTube 재생 시간 동기화' },
+  '한체대 경기력 향상 통합관리 시스템 개발': { title: '한체대 경기력 향상 통합관리', description: '훈련 일정·식단 등 업무 화면 및 모바일 조회' },
+}
+function Experience({ experience }: { experience: ExperienceEntry[] }) {
+  return (
+    <section id="experience-home" aria-labelledby="experience-title" tabIndex={-1}>
+      <p className="home-section-label" lang="en">Experience</p><h2 id="experience-title">실무 경력</h2>
+      <ol className="home-timeline">
+        {experience.map((exp) => (
+          <li key={exp.company}>
+            <p className="home-experience-period">{exp.period} <span>· {exp.role}</span></p><h3>{exp.company}</h3>
+            <ul>{exp.projects.map((project) => <li key={project.name}><strong title={project.name}>{CAREER_SUMMARY[project.name]?.title ?? project.name}</strong><span>{CAREER_SUMMARY[project.name]?.description ?? project.details[0]}</span><small className="sr-only">{project.period}</small></li>)}</ul>
+          </li>
+        ))}
+      </ol>
+      <div className="home-experience-links"><Link prefetch={false} href="/resume">이력서에서 자세히 보기 <DocumentIcon /></Link></div>
+    </section>
+  )
+}
+
+const HOME_ARTICLE_DESCRIPTIONS: Partial<Record<string, string>> = {
+  'why-i-started-developing-again': 'AI와 협업하며 더 넓은 역할을 수행할 수 있는 가능성을 봤습니다.',
+  'developing-with-ai': '개발자의 전문성을 대체하지 않고 더 넓은 영역으로 확장합니다.',
+  'trusting-ai-output': '스펙으로 방향을 통제하고 결과물을 여러 단계에 걸쳐 검증합니다.',
+}
+function ArticleCard({ article }: { article: EngineeringArticle }) {
+  return (
+    <article className="home-article">
+      <HomeArticleDiagram slug={article.slug} />
+      <div className="home-article-body">
+        <p className="home-category" lang="en">{article.category}</p><h3>{article.title}</h3>
+        <p className="home-article-desc">{HOME_ARTICLE_DESCRIPTIONS[article.slug] ?? article.desc}</p>
+        <div className="home-article-footer"><span>{article.readTime}</span><Link prefetch={false} href={'/engineering/' + article.slug} aria-label={article.title + ' 글 읽기'}>글 읽기 <ArrowIcon /></Link></div>
+      </div>
+    </article>
+  )
+}
+function Engineering({ articles }: { articles: EngineeringArticle[] }) {
+  return (
+    <section id="engineering-preview" className="home-section" aria-labelledby="engineering-title" tabIndex={-1}>
+      <div className="home-section-head"><div><p className="home-section-label" lang="en">Engineering</p><h2 id="engineering-title">개발 방식</h2></div><Link prefetch={false} className="home-inline-link" href="/engineering">전체 보기 <ArrowIcon /></Link></div>
+      <div className="home-articles">{articles.slice(0, 3).map((article) => <ArticleCard key={article.slug} article={article} />)}</div>
+    </section>
+  )
+}
+function Contact() {
+  return (
+    <section id="contact-home" className="home-contact" aria-labelledby="contact-title" tabIndex={-1}>
+      <div><p className="home-section-label" lang="en">Contact</p><h2 id="contact-title">함께 성장할 팀을 찾고 있습니다.</h2>
+        <div className="home-contact-links"><a href="mailto:chansoo1280@gmail.com">chansoo1280@gmail.com</a><a href="https://github.com/chansoo1280" target="_blank" rel="noopener noreferrer">github.com/chansoo1280 <ArrowIcon direction="up-right" /></a></div>
+      </div>
+      <a className="home-button home-button-contact" href="mailto:chansoo1280@gmail.com">연락하기 <ArrowIcon direction="up-right" /></a>
+    </section>
   )
 }
 
 export default function HomeClient({ projects, engineeringArticles, experience }: HomeClientProps) {
-  const [activeSection, setActiveSection] = useState('home')
-
-  const handleNavClick = (key: string) => {
-    // 주소창 해시를 갱신해 링크 공유·새로고침 시 같은 섹션으로 돌아오게 함
-    window.history.replaceState(null, '', `#${key}`)
+  const [activeSection, setActiveSection] = useState<SectionKey>('home')
+  const preferredSection = useRef<SectionKey>('home')
+  const handleNavClick = (key: SectionKey) => {
+    preferredSection.current = key
+    setActiveSection(key)
+    window.history.replaceState(null, '', '#' + key)
+    const target = document.getElementById(sectionIdMap.get(key) ?? key)
+    target?.focus({ preventScroll: true })
     scrollToKey(key, scrollBehavior())
   }
-
-  // #works 같은 메뉴 해시로 직접 들어오거나 해시가 바뀌면 해당 섹션으로 이동
-  // 상단 고정 메뉴 높이를 CSS 변수로 알려 섹션 이동 시 제목이 메뉴에 가리지 않게 함
-  // (globals.css의 html { scroll-padding-top: var(--nav-height) })
+  // 고정 메뉴가 제목을 덮지 않도록 실제 높이를 반영합니다.
   useEffect(() => {
-    const header = document.querySelector('header')
+    const header = document.querySelector('.home-header')
     if (!header) return
-    const update = () => document.documentElement.style.setProperty('--nav-height', `${header.offsetHeight}px`)
+    const update = () => document.documentElement.style.setProperty('--nav-height', header.clientHeight + 'px')
     update()
     const observer = new ResizeObserver(update)
     observer.observe(header)
@@ -185,28 +275,23 @@ export default function HomeClient({ projects, engineeringArticles, experience }
       document.documentElement.style.removeProperty('--nav-height')
     }
   }, [])
-
-  // html의 scroll-behavior: smooth를 무시하도록 'instant'로 이동
+  // 기존 해시 주소와 상세 페이지에서 돌아왔을 때의 스크롤 복원 동작 유지.
   useEffect(() => {
     const handleHash = () => {
-      const key = window.location.hash.replace('#', '')
-      if (key && Object.hasOwn(sectionIdMap, key)) scrollToKey(key, 'instant')
+      const key = window.location.hash.slice(1)
+      const section = NAV_ITEMS.find((item) => item.key === key || item.id === key)
+      if (section) {
+        preferredSection.current = section.key
+        scrollToKey(section.key, 'instant')
+      } else if (key === 'home') scrollToKey('home', 'instant')
     }
-
     const savedY = sessionStorage.getItem(HOME_SCROLL_KEY)
-    // 뒤로가기 또는 상세 페이지의 '포트폴리오로'로 돌아오면 이전 위치로
     const wantsRestore = cameBackViaHistory || sessionStorage.getItem(HOME_RESTORE_KEY) === '1'
     sessionStorage.removeItem(HOME_RESTORE_KEY)
-    if (wantsRestore && savedY !== null) {
-      window.scrollTo({ top: Number(savedY), behavior: 'instant' })
-    } else {
-      handleHash()
-    }
+    if (wantsRestore && savedY !== null) window.scrollTo({ top: Number(savedY), behavior: 'instant' })
+    else handleHash()
     cameBackViaHistory = false
-
-    // 링크를 누르는 순간의 위치를 저장 (페이지가 바뀌면 이미 맨 위로 이동해 있음)
     const saveScroll = () => sessionStorage.setItem(HOME_SCROLL_KEY, String(window.scrollY))
-
     window.addEventListener('hashchange', handleHash)
     document.addEventListener('click', saveScroll, true)
     return () => {
@@ -214,325 +299,41 @@ export default function HomeClient({ projects, engineeringArticles, experience }
       document.removeEventListener('click', saveScroll, true)
     }
   }, [])
-
-  // Sequential word animations on scroll into view
   useEffect(() => {
-    const animatedElements = Array.from(document.querySelectorAll('.highlight-word, .underline-word'))
-    if (animatedElements.length === 0) return
-
-    let animationTimeouts: ReturnType<typeof setTimeout>[] = []
-    let triggered = false
-
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting && !triggered) {
-            triggered = true
-            observer.disconnect()
-
-            if (prefersReducedMotion) {
-              // 축약 모드: 즉시 표시 (애니메이션 없음)
-              animatedElements.forEach((el) => {
-                el.classList.add('visible')
-              })
-            } else {
-              // Trigger animations sequentially
-              animatedElements.forEach((el, index) => {
-                const delay = index * 800 // 800ms per animation
-                const timeout = setTimeout(() => {
-                  el.classList.add('visible')
-                }, delay)
-                animationTimeouts.push(timeout)
-              })
-            }
-          }
-        })
-      },
-      { threshold: 0.5, rootMargin: '0px 0px -10% 0px' }
-    )
-
-    // Observe only the first element to trigger the sequence
-    observer.observe(animatedElements[0])
-
-    return () => {
-      observer.disconnect()
-      animationTimeouts.forEach((t) => clearTimeout(t))
-    }
-  }, [])
-
-  // 홈 내 스크롤 위치에 따라 active 섹션 업데이트
-  useEffect(() => {
-    const sectionIds = ['about-home', 'works-home', 'experience-home', 'engineering-preview', 'contact-home']
-
     const handleScroll = () => {
-      // 폰트 로딩·리사이즈로 레이아웃이 바뀌므로 위치를 매번 다시 계산
-      const sections = sectionIds.flatMap((id) => {
+      const sections = NAV_ITEMS.flatMap(({ key, id }) => {
         const el = document.getElementById(id)
-        return el ? [{ id, top: el.getBoundingClientRect().top + window.scrollY }] : []
-      })
-
-      // 상단 고정 메뉴가 가리는 높이를 빼고, 보이는 영역의 위쪽 20% 지점을 기준으로 판단
-      const navHeight = document.querySelector('header')?.offsetHeight ?? 0
-      const scrollY = window.scrollY + navHeight + (window.innerHeight - navHeight) * 0.2
-
-      // 페이지 맨 아래 도달 시 마지막 섹션 강제 활성화
-      const scrollHeight = Math.max(
-        document.documentElement.scrollHeight,
-        document.body.scrollHeight
-      )
-      const isAtBottom = window.scrollY + window.innerHeight >= scrollHeight - 10
-
-      let active = 'home'
-      sections.forEach((s) => {
-        if (scrollY >= s.top) {
-          active = s.id.replace('-home', '').replace('-preview', '')
-        }
-      })
-
-      if (isAtBottom) {
-        active = 'contact'
-      }
-
-      setActiveSection(active)
+        return el ? [{ key, top: el.getBoundingClientRect().top + window.scrollY }] : []
+      }).sort((a, b) => a.top - b.top)
+      const navHeight = document.querySelector('.home-header')?.clientHeight ?? 0
+      const marker = window.scrollY + navHeight + (window.innerHeight - navHeight) * 0.2
+      const visibleSections = sections.filter((section) => marker >= section.top)
+      const last = visibleSections[visibleSections.length - 1]
+      const peers = last ? visibleSections.filter((section) => Math.abs(section.top - last.top) < 8) : []
+      // PC에서 소개/경력이 나란히 보일 때 마지막으로 선택한 쪽을 유지합니다.
+      const preferred = peers.find((section) => section.key === preferredSection.current)
+      const active = preferred?.key ?? peers[0]?.key ?? 'home'
+      const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 10
+      setActiveSection(atBottom ? 'contact' : active)
     }
-
     window.addEventListener('scroll', handleScroll, { passive: true })
     window.addEventListener('resize', handleScroll)
     handleScroll()
-
     return () => {
       window.removeEventListener('scroll', handleScroll)
       window.removeEventListener('resize', handleScroll)
     }
   }, [])
-
   return (
-    <>
+    <div className="home-shell">
       <ScrollTopButton onClick={() => handleNavClick('home')} />
-      <header className="sticky top-0 z-50">
-        <NavBar activeSection={activeSection} onNavClick={handleNavClick} />
-      </header>
-
-      {/* 넓은 화면에서 줄이 너무 길어지지 않도록 본문 폭을 제한 */}
-      <main className="mx-auto max-w-[64rem]">
-      {/* Hero 섹션 */}
-      <section id="home" className="flex items-center px-6 pt-14 pb-14 md:min-h-screen md:min-h-dvh md:py-32 md:pb-40">
-        <div>
-          <div className="grid grid-cols-1 gap-16 items-start py-8">
-            <div>
-              <h1 className="hero-name">KIM CHANSOO</h1>
-              <div className="hero-role">
-                프론트엔드 개발자 · 프로덕트 엔지니어
-              </div>
-              <p className="hero-tagline">
-                {/* 좁은 화면에서는 '정의하고,' 뒤에서만 줄바꿈 */}
-                <span className="inline-block whitespace-nowrap"><span className="highlight-word" data-text="문제">문제</span>를 <span className="underline-word">정의</span>하고,</span>{' '}
-                <span className="inline-block whitespace-nowrap"><span className="highlight-word" data-text="끝">끝</span>까지 <span className="underline-word">해결</span>합니다.</span>
-              </p>
-              <p className="hero-desc">
-                프론트엔드를 중심으로 백엔드와 배포, 출시 후 운영까지 책임집니다.
-              </p>
-              <div className="hero-cta">
-                <a href="#works-home" className="btn" onClick={(e) => { e.preventDefault(); handleNavClick('works') }}>
-                  프로젝트 보기
-                  <ArrowIcon />
-                </a>
-              </div>
-              <div className="hero-meta">
-                <span>대한민국, 서울</span>
-                <a href="#contact-home" className="inline-flex items-center gap-1 text-accent transition-colors hover:text-accent-hover" onClick={(e) => { e.preventDefault(); handleNavClick('contact') }}>
-                  협업 및 채용 제안 환영
-                  <ArrowIcon direction="down" />
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <Divider />
-
-      {/* About */}
-      <section id="about-home" className="px-6 py-14 md:py-24">
-        <div className="mb-10 text-left md:mb-16">
-          <span className="inline-block text-sm font-medium uppercase tracking-wider text-text-secondary mb-3">About</span>
-          <h2 className="section-title">소개</h2>
-          <p className="section-desc">
-            사용자가 실제로 쓰는 기능을 만들고, 반복 작업은 AI와 자동화에 맡겨 더 중요한 결정에 시간을 씁니다.
-          </p>
-        </div>
-
-        <div className="flex flex-col gap-10 md:gap-16">
-          <div>
-            <h3 className="text-xl font-semibold text-text mb-4">
-              개발 철학
-            </h3>
-            <div className="flex flex-col gap-3">
-              <div className="philosophy-item"><strong className="philosophy-title">사용자 중심</strong> — <span className="key-phrase">사용자가 실제로 겪는 불편</span>을 기준으로 기능을 만들고 개선합니다.</div>
-              <div className="philosophy-item"><strong className="philosophy-title">자동화</strong> — 반복 작업은 최대한 AI와 도구에 맡기고, 개발자는 <span className="key-phrase">무엇을 만들지 판단하고 결정</span>하는 데 집중합니다.</div>
-              <div className="philosophy-item"><strong className="philosophy-title">지속 가능성</strong> — 양보다 꾸준한 개선을 목표로, 기능을 늘리기 전에 <span className="key-phrase">프로젝트의 완성도</span>를 먼저 높입니다.</div>
-              <div className="philosophy-item"><strong className="philosophy-title">성장 마인드셋</strong> — 한계를 정하지 않고 <span className="key-phrase">계속 배우며</span> 영역을 넓혀 갑니다.</div>
-              <div className="philosophy-item"><strong className="philosophy-title">오너십</strong> — AI 생성 코드를 포함해 <span className="key-phrase">결과물에 책임</span>을 집니다.</div>
-            </div>
-          </div>
-
-          <div className="flex flex-col gap-6">
-            <h3 className="text-xl font-semibold text-text mb-4">
-              기술 스택
-            </h3>
-            <div className="flex flex-wrap gap-3">
-              <span className="stack-tag">React</span>
-              <span className="stack-tag">TypeScript</span>
-              <span className="stack-tag">Capacitor</span>
-              <span className="stack-tag">GitHub Actions</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <Divider />
-
-      <section id="works-home" className="px-6 py-14 md:py-24">
-        <div className="flex justify-between items-baseline mb-10 md:mb-16">
-          <div>
-            <span className="inline-block text-sm font-medium uppercase tracking-wider text-text-secondary mb-3">Works</span>
-            <h2 className="section-title mb-0">
-              프로젝트
-            </h2>
-          </div>
-          <span className="text-sm font-medium text-text-secondary">{projects.length} projects</span>
-        </div>
-
-        {projects.map((project, i) => (
-          <div key={project.number} className={`grid grid-cols-1 gap-8 py-10 md:py-16 ${i === 0 ? 'pt-0 md:pt-0' : ''} border-b border-border last:border-0 md:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] md:gap-12`}>
-            <div className="flex flex-col gap-2">
-              <span className="text-sm font-medium text-text-muted">{project.number}</span>
-              <span className="text-xs font-medium text-accent uppercase tracking-wider">{project.status}</span>
-              <span className="badge self-start">{project.year}</span>
-              <h3 className="project-title">{project.title}</h3>
-              <p className="project-desc whitespace-pre-line">{project.desc}</p>
-              <div className="project-tech">
-                {project.tech.map((t) => (
-                  <span key={t} className="tech-chip">{t}</span>
-                ))}
-              </div>
-              <div className="project-actions">
-                <Link href={`/works/${project.slug}`} className="btn">
-                  프로젝트 상세 보기
-                  <ArrowIcon />
-                </Link>
-                <ProjectLinks project={project} />
-              </div>
-            </div>
-            <ProjectPreview project={project} className="project-preview--fill" />
-          </div>
-        ))}
-      </section>
-
-      <Divider />
-
-      {/* Experience */}
-      <section id="experience-home" className="px-6 py-14 md:py-24">
-        <div className="mb-10 text-left md:mb-16">
-          <span className="inline-block text-sm font-medium uppercase tracking-wider text-text-secondary mb-3">Experience</span>
-          <h2 className="section-title">경력</h2>
-          <p className="section-desc">
-            프론트엔드 개발자로 근무하며, 실제 사용자가 쓰는 서비스를 개발했습니다.
-          </p>
-        </div>
-
-        {experience.map((exp) => (
-          <div key={exp.company} className="mb-10 md:mb-16">
-            <div className="mb-4">
-              <span className="badge text-xs mb-2">{exp.period}</span>
-              <div className="flex items-baseline gap-4 flex-wrap">
-                <h3 className="text-lg font-semibold text-text">{exp.company}</h3>
-                <span className="text-sm text-text-secondary">{exp.role}</span>
-              </div>
-            </div>
-            <ul className="flex flex-col gap-2">
-              {exp.projects.map((proj, idx) => (
-                <li key={idx} className="text-sm text-text-secondary flex items-baseline gap-3">
-                  <span className="text-xs font-medium text-text-muted whitespace-nowrap">{proj.period}</span>
-                  <span className="text-text">{proj.name}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-
-        <Link href="/engineering/why-i-started-developing-again" className="btn">
-          다시 개발을 시작한 이유
-          <ArrowIcon />
-        </Link>
-      </section>
-
-      <Divider />
-
-      {/* Engineering preview (3 items only) */}
-      <section id="engineering-preview" className="px-6 py-14 md:py-24">
-        <div className="flex justify-between items-end gap-4 mb-8 md:mb-12">
-          <div>
-            <span className="inline-block text-sm font-medium uppercase tracking-wider text-text-secondary mb-3">Engineering</span>
-            <h2 className="section-title mb-0">엔지니어링 글</h2>
-          </div>
-          <Link href="/engineering" className="inline-flex items-center gap-1 text-sm font-medium text-accent whitespace-nowrap transition-colors hover:text-accent-hover">
-            전체 보기
-            <ArrowIcon />
-          </Link>
-        </div>
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 md:gap-8">
-          {engineeringArticles.slice(0, 3).map((article) => (
-            <div key={article.number} className="eng-card">
-              <span className="eng-category">{article.category}</span>
-              <h3>{article.title}</h3>
-              <p>{article.desc}</p>
-              <span className="read-time">{article.readTime}</span>
-              <Link href={`/engineering/${article.slug}`} className="read-link">
-                글 읽기
-                <ArrowIcon />
-              </Link>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <Divider />
-
-      {/* Contact */}
-      <section id="contact-home" className="px-6 py-14 md:py-24">
-        <div className="text-center max-w-[40rem] mx-auto">
-          <span className="inline-block text-sm font-medium uppercase tracking-wider text-text-secondary mb-3">Contact</span>
-          <h2 className="section-title">연락하기</h2>
-          <p className="contact-intro">
-            함께 성장할 팀을 찾고 있습니다. 아래 채널로 연락 주세요.
-          </p>
-          <ul className="contact-list flex flex-col items-center gap-5 mt-10">
-            <li className="contact-item flex items-center justify-center gap-4 whitespace-nowrap">
-              <strong className="font-semibold text-text-secondary">Email:</strong>
-              <a href="mailto:chansoo1280@gmail.com">chansoo1280@gmail.com</a>
-            </li>
-            <li className="contact-item flex items-center justify-center gap-4 whitespace-nowrap">
-              <strong className="font-semibold text-text-secondary">GitHub:</strong>
-              <ExternalLink href="https://github.com/chansoo1280">github.com/chansoo1280</ExternalLink>
-            </li>
-          </ul>
-          <Link href="/resume" className="btn mt-10">
-            이력서 보기
-            <ArrowIcon />
-          </Link>
-        </div>
-      </section>
-
+      <header className="home-header"><NavBar activeSection={activeSection} onNavClick={handleNavClick} /></header>
+      <main id="home" className="home-container home-main" tabIndex={-1}>
+        <Hero onNavClick={handleNavClick} /><Works projects={projects} />
+        <div className="home-section home-about-experience"><About /><Experience experience={experience} /></div>
+        <Engineering articles={engineeringArticles} /><Contact />
       </main>
-
-      <footer className="border-t border-border px-6 py-10 md:py-16 text-center text-sm text-text-muted">
-        <div className="max-w-[64rem] mx-auto px-6">
-          © 2026 KIM CHANSOO. All rights reserved.
-        </div>
-      </footer>
-    </>
+      <footer className="home-container home-footer"><strong>KIM CHANSOO.</strong><span>© 2026 KIM CHANSOO. All rights reserved.</span></footer>
+    </div>
   )
 }

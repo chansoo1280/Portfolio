@@ -7,7 +7,7 @@ export function ProjectPreview({ project, className = '' }: { project: Project; 
   return (
     <div className={`project-preview ${className}`}>
       {project.image ? (
-        <img className="project-preview-image" src={`${BASE_PATH}${project.image}`} alt={project.preview} loading="lazy" />
+        <img className="project-preview-image" src={`${BASE_PATH}${project.image}`} alt={project.preview} width={project.imageWidth} height={project.imageHeight} loading="lazy" />
       ) : (
         <div className="project-preview-placeholder">{project.preview}</div>
       )}

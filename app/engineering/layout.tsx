@@ -12,7 +12,7 @@ export default async function EngineeringLayout({ children }: { children: React.
   const items = articles.map(({ slug, title, category }) => ({ slug, title, label: category }))
 
   return (
-    <DocsShell base="/engineering" title="Engineering" listLabel="Articles" ariaLabel="엔지니어링 글 목록" items={items}>
+    <DocsShell base="/engineering" title="엔지니어링 글" listLabel="글" ariaLabel="엔지니어링 글 목록" items={items}>
       {children}
     </DocsShell>
   )

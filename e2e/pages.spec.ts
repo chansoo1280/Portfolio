@@ -63,7 +63,7 @@ test.describe('페이지 이동', () => {
     await expect(page).toHaveURL(/\/Portfolio\/works\/kiyo\/$/)
     await expect(page.getByRole('heading', { level: 1, name: /KIYO/ })).toBeVisible()
 
-    await page.getByRole('navigation', { name: '현재 위치' }).getByRole('link', { name: 'Works' }).click()
+    await page.getByRole('navigation', { name: '현재 위치' }).getByRole('link', { name: '프로젝트', exact: true }).click()
     await expect(page).toHaveURL(/\/Portfolio\/works\/$/)
 
     await page.getByRole('main').getByRole('link', { name: /알고싶은 서울물가/ }).click()

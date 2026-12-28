@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { EXPERIENCE, RESUME, isTodo } from '../../content/resume'
 import type { DatedItem, ResumeProject, Text } from '../../content/resume'
+import { ArrowIcon } from '../_components/icon'
 import PrintButton from './print-button'
 
 export const metadata: Metadata = {
@@ -91,10 +92,10 @@ export default function ResumePage() {
   const r = RESUME
 
   return (
-    <main id="home" className="resume-screen">
+    <main id="home" tabIndex={-1} className="resume-screen">
       <div className="resume-toolbar">
-        <Link href="/" className="text-sm text-text-secondary transition-colors hover:text-accent">
-          ← 포트폴리오로
+        <Link href="/" className="resume-back text-sm text-text-secondary transition-colors hover:text-accent">
+          <ArrowIcon direction="left" /> 포트폴리오로
         </Link>
         <PrintButton />
       </div>
@@ -120,73 +121,6 @@ export default function ResumePage() {
         </header>
 
         <div className="resume-columns">
-          <aside className="resume-side">
-            <Section title="연락처">
-              <dl className="resume-contacts">
-                {r.contacts.map((c) => (
-                  <div key={c.label}>
-                    <dt>{c.label}</dt>
-                    <dd>
-                      {c.href && !isTodo(c.value) ? <a href={c.href}>{c.value}</a> : <Value value={c.value} />}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            </Section>
-
-            <Section title="기술 스택">
-              {/* 짧은 묶음(앱, CI/CD 등)은 한 줄에 나란히 놓인다. */}
-              <div className="resume-skills">
-                {r.skills.map((s) => (
-                  <div key={s.group} className="resume-skill-group">
-                    <p className="resume-label">{s.group}</p>
-                    <ul className="resume-chips">
-                      {s.items.map((item) => (
-                        <li key={item} className="tech-chip">
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              </div>
-            </Section>
-
-            {r.tools.length > 0 && (
-              <Section title="개발 외 툴">
-                <ul className="resume-tools">
-                  {r.tools.map((t) => (
-                    <li key={t.name}>
-                      <strong>{t.name}</strong>
-                      <span>{t.note}</span>
-                    </li>
-                  ))}
-                </ul>
-              </Section>
-            )}
-
-            <Section title="가치관">
-              <ul className="resume-tools">
-                {r.values.map((v) => (
-                  <li key={v.title}>
-                    <strong>{v.title}</strong>
-                    <span>{v.text}</span>
-                  </li>
-                ))}
-              </ul>
-            </Section>
-
-            <Section title="학력">
-              <DatedList items={r.education} />
-            </Section>
-
-            {r.certificates.length > 0 && (
-              <Section title="자격증 및 어학">
-                <DatedList items={r.certificates} />
-              </Section>
-            )}
-          </aside>
-
           <div className="resume-main">
             <Section title="핵심 역량">
               <ul className="resume-bullets">
@@ -293,6 +227,72 @@ export default function ResumePage() {
               </Section>
             )}
           </div>
+          <aside className="resume-side">
+            <Section title="연락처">
+              <dl className="resume-contacts">
+                {r.contacts.map((c) => (
+                  <div key={c.label}>
+                    <dt>{c.label}</dt>
+                    <dd>
+                      {c.href && !isTodo(c.value) ? <a href={c.href}>{c.value}</a> : <Value value={c.value} />}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </Section>
+
+            <Section title="기술 스택">
+              {/* 짧은 묶음(앱, CI/CD 등)은 한 줄에 나란히 놓인다. */}
+              <div className="resume-skills">
+                {r.skills.map((s) => (
+                  <div key={s.group} className="resume-skill-group">
+                    <p className="resume-label">{s.group}</p>
+                    <ul className="resume-chips">
+                      {s.items.map((item) => (
+                        <li key={item} className="tech-chip">
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </Section>
+
+            {r.tools.length > 0 && (
+              <Section title="개발 외 툴">
+                <ul className="resume-tools">
+                  {r.tools.map((t) => (
+                    <li key={t.name}>
+                      <strong>{t.name}</strong>
+                      <span>{t.note}</span>
+                    </li>
+                  ))}
+                </ul>
+              </Section>
+            )}
+
+            <Section title="가치관">
+              <ul className="resume-tools">
+                {r.values.map((v) => (
+                  <li key={v.title}>
+                    <strong>{v.title}</strong>
+                    <span>{v.text}</span>
+                  </li>
+                ))}
+              </ul>
+            </Section>
+
+            <Section title="학력">
+              <DatedList items={r.education} />
+            </Section>
+
+            {r.certificates.length > 0 && (
+              <Section title="자격증 및 어학">
+                <DatedList items={r.certificates} />
+              </Section>
+            )}
+          </aside>
         </div>
       </article>
     </main>
