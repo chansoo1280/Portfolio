@@ -29,3 +29,33 @@ export function ArrowIcon({ direction = 'right', className = '' }: { direction?:
     </svg>
   )
 }
+
+/** 문서 열기 링크: 인쇄를 실행하는 버튼이 아니라 이력서 페이지로 이동합니다. */
+export function DocumentIcon({ className = '' }: { className?: string }) {
+  return (
+    <svg
+      className={`icon icon-document ${className}`}
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z" />
+      <path d="M14 3v6h6M8 13h8M8 17h8" />
+    </svg>
+  )
+}
+
+export function BrandMark({ className = '' }: { className?: string }) {
+  return (
+    <svg className={className} width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+      <path d="M10 1v18M1 10h18M3.6 3.6l12.8 12.8M16.4 3.6 3.6 16.4" />
+    </svg>
+  )
+}

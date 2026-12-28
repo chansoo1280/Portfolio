@@ -7,6 +7,8 @@ desc: "서울시 생필품 가격을 서울 전체와 25개 자치구별로 비�
 tech: ['Next.js', 'TypeScript', 'Capacitor', 'PostgreSQL']
 preview: '알고싶은 서울물가 대표 이미지'
 image: '/works/priceview/feature-graphic.png'
+imageWidth: 1024
+imageHeight: 500
 links:
   - label: 'Google Play'
     url: 'https://play.google.com/store/apps/details?id=io.github.chansoo1280.priceview'
@@ -17,9 +19,9 @@ links:
 서울특별시의 생필품 가격을 서울 전체와 자치구별로 살펴보는 서비스입니다. 최근 4주 평균과 직전 4주 평균을 비교해 품목별 가격 변화를 보여 주며, 같은 웹 앱을 Android 앱으로도 제공합니다. 회원 가입 없이 바로 쓸 수 있습니다.
 
 <div class="screenshots">
-  <img src="/Portfolio/works/priceview/phone-01-home.png" alt="우리 동네 물가 홈 화면" loading="lazy" />
-  <img src="/Portfolio/works/priceview/phone-02-item-prices.png" alt="품목별 가격 화면" loading="lazy" />
-  <img src="/Portfolio/works/priceview/phone-03-district-comparison.png" alt="자치구별 가격 비교 화면" loading="lazy" />
+  <figure><a class="docs-image-link" href="/Portfolio/works/priceview/phone-01-home.png" target="_blank" rel="noopener noreferrer" aria-label="우리 동네 물가 홈 화면 원본 보기 (새 탭)"><img src="/Portfolio/works/priceview/phone-01-home.png" alt="우리 동네 물가 홈 화면" width="780" height="1386" loading="lazy" /><figcaption>우리 동네 물가 홈 화면 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round" /></svg></figcaption></a></figure>
+  <figure><a class="docs-image-link" href="/Portfolio/works/priceview/phone-02-item-prices.png" target="_blank" rel="noopener noreferrer" aria-label="품목별 가격 화면 원본 보기 (새 탭)"><img src="/Portfolio/works/priceview/phone-02-item-prices.png" alt="품목별 가격 화면" width="780" height="1386" loading="lazy" /><figcaption>품목별 가격 화면 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round" /></svg></figcaption></a></figure>
+  <figure><a class="docs-image-link" href="/Portfolio/works/priceview/phone-03-district-comparison.png" target="_blank" rel="noopener noreferrer" aria-label="자치구별 가격 비교 화면 원본 보기 (새 탭)"><img src="/Portfolio/works/priceview/phone-03-district-comparison.png" alt="자치구별 가격 비교 화면" width="780" height="1386" loading="lazy" /><figcaption>자치구별 가격 비교 화면 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round" /></svg></figcaption></a></figure>
 </div>
 
 ## 주요 기능

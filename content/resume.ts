@@ -191,7 +191,7 @@ export const RESUME: Resume = {
     {
       name: '알고싶은 서울물가',
       period: '2026.12 - 진행 중',
-      status: '개인 프로젝트, 비공개 테스트 중',
+      status: '개인 프로젝트, 출시',
       summary: '서울시 생필품 가격을 서울 전체와 25개 자치구별로 비교하는 웹앱(Android에서도 제공).\n품목별 가격 흐름을 보여 줘서 언제 사면 싼지 알 수 있습니다.',
       tech: ['Next.js', 'TypeScript', 'Capacitor', 'PostgreSQL', 'Drizzle ORM', 'GitHub Actions'],
       points: [

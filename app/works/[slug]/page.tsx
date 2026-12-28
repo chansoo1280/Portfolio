@@ -43,16 +43,16 @@ export default async function ProjectPage({ params }: Params) {
   const next = projects[index + 1]
 
   return (
-    <article className="max-w-[48rem]">
+    <article className="docs-article">
       <nav aria-label="현재 위치" className="mb-6 text-xs text-text-muted">
-        <Link href="/works" className="hover:text-text">Works</Link>
+        <Link href="/works" className="docs-back"><ArrowIcon direction="left" /> 프로젝트</Link>
         <span className="mx-2">/</span>
-        <span>{project.number}</span>
+        <span>{project.title}</span>
       </nav>
 
       <header className="mb-10 border-b border-border pb-8">
         <div className="mb-4 flex items-center gap-3">
-          <span className="text-xs font-medium uppercase tracking-wider text-accent">{project.status}</span>
+          <span className="docs-status">{project.status === "Released" ? "출시" : project.status === "In Progress" ? "개발 중" : project.status}</span>
           <span className="badge">{project.year}</span>
         </div>
         <h1 className="section-title">{project.title}</h1>

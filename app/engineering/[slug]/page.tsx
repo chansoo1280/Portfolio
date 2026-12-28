@@ -32,9 +32,9 @@ export default async function EngineeringArticlePage({ params }: Params) {
   const next = articles[index + 1]
 
   return (
-    <article className="max-w-[48rem]">
+    <article className="docs-article">
       <nav aria-label="현재 위치" className="mb-6 text-xs text-text-muted">
-        <Link href="/engineering" className="hover:text-text">Engineering</Link>
+        <Link href="/engineering" className="docs-back"><ArrowIcon direction="left" /> 엔지니어링 글</Link>
         <span className="mx-2">/</span>
         <span>{article.category}</span>
       </nav>
@@ -45,6 +45,16 @@ export default async function EngineeringArticlePage({ params }: Params) {
         <span className="text-xs text-text-muted">{article.readTime}</span>
       </header>
 
+      {article.headings.length > 0 && (
+        <details className="docs-toc">
+          <summary>글 목차 <ArrowIcon direction="down" /></summary>
+          <nav aria-label="글 목차">
+            <ul>
+              {article.headings.map(heading => <li key={heading.id}><a href={`#${heading.id}`}>{heading.title}</a></li>)}
+            </ul>
+          </nav>
+        </details>
+      )}
       <div className="doc-content" dangerouslySetInnerHTML={{ __html: article.html }} />
 
       <nav aria-label="이전·다음 글" className="mt-16 grid grid-cols-1 gap-4 border-t border-border pt-8 sm:grid-cols-2">

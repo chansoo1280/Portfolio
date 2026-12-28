@@ -1,0 +1,484 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-28T11:16:00.1905541+09:00",
+  "title": "Design System: KIM CHANSOO Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "primary-accent": {
+        "role": "primary",
+        "displayName": "인디고 강조",
+        "canonical": "#5447e5",
+        "tonalRamp": [
+          "#070527",
+          "#1c155b",
+          "#332995",
+          "#4c3ed4",
+          "#6b6cf0",
+          "#939bf5",
+          "#bfc6fb",
+          "#eaedff"
+        ]
+      },
+      "accent-hover": {
+        "role": "primary",
+        "displayName": "짙은 인디고",
+        "canonical": "#4437ce",
+        "tonalRamp": [
+          "#070526",
+          "#1a1759",
+          "#312b93",
+          "#4941d0",
+          "#686eed",
+          "#919cf3",
+          "#bec7fa",
+          "#eaedfe"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "잉크 네이비",
+        "canonical": "#1c2036",
+        "tonalRamp": [
+          "#0a0b11",
+          "#21232f",
+          "#3b3f50",
+          "#575c75",
+          "#797f9a",
+          "#9da3be",
+          "#c6cada",
+          "#edeef3"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "보조 본문",
+        "canonical": "#545c73",
+        "tonalRamp": [
+          "#090b10",
+          "#20242e",
+          "#3a3f4f",
+          "#555d73",
+          "#778098",
+          "#9ca4bc",
+          "#c5cad8",
+          "#edeef3"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "백색 종이",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#404040",
+          "#5d5d5d",
+          "#808080",
+          "#a4a4a4",
+          "#cacaca",
+          "#eeeeee"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "얇은 구분선",
+        "canonical": "#e4e6ef",
+        "tonalRamp": [
+          "#0b0b0d",
+          "#232427",
+          "#3e3f45",
+          "#5c5d64",
+          "#7e8088",
+          "#a2a4ac",
+          "#c9cacf",
+          "#eeeef0"
+        ]
+      },
+      "workflow-surface": {
+        "role": "secondary",
+        "displayName": "라벤더 개발 과정",
+        "canonical": "#f5f5ff",
+        "tonalRamp": [
+          "#0b0b0d",
+          "#242427",
+          "#3f3f45",
+          "#5d5d65",
+          "#7f7f88",
+          "#a4a4ac",
+          "#cacacf",
+          "#eeeef0"
+        ]
+      },
+      "workflow-border": {
+        "role": "secondary",
+        "displayName": "라벤더 프레임",
+        "canonical": "#e1e0fb",
+        "tonalRamp": [
+          "#0b0a10",
+          "#23232d",
+          "#3f3e4e",
+          "#5c5b71",
+          "#7e7d95",
+          "#a3a2b9",
+          "#c9c9d7",
+          "#eeeef2"
+        ]
+      },
+      "node-border": {
+        "role": "neutral",
+        "displayName": "단계 구분선",
+        "canonical": "#dedcf6",
+        "tonalRamp": [
+          "#0b0a0f",
+          "#24232d",
+          "#3f3e4d",
+          "#5d5b70",
+          "#7f7d95",
+          "#a3a2b9",
+          "#cac9d6",
+          "#eeeef2"
+        ]
+      },
+      "project-violet": {
+        "role": "secondary",
+        "displayName": "KIYO 라벤더",
+        "canonical": "#efeffb",
+        "tonalRamp": [
+          "#0b0b0d",
+          "#232328",
+          "#3f3f46",
+          "#5d5c66",
+          "#7f7f8a",
+          "#a3a3ae",
+          "#cacad0",
+          "#eeeef0"
+        ]
+      },
+      "project-green": {
+        "role": "secondary",
+        "displayName": "서울물가 민트",
+        "canonical": "#eaf5ed",
+        "tonalRamp": [
+          "#0a0c0a",
+          "#212522",
+          "#3b423d",
+          "#57605a",
+          "#79837c",
+          "#9ea7a0",
+          "#c6ccc8",
+          "#edefee"
+        ]
+      },
+      "green-ink": {
+        "role": "secondary",
+        "displayName": "서울물가 녹색 글자",
+        "canonical": "#266c4c",
+        "tonalRamp": [
+          "#020e08",
+          "#0c2b1c",
+          "#1b4a34",
+          "#2a6c4d",
+          "#4c906e",
+          "#76b593",
+          "#b1d4c0",
+          "#e7f2eb"
+        ]
+      },
+      "chip": {
+        "role": "neutral",
+        "displayName": "기술 태그 바탕",
+        "canonical": "#f3f4f9",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#232426",
+          "#3f3f42",
+          "#5c5d61",
+          "#7f8084",
+          "#a3a4a9",
+          "#cacacd",
+          "#eeeeef"
+        ]
+      },
+      "diagram-blue": {
+        "role": "secondary",
+        "displayName": "협업 도식",
+        "canonical": "#edf2fb",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#222427",
+          "#3d4045",
+          "#5a5e65",
+          "#7c8088",
+          "#a0a5ad",
+          "#c8cbcf",
+          "#eeeef0"
+        ]
+      },
+      "diagram-slate": {
+        "role": "secondary",
+        "displayName": "검증 도식",
+        "canonical": "#f0f3f9",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#232426",
+          "#3e4043",
+          "#5b5e62",
+          "#7e8086",
+          "#a2a5aa",
+          "#c9cace",
+          "#eeeeef"
+        ]
+      },
+      "contact-navy": {
+        "role": "neutral",
+        "displayName": "연락 네이비",
+        "canonical": "#20233b",
+        "tonalRamp": [
+          "#0a0b11",
+          "#21232f",
+          "#3b3e51",
+          "#575c76",
+          "#797e9b",
+          "#9ea3bf",
+          "#c6c9db",
+          "#edeef4"
+        ]
+      },
+      "contact-label": {
+        "role": "neutral",
+        "displayName": "연락 보조 강조",
+        "canonical": "#bdb7ff",
+        "tonalRamp": [
+          "#0b0917",
+          "#231f3c",
+          "#3e3965",
+          "#5b5491",
+          "#7d76b9",
+          "#a19bdd",
+          "#c8c6ec",
+          "#ededfa"
+        ]
+      },
+      "outline-border": {
+        "role": "neutral",
+        "displayName": "외곽 버튼 선",
+        "canonical": "#c6c9dd",
+        "tonalRamp": [
+          "#0a0b0f",
+          "#22232b",
+          "#3d3f4b",
+          "#5a5c6d",
+          "#7c7f91",
+          "#a1a3b5",
+          "#c8cad4",
+          "#eeeef2"
+        ]
+      },
+      "phone-frame": {
+        "role": "neutral",
+        "displayName": "기기 프레임",
+        "canonical": "#20232a",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#222428",
+          "#3d4045",
+          "#5a5e65",
+          "#7c8089",
+          "#a1a5ad",
+          "#c8cacf",
+          "#eeeef0"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "display",
+        "purpose": "홈 Hero의 기존 약속"
+      },
+      "section": {
+        "displayName": "section",
+        "purpose": "프로젝트 및 개발 방식 섹션"
+      },
+      "subsection": {
+        "displayName": "subsection",
+        "purpose": "동일 열의 철학·경력"
+      },
+      "projectTitle": {
+        "displayName": "projectTitle",
+        "purpose": "프로젝트 실제 제목"
+      },
+      "articleTitle": {
+        "displayName": "articleTitle",
+        "purpose": "실제 글 제목"
+      },
+      "lead": {
+        "displayName": "lead",
+        "purpose": "Hero 자기소개"
+      },
+      "body": {
+        "displayName": "body",
+        "purpose": "카드·상세 요약"
+      },
+      "label": {
+        "displayName": "label",
+        "purpose": "의미 있는 작은 라벨"
+      },
+      "button": {
+        "displayName": "button",
+        "purpose": "실제 CTA"
+      }
+    },
+    "shadows": [
+      {
+        "name": "phone-frame",
+        "value": "0 12px 26px #292b4936",
+        "purpose": "실제 폰 캡처에만 깊이를 부여"
+      }
+    ],
+    "motion": [
+      {
+        "name": "home-link-transition",
+        "value": "color 180ms ease, background-color 180ms ease, border-color 180ms ease",
+        "purpose": "prefers-reduced-motion: no-preference에서만 버튼 변화를 부드럽게"
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "mobile-max",
+        "value": "639px"
+      },
+      {
+        "name": "tablet-min",
+        "value": "640px"
+      },
+      {
+        "name": "two-column-min",
+        "value": "768px"
+      },
+      {
+        "name": "desktop-min",
+        "value": "1051px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary CTA",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "실제 프로젝트 이동",
+      "html": "<a class=\"ds-button\" href=\"#project\">프로젝트 보기 <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></a>",
+      "css": ".ds-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 19px;border:1px solid transparent;border-radius:8px;font:700 15px/1.4 Malgun Gothic,Segoe UI,sans-serif;text-decoration:none;box-sizing:border-box}.ds-link:focus-visible,.ds-button:focus-visible{outline:2px solid #5447e5;outline-offset:3px;border-radius:4px}.ds-button{background:#5447e5;color:#fff}.ds-button:hover{background:#4437ce}.ds-button:active{background:#4437ce}"
+    },
+    {
+      "name": "Outline document CTA",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "이력서 열람, 인쇄 실행 아님",
+      "html": "<a class=\"ds-button\" href=\"#resume\">이력서 보기 <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z\"/><path d=\"M14 3v6h6M8 13h8M8 17h8\"/></svg></a>",
+      "css": ".ds-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 19px;border:1px solid transparent;border-radius:8px;font:700 15px/1.4 Malgun Gothic,Segoe UI,sans-serif;text-decoration:none;box-sizing:border-box}.ds-link:focus-visible,.ds-button:focus-visible{outline:2px solid #5447e5;outline-offset:3px;border-radius:4px}.ds-button{background:#fff;color:#1c2036;border-color:#c6c9dd}.ds-button:hover,.ds-button:active{border-color:#5447e5;color:#5447e5}"
+    },
+    {
+      "name": "Project status",
+      "kind": "chip",
+      "refersTo": "project-status",
+      "description": "원본 상태 데이터의 한국어 표시",
+      "html": "<span class=\"ds-status\">개발 중 · 2026</span>",
+      "css": ".ds-status{display:inline-block;border:1px solid #d8dbea;border-radius:100px;padding:5px 9px;font:800 10px/1.25 Malgun Gothic,Segoe UI,sans-serif;letter-spacing:.045em;color:#545c73;background:#fff}"
+    },
+    {
+      "name": "Technology chip",
+      "kind": "chip",
+      "refersTo": "tech-chip",
+      "description": "사용 기술을 표현하는 정적 라벨",
+      "html": "<span class=\"ds-chip\">TypeScript</span>",
+      "css": ".ds-chip{display:inline-block;border-radius:4px;padding:5px 8px;background:#f3f4f9;color:#545c73;font:600 11px/1.45 Malgun Gothic,Segoe UI,sans-serif}"
+    },
+    {
+      "name": "Workflow step",
+      "kind": "card",
+      "refersTo": "workflow-step",
+      "description": "실제 순서를 가진 개발 단계, 클릭 컨트롤 아님",
+      "html": "<div class=\"ds-step\"><small>4 / SHIP</small><strong>배포 · 운영</strong><span>자동 배포와 운영 점검</span></div>",
+      "css": ".ds-step{min-height:105px;background:#fff;border:1px solid #dedcf6;border-radius:12px;padding:15px;display:flex;flex-direction:column;align-items:flex-start;font-family:Malgun Gothic,Segoe UI,sans-serif;box-sizing:border-box}.ds-step small{font-size:11px;font-weight:800;color:#5447e5;letter-spacing:.1em}.ds-step strong{font-size:16px;margin:5px 0}.ds-step span{font-size:12px;color:#545c73;line-height:1.55}"
+    },
+    {
+      "name": "Internal text link",
+      "kind": "custom",
+      "description": "실제 글·상세 사이트 내부 링크",
+      "html": "<a class=\"ds-link\" href=\"#article\">글 읽기 <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></a>",
+      "css": ".ds-link{display:inline-flex;align-items:center;gap:4px;color:#5447e5;font:700 13px/1.4 Malgun Gothic,Segoe UI,sans-serif;min-height:32px;text-decoration:none}.ds-link:hover,.ds-link:active{text-decoration:underline;text-underline-offset:4px}.ds-link:focus-visible,.ds-button:focus-visible{outline:2px solid #5447e5;outline-offset:3px;border-radius:4px}"
+    },
+    {
+      "name": "Static workflow diagram",
+      "kind": "custom",
+      "refersTo": "diagram-stage",
+      "description": "실제 개발 복귀 시간축을 읽기 위한 홈 미니 도식; 조작 버튼 아님",
+      "html": "<div class=\"ds-mini\" role=\"group\" aria-label=\"다시 개발을 시작한 과정\"><ol class=\"ds-track\"><li><small>2021</small><i aria-hidden=\"true\"></i><strong>직접 구현</strong><span>실무 개발</span></li><li><small>전환기</small><i aria-hidden=\"true\"></i><strong>새로운 길</strong><span>법학 공부</span></li><li><small>2025</small><i aria-hidden=\"true\"></i><strong>AI 협업</strong><span>개발 복귀</span></li></ol></div>",
+      "css": ".ds-mini{background:#f5f5ff;color:#1c2036;min-height:132px;display:flex;align-items:center;padding:15px 18px;box-sizing:border-box;font:600 12px/1.45 Malgun Gothic,Segoe UI,sans-serif}.ds-track{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));position:relative;list-style:none;padding:0;margin:0}.ds-track::before{content:\"\";position:absolute;top:28px;left:16.66%;right:16.66%;height:2px;background:#aaa1ee}.ds-track li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px}.ds-track small{color:#5447e5;font-size:15px;font-weight:800}.ds-track i{box-sizing:border-box;z-index:1;width:11px;height:11px;border:2px solid #5447e5;background:#fff;border-radius:50%}.ds-track li:last-child i{background:#5447e5}.ds-track strong{font-size:13px;font-weight:800}.ds-track span{font-size:11px;color:#545c73}"
+    },
+    {
+      "name": "Contact panel",
+      "kind": "card",
+      "refersTo": "contact-panel",
+      "description": "연락 섹션의 실제 문장과 행동",
+      "html": "<section class=\"ds-contact\"><small>CONTACT</small><h2>함께 성장할 팀을 찾고 있습니다.</h2><a class=\"ds-button\" href=\"#contact\">연락하기</a></section>",
+      "css": ".ds-contact{padding:32px 36px;border-radius:20px;background:#20233b;color:#fff;font-family:Malgun Gothic,Segoe UI,sans-serif}.ds-contact small{font-size:11px;color:#bdb7ff;letter-spacing:.16em;font-weight:800}.ds-contact h2{font-size:24px;line-height:1.35;margin:9px 0 14px}.ds-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 19px;border:1px solid transparent;border-radius:8px;font:700 15px/1.4 Malgun Gothic,Segoe UI,sans-serif;text-decoration:none;box-sizing:border-box}.ds-link:focus-visible,.ds-button:focus-visible{outline:2px solid #5447e5;outline-offset:3px;border-radius:4px}.ds-contact .ds-button{background:#fff;color:#20233b}.ds-contact .ds-button:hover,.ds-contact .ds-button:active{color:#4437ce}"
+    },
+    {
+      "name": "Role comparison matrix",
+      "kind": "custom",
+      "description": "업무 영역을 행으로, 개발자와 AI를 열로 표현하는 읽기 전용 도식. 색과 열 제목을 함께 사용한다.",
+      "html": "<div class=\"ds-roles\" role=\"table\" aria-label=\"업무 역할\"><div class=\"ds-role-row\" role=\"row\"><strong role=\"columnheader\">업무 영역</strong><strong class=\"ds-human\" role=\"columnheader\">개발자</strong><strong class=\"ds-ai\" role=\"columnheader\">AI·시스템</strong></div><div class=\"ds-role-row\" role=\"row\"><strong role=\"rowheader\">검증</strong><span class=\"ds-human\" role=\"cell\">기준 설정과 최종 판단</span><span class=\"ds-ai\" role=\"cell\">테스트·린트 실행, 오류 분석</span></div></div>",
+      "css": ".ds-roles{background:#f8f8fc;border:1px solid #dedfed;border-radius:14px;padding:16px;font:600 13px/1.5 Malgun Gothic,Segoe UI,sans-serif;color:#1c2036}.ds-role-row{display:grid;grid-template-columns:minmax(58px,.7fr) repeat(2,minmax(0,1.6fr));gap:5px;margin-bottom:5px;align-items:stretch}.ds-role-row strong,.ds-role-row span{padding:10px 9px;border-radius:5px;overflow-wrap:anywhere}.ds-human{background:#ebe9fc;color:#4035b6}.ds-ai{background:#e8edf6;color:#34435c}"
+    }
+  ],
+  "narrative": {
+    "northStar": "실제 결과를 보여주는 작업 기록",
+    "overview": "2026-12-27 사용자 승인 메인 시안과 이후 수정에 근거한 현행 디자인의 정본이다. 실제 구현의 출처는 `app/home.css`, `app/_home-client.tsx`, `app/_components/icon.tsx`이며, 2026-12-28 실제 1440·768·390px 렌더로 확인했다. 첫 승인 시안은 편집 출발점일 뿐, 이후 사용자의 직접 피드백과 현재 화면이 우선한다. 2026-12-28 기준 `app/_components/docs.css` 및 공통 읽기 셸에도 같은 브랜드·색·글꼴·간격 규칙을 적용했다. 이력서는 웹 화면 팔레트·모바일 여백만 개선하고 기존 A4 인쇄의 글꼴과 치수를 유지한다.\n\n실제 제품과 경력, 작업 방식을 증거와 함께 펼치는 차분한 인디고 작업 기록이다. 흰 공간, 네이비 글자, 한 가지 주요 강조색, 실제 제품 캡처를 사용한다. 하나의 화면을 과도한 장식 서체나 숫자로 꾸미지 않고, 제목과 기능을 명료하게 구분한다. 히어로의 한글 직함과 핵심 약속을 전면에, 곧바로 프로젝트 근거를 보여준다. 아래 제목은 짧은 명사형이 기본이고 연락 영역만 자연스러운 문장이다.",
+    "keyCharacteristics": [
+      "흰 바탕과 잉크 네이비, 인디고를 중심으로 한 절제된 낮은 대비의 면 구획.",
+      "실제 제품 화면·경력·검증 방법이 시각적 주인공.",
+      "PC·태블릿에서 두 열 균형, 모바일에서 정보 우선순위와 읽기 흐름 유지.",
+      "실제 동작과 정적인 시각 설명을 표현부터 구별."
+    ],
+    "rules": [
+      {
+        "name": "The Evidence Rule.",
+        "section": "colors",
+        "body": "보라색은 주요 행동·현재 위치·선택된 도식 텍스트를 강조하고, 녹색은 서울물가의 실제 제품 성격을 구별하는 보조 면에만 쓴다. 임의의 상태색을 새로 만들지 않고 상태를 한국어로 표시한다."
+      },
+      {
+        "name": "The Plain Headings Rule.",
+        "section": "typography",
+        "body": "개발 과정·프로젝트·개발 철학·실무 경력·개발 방식처럼 짧은 명사형으로 표제한다. Contact는 “함께 성장할 팀을 찾고 있습니다.”처럼 친근하고 자연스러운 문장이다. Hero의 기존 약속과 실제 글·제품 제목은 그대로 보존한다."
+      },
+      {
+        "name": "The Full Screenshot Rule.",
+        "section": "elevation",
+        "body": "제품 증거 이미지는 실제 캡처의 내용 전체가 보이게 원본 비율과 contain으로 배치한다. 장식용 프레임보다 이미지 내용 우선. 현재 휴대폰 캡처는 780:1386 프레임이며 가로·세로 잘림을 방지한다."
+      }
+    ],
+    "dos": [
+      "Do 바탕·본문·인디고의 역할을 분리하고 실제 제품 컬러만 제한적으로 써서 구별한다.",
+      "Do 기존 사실, 한국어 출시 상태(개발 중/출시), 프로젝트·글·경력 데이터와 공개 범위를 보존한다.",
+      "Do 대등한 About/Experience 열은 상단 정렬과 50:50 폭을 맞추고, 좁은 화면에선 명확히 한 열로 전환한다.",
+      "Do 내부 전진 링크는 →, 외부·새 탭·메일은 ↗, 뒤로 및 이전은 ←, 이력서 열람은 공용 문서 아이콘을 사용한다. 실제 인쇄 버튼은 이력서의 원래 행동대로 둔다.",
+      "Do 실제 링크와 정적 도식을 구별하며 키보드 포커스, 본문 바로가기, 최소 44px 주요 터치 컨트롤, 모션 축소 지원, 실제 URL 및 스크롤 복원을 유지한다. 홈 섹션 이동 시 스크롤과 키보드 초점을 함께 목적지로 이동하고, 이력서는 핵심 역량·프로젝트·경력·보조 정보의 DOM 순서로 읽힌다.",
+      "Do 개발 과정처럼 순서가 중요한 단계만 1~4를 사용하고 나머지 표제는 장식 번호 없이 정리한다."
+    ],
+    "donts": [
+      "Don't 실제 콘텐츠를 증명하지 못하는 과장된 수치·상태·가짜 앱 캡처를 추가하지 않는다.",
+      "Don't 01—04 같은 반복 번호, 프로젝트·섹션·개발 철학 장식 번호, 동일한 영문/한글 직함 중복, 기능 없는 CTA 모양을 되살리지 않는다.",
+      "Don't 정적 도식에서 버튼형 색 채움·화면 이동처럼 보이는 가짜 제어를 사용하거나 회귀 화살표의 의미를 생략하지 않는다.",
+      "Don't 실제 화면을 `object-fit: cover`나 임의의 종횡비로 잘라 내용을 없애지 않는다.",
+      "Don't 이력서 링크를 상단 메뉴에 중복 배치하지 않는다. Hero와 경력 아래의 링크만 유지한다.",
+      "Don't 새 홈의 모든 장식적 요소를 읽기 전용 상세나 인쇄 이력서에 기계적으로 복제하지 않는다. 콘텐츠 폭·가독성·A4 인쇄를 우선한다."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "bb32610eb05680bfee48d85e8a2176b1170e844435f0a4c9b8c0c2e2d09c57b6"
+  }
+}

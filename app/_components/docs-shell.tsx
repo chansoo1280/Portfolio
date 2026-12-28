@@ -1,6 +1,8 @@
 import Link from 'next/link'
 import BackToHomeLink from './back-to-home-link'
+import { BrandMark } from './icon'
 import DocsSidebar, { type SidebarItem } from './docs-sidebar'
+import './docs.css'
 
 interface DocsShellProps {
   base: string
@@ -11,23 +13,23 @@ interface DocsShellProps {
   children: React.ReactNode
 }
 
-/** Engineering·Works 상세 페이지가 함께 쓰는 문서형 레이아웃 (상단 바 + 사이드바 + 본문) */
+/** 읽기 중심의 상세/목록 공통 셸. 좁은 화면에서는 본문 폭을 우선한다. */
 export default function DocsShell({ base, title, listLabel, ariaLabel, items, children }: DocsShellProps) {
   return (
-    <div className="min-h-screen">
-      <header className="sticky top-0 z-50 bg-bg border-b border-border">
-        <div className="flex items-center justify-between h-[4.5rem] px-6">
-          <Link href={base} className="text-lg font-semibold tracking-tight text-text">
-            {title} <span className="text-text-muted font-medium">Docs</span>
-          </Link>
-          {/* 이전 위치가 없으면 해당 섹션(#works, #engineering)으로 이동 */}
+    <div className="docs-shell">
+      <header className="docs-header">
+        <div className="docs-container docs-header-inner">
+          <Link href="/" className="docs-brand"><BrandMark className="docs-brand-mark" /><span className="docs-brand-name">KIM CHANSOO<span aria-hidden="true">.</span></span></Link>
+          <nav className="docs-top-nav" aria-label="페이지 메뉴">
+            <Link href="/works" aria-current={base === '/works' ? 'location' : undefined}>프로젝트</Link>
+            <Link href="/engineering" aria-current={base === '/engineering' ? 'location' : undefined}>엔지니어링 글</Link>
+          </nav>
           <BackToHomeLink section={base.replace('/', '')} />
         </div>
       </header>
-
-      <div className="mx-auto max-w-[72rem] md:flex">
+      <div className="docs-container docs-layout">
         <DocsSidebar base={base} listLabel={listLabel} ariaLabel={ariaLabel} items={items} />
-        <main id="home" className="min-w-0 flex-1 px-6 py-12 md:px-12">
+        <main id="home" tabIndex={-1} className="docs-main" aria-label={title}>
           {children}
         </main>
       </div>
