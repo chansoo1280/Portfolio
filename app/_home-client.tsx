@@ -111,6 +111,8 @@ interface Spotlight {
   description: string
   screenshot: string
   screenshotAlt: string
+  screenshotWidth: number
+  screenshotHeight: number
   tone: 'violet' | 'green'
 }
 const SPOTLIGHTS: Partial<Record<string, Spotlight>> = {
@@ -118,13 +120,13 @@ const SPOTLIGHTS: Partial<Record<string, Spotlight>> = {
     category: 'Offline-first', title: ['KIYO', '비밀번호 관리자'],
     summary: '네트워크 권한 없이 오직 기기 안에 안전하게 보관', headline: 'Android의 보안과 사용성',
     description: 'PIN 기반 암호화 볼트, 시스템 자동완성, 생체인증을 지원하는 오프라인 앱.',
-    screenshot: '/works/kiyo/phone-01-account-list.png', screenshotAlt: 'KIYO 계정 목록 실제 화면', tone: 'violet',
+    screenshot: '/works/kiyo/phone-01-account-list.png', screenshotAlt: 'KIYO 계정 목록 실제 화면', screenshotWidth: 1080, screenshotHeight: 1920, tone: 'violet',
   },
   priceview: {
     category: 'Data product', title: ['알고싶은', '서울물가'],
     summary: '서울 전체와 25개 자치구 생필품 가격의 변화', headline: '공공데이터를 실제 서비스로',
     description: '매주 가격 자료를 자동 수집·집계해 최근 4주와 직전 4주 평균을 비교.',
-    screenshot: '/works/priceview/phone-03-district-comparison.png', screenshotAlt: '서울물가 자치구별 가격 비교 실제 화면', tone: 'green',
+    screenshot: '/works/priceview/phone-03-district-comparison.png', screenshotAlt: '서울물가 자치구별 가격 비교 실제 화면', screenshotWidth: 780, screenshotHeight: 1386, tone: 'green',
   },
 }
 
@@ -139,7 +141,7 @@ function ProjectCard({ project }: { project: Project }) {
           {spotlight && <div className="home-showcase-summary">{spotlight.summary}</div>}
         </div>
         {spotlight ? (
-          <div className="home-phone"><img src={BASE_PATH + spotlight.screenshot} width="780" height="1386" loading="eager" alt={spotlight.screenshotAlt} /></div>
+          <div className="home-phone"><img src={BASE_PATH + spotlight.screenshot} width={spotlight.screenshotWidth} height={spotlight.screenshotHeight} loading="eager" alt={spotlight.screenshotAlt} /></div>
         ) : project.image ? (
           <img className="home-showcase-fallback" src={BASE_PATH + project.image} alt={project.preview} loading="lazy" />
         ) : null}
@@ -151,7 +153,7 @@ function ProjectCard({ project }: { project: Project }) {
         <div className="home-project-links">
           <Link prefetch={false} href={'/works/' + project.slug}>프로젝트 상세 보기 <ArrowIcon /></Link>
           <div className="home-external-links">
-            {project.links?.map((link) => <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer">{link.label} <ArrowIcon direction="up-right" /></a>)}
+            {project.links?.filter((link) => project.slug !== 'kiyo' || link.label === 'Google Play').map((link) => <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer">{link.label} <ArrowIcon direction="up-right" /></a>)}
           </div>
         </div>
       </div>

@@ -24,6 +24,8 @@ for (const width of [1440, 820, 768, 390, 320]) {
     await page.goto('/Portfolio/works/kiyo/')
     await expect(page.locator('h1')).toHaveCount(1)
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('KIYO — 비밀번호 관리자')
+    expect((await page.locator('.docs-article > .project-preview').boundingBox())!.width).toBeLessThanOrEqual(560)
+    expect((await page.locator('.screenshots').boundingBox())!.width).toBeLessThanOrEqual(560)
     const imageLinks = page.locator('.screenshots a')
     await expect(imageLinks).toHaveCount(3)
     await expect(imageLinks.first()).toHaveAttribute('target', '_blank')
@@ -63,13 +65,17 @@ for (const width of [1440, 820, 768, 390, 320]) {
 test('프로젝트·글 목록의 실제 공개 항목과 이력서 상태가 보존된다', async ({ page }) => {
   await page.goto('/Portfolio/works/')
   await expect(page.locator('.docs-project-row')).toHaveCount(2)
-  await expect(page.locator('.docs-project-row .docs-status')).toHaveText(['개발 중 · 2026', '출시 · 2026'])
+  await expect(page.locator('.docs-project-row .docs-status')).toHaveText(['출시 · 2026', '출시 · 2026'])
   await page.goto('/Portfolio/engineering/')
   await expect(page.locator('.docs-article-row')).toHaveCount(4)
   await expect(page.locator('.docs-article-row .docs-flow')).toHaveCount(4)
   await page.goto('/Portfolio/resume/')
   await expect(page.locator('.resume-entry').filter({ has: page.getByRole('heading', { name: '알고싶은 서울물가' }) }).locator('.resume-meta').first()).toHaveText('개인 프로젝트, 출시')
-  await expect(page.locator('.resume-entry').filter({ has: page.getByRole('heading', { name: /KIYO/ }) }).locator('.resume-meta').first()).toHaveText('개인 프로젝트, 비공개 테스트 중')
+  await expect(page.locator('.resume-entry').filter({ has: page.getByRole('heading', { name: /KIYO/ }) }).locator('.resume-meta').first()).toHaveText('개인 프로젝트, 출시')
+  await expect(page.getByText('기획부터 화면, 서버와 DB, 배포까지 혼자 맡아 웹앱 두 개를 만들어 Google Play에 출시했습니다.', { exact: true })).toBeVisible()
+  const kiyo = page.locator('.resume-entry').filter({ has: page.getByRole('heading', { name: /KIYO/ }) })
+  await expect(kiyo.getByRole('link', { name: 'Google Play', exact: true })).toHaveAttribute('href', 'https://play.google.com/store/apps/details?id=io.github.chansoo1280.kiyo')
+  await expect(page.locator('.resume-entry').filter({ has: page.getByRole('heading', { name: '알고싶은 서울물가' }) }).getByRole('link', { name: 'Google Play', exact: true })).toHaveAttribute('href', 'https://play.google.com/store/apps/details?id=io.github.chansoo1280.priceview')
 })
 
 test('최종 모바일 읽기 흐름과 키보드 탐색이 시각 순서에 일치한다', async ({ page }) => {
@@ -103,8 +109,8 @@ test('프로젝트 이미지 크기를 사전에 예약하고 글꼴 요청은 �
     await expect(preview).toHaveAttribute('width', '1024')
     await expect(preview).toHaveAttribute('height', '500')
     for (const image of await page.locator('.screenshots img').all()) {
-      await expect(image).toHaveAttribute('width','780')
-      await expect(image).toHaveAttribute('height','1386')
+      await expect(image).toHaveAttribute('width', slug === 'kiyo' ? '1080' : '780')
+      await expect(image).toHaveAttribute('height', slug === 'kiyo' ? '1920' : '1386')
     }
   }
   expect(external).toEqual([])

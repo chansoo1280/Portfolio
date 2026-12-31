@@ -163,7 +163,7 @@ export const RESUME: Resume = {
   ],
   strengths: [
     {
-      text: '기획부터 화면, 서버와 DB, 배포까지 혼자 맡아 웹앱 두 개를 만들어 Google Play 출시 단계까지 왔습니다.',
+      text: '기획부터 화면, 서버와 DB, 배포까지 혼자 맡아 웹앱 두 개를 만들어 Google Play에 출시했습니다.',
     },
     {
       text: '구현은 AI에게 맡기고 무엇을 왜 만들지 결정하는 데 집중하며, 결과물은 테스트와 CI로 검증해 책임집니다.',
@@ -177,7 +177,7 @@ export const RESUME: Resume = {
     {
       name: 'KIYO — 비밀번호 관리자',
       period: '2026.07 - 진행 중',
-      status: '개인 프로젝트, 비공개 테스트 중',
+      status: '개인 프로젝트, 출시',
       summary: '비밀번호와 로그인 계정을 기기 안에만 암호화해 저장하는 Android용 웹앱.\n네트워크 권한과 클라우드 동기화가 없습니다.',
       tech: ['React', 'TypeScript', 'Zustand', 'Capacitor', 'Vitest', 'Playwright'],
       points: [
@@ -186,7 +186,7 @@ export const RESUME: Resume = {
         'GitHub Actions에서 Android 에뮬레이터로 위 네이티브 기능의 E2E 테스트를 자동화하고, 릴리스 PR마다 난독화 빌드로 검증',
         '2021년 첫 버전을 React, TypeScript, Capacitor로 리뉴얼',
       ],
-      links: [{ label: 'GitHub', href: 'https://github.com/chansoo1280/KIYO' }],
+      links: [{ label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=io.github.chansoo1280.kiyo' }, { label: 'GitHub', href: 'https://github.com/chansoo1280/KIYO' }],
     },
     {
       name: '알고싶은 서울물가',

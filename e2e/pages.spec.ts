@@ -59,9 +59,15 @@ test.describe('페이지 이동', () => {
     const errors = trackErrors(page)
     await page.goto('/Portfolio/')
 
+    const playLinks = page.getByRole('link', { name: 'Google Play', exact: true })
+    await expect(playLinks).toHaveCount(2)
+    await expect(playLinks.first()).toHaveAttribute('href', 'https://play.google.com/store/apps/details?id=io.github.chansoo1280.kiyo')
+    await expect(playLinks.last()).toHaveAttribute('href', 'https://play.google.com/store/apps/details?id=io.github.chansoo1280.priceview')
     await page.getByRole('link', { name: '프로젝트 상세 보기' }).first().click()
     await expect(page).toHaveURL(/\/Portfolio\/works\/kiyo\/$/)
     await expect(page.getByRole('heading', { level: 1, name: /KIYO/ })).toBeVisible()
+    await expect(page.getByRole('main').getByRole('link', { name: 'Google Play', exact: true })).toHaveAttribute('href', 'https://play.google.com/store/apps/details?id=io.github.chansoo1280.kiyo')
+    await expect(page.getByRole('main').getByRole('link', { name: 'GitHub', exact: true })).toHaveAttribute('href', 'https://github.com/chansoo1280/KIYO')
 
     await page.getByRole('navigation', { name: '현재 위치' }).getByRole('link', { name: '프로젝트', exact: true }).click()
     await expect(page).toHaveURL(/\/Portfolio\/works\/$/)
@@ -69,6 +75,7 @@ test.describe('페이지 이동', () => {
     await page.getByRole('main').getByRole('link', { name: /알고싶은 서울물가/ }).click()
     await expect(page).toHaveURL(/\/Portfolio\/works\/priceview\/$/)
     await expect(page.getByRole('heading', { level: 1, name: '알고싶은 서울물가' })).toBeVisible()
+    await expect(page.getByRole('main').getByRole('link', { name: 'Google Play', exact: true })).toHaveAttribute('href', 'https://play.google.com/store/apps/details?id=io.github.chansoo1280.priceview')
 
     await page.getByRole('navigation', { name: '이전·다음 프로젝트' }).getByRole('link', { name: /이전 프로젝트/ }).click()
     await expect(page).toHaveURL(/\/Portfolio\/works\/kiyo\/$/)

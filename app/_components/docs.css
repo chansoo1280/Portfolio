@@ -54,6 +54,7 @@
 .docs-back { color: var(--accent); display: inline-flex; align-items: center; min-height: 32px; gap: 4px; font-weight: 700; }
 .docs-shell .pager-card { border-radius: 12px; min-height: 80px; }
 .docs-shell .project-preview { border-radius: 14px; max-width: none; }
+.docs-shell .docs-article > .project-preview { max-width: 560px; border-radius: 10px; }
 .docs-project-list > li, .docs-article-list > li { border-top: 1px solid var(--border); }
 .docs-project-list > li:last-child, .docs-article-list > li:last-child { border-bottom: 1px solid var(--border); }
 .docs-project-row, .docs-article-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 24px; align-items: center; padding-block: 24px; }
@@ -69,9 +70,9 @@
 .docs-shell .doc-content p { margin-bottom: 1.25em; }
 .docs-shell .doc-content pre { border-radius: 8px; }
 .docs-shell .doc-content a { text-underline-offset: 3px; }
-.docs-shell .doc-content .screenshots { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.docs-shell .doc-content .screenshots { max-width: 560px; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .docs-shell .doc-content .screenshots figure { min-width: 0; margin: 0; }
-.docs-shell .doc-content .screenshots figure img { width: 100%; height: auto; object-fit: contain; border-radius: 12px; }
+.docs-shell .doc-content .screenshots figure img { width: 100%; height: auto; object-fit: contain; border-radius: 8px; }
 .docs-shell .doc-content .screenshots figcaption { font-size: 12px; color: var(--text-secondary); line-height: 1.5; margin-top: 6px; }
 .docs-image-link { display: block; color: var(--text-secondary); text-decoration: none !important; }
 .docs-image-link:hover figcaption { color: var(--accent); text-decoration: underline; }
@@ -109,7 +110,7 @@
   .docs-shell .doc-content .screenshots figcaption { font-size: 12px; }
 }
 @media (max-width: 359px) {
-  .docs-shell .doc-content .screenshots { grid-template-columns: minmax(0, 240px); justify-content: center; }
+  .docs-shell .doc-content .screenshots { grid-template-columns: minmax(0, 180px); justify-content: start; }
 }
 .docs-article-row:not(:has(.docs-flow)) { grid-template-columns: 1fr; }
 /* Four figures, same semantics in article and list. No button-like ornament. */

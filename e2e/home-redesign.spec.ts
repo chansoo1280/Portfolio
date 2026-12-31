@@ -13,7 +13,7 @@ test.describe('홈 첫 시안', () => {
       await expect(page.getByRole('navigation', { name: '주 메뉴' }).getByRole('link', { name: '이력서' })).toHaveCount(0)
       await expect(page.getByRole('link', { name: '이력서 보기' })).toHaveCount(1)
       await expect(page.locator('.home-hero-identity')).toHaveText('김찬수 · 프론트엔드 개발자 · 프로덕트 엔지니어')
-      await expect(page.locator('.home-project-status')).toHaveText(['개발 중 · 2026', '출시 · 2026'])
+      await expect(page.locator('.home-project-status')).toHaveText(['출시 · 2026', '출시 · 2026'])
       await expect(page.getByText('검증 결과를 명세에 반영')).toBeVisible()
       await expect(page.getByText('01 — 04', { exact: true })).toHaveCount(0)
       await expect(page.locator('.home-section-label')).toHaveText(['Selected Works', 'About', 'Experience', 'Engineering', 'Contact'])
@@ -51,7 +51,8 @@ test.describe('홈 첫 시안', () => {
     }
     await page.goto('/Portfolio/')
     await expect(page.locator('.home-shell a:has(svg.icon-right)')).toHaveCount(8)
-    await expect(page.getByRole('link', { name: 'GitHub', exact: true }).locator('svg.icon-up-right')).toHaveCount(1)
+    await expect(page.getByRole('link', { name: 'GitHub', exact: true })).toHaveCount(0)
+    await expect(page.getByRole('link', { name: 'Google Play', exact: true }).locator('svg.icon-up-right')).toHaveCount(2)
     await expect(page.getByRole('link', { name: '연락하기', exact: true }).last().locator('svg.icon-up-right')).toHaveCount(1)
     await page.getByRole('link', { name: 'AI와 협업하는 개발 방식', exact: true }).click()
     await expect(page).toHaveURL(/developing-with-ai\/$/)
