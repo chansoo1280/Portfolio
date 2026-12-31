@@ -117,7 +117,7 @@ const SPOTLIGHTS: Partial<Record<string, Spotlight>> = {
   kiyo: {
     category: 'Offline-first', title: ['KIYO', '비밀번호 관리자'],
     summary: '네트워크 권한 없이 오직 기기 안에 안전하게 보관', headline: 'Android의 보안과 사용성',
-    description: 'PIN 기반 암호화 볼트, 시스템 자동완성, 생체인증을 지원하는 오프라인 앱.',
+    description: 'PIN 기반 암호화 볼트, 시스템 자동완성, 패스키, 생체인증을 지원하는 오프라인 앱.',
     screenshot: '/works/kiyo/phone-01-account-list.png', screenshotAlt: 'KIYO 계정 목록 실제 화면', tone: 'violet',
   },
   priceview: {

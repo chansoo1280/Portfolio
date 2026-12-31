@@ -63,13 +63,13 @@ for (const width of [1440, 820, 768, 390, 320]) {
 test('프로젝트·글 목록의 실제 공개 항목과 이력서 상태가 보존된다', async ({ page }) => {
   await page.goto('/Portfolio/works/')
   await expect(page.locator('.docs-project-row')).toHaveCount(2)
-  await expect(page.locator('.docs-project-row .docs-status')).toHaveText(['개발 중 · 2026', '출시 · 2026'])
+  await expect(page.locator('.docs-project-row .docs-status')).toHaveText(['출시 · 2026', '출시 · 2026'])
   await page.goto('/Portfolio/engineering/')
   await expect(page.locator('.docs-article-row')).toHaveCount(4)
   await expect(page.locator('.docs-article-row .docs-flow')).toHaveCount(4)
   await page.goto('/Portfolio/resume/')
   await expect(page.locator('.resume-entry').filter({ has: page.getByRole('heading', { name: '알고싶은 서울물가' }) }).locator('.resume-meta').first()).toHaveText('개인 프로젝트, 출시')
-  await expect(page.locator('.resume-entry').filter({ has: page.getByRole('heading', { name: /KIYO/ }) }).locator('.resume-meta').first()).toHaveText('개인 프로젝트, 비공개 테스트 중')
+  await expect(page.locator('.resume-entry').filter({ has: page.getByRole('heading', { name: /KIYO/ }) }).locator('.resume-meta').first()).toHaveText('개인 프로젝트, 출시')
 })
 
 test('최종 모바일 읽기 흐름과 키보드 탐색이 시각 순서에 일치한다', async ({ page }) => {
