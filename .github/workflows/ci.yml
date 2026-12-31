@@ -23,9 +23,54 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm run e2e
 
+  # PR's immutable base and head are built side by side on the same free runner.
+  # A candidate screenshot never becomes the expected screenshot.
+  visual:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - name: Build exact PR base separately
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git cat-file -e "$BASE_SHA^{commit}"
+          git worktree add --detach "$RUNNER_TEMP/portfolio-visual-base" "$BASE_SHA"
+          cd "$RUNNER_TEMP/portfolio-visual-base"
+          npm ci
+          npm run build
+      - name: Compare every exported route and interaction
+        env:
+          VISUAL_BASELINE_DIR: ${{ runner.temp }}/portfolio-visual-base/out
+          VISUAL_BASELINE_SHA: ${{ github.event.pull_request.base.sha }}
+          VISUAL_CANDIDATE_SHA: ${{ github.event.pull_request.head.sha }}
+        run: npm run visual
+      - name: Upload expected, actual, diff and geometry
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-visual-comparison
+          path: visual-results/
+          retention-days: 7
+          if-no-files-found: warn
+
   # dev로 가는 PR은 검사가 통과하면 자동으로 병합한다 (master 병합은 수동)
   automerge:
-    needs: check
+    needs: [check, visual]
     if: >-
       github.event_name == 'pull_request' &&
       github.base_ref == 'dev' &&
@@ -39,4 +84,4 @@ jobs:
       - name: Merge PR into dev
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh pr merge "${{ github.event.pull_request.number }}" --merge --repo "${{ github.repository }}"
+        run: gh pr merge "${{ github.event.pull_request.number }}" --match-head-commit "${{ github.event.pull_request.head.sha }}" --merge --repo "${{ github.repository }}"

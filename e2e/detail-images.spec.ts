@@ -22,6 +22,7 @@ for (const width of [390, 600, 1280]) {
           const stats = []
           for (const name of [project.preview, ...project.images]) {
             const image = page.getByRole('img', { name, exact: true })
+            await expect(image).toHaveAttribute('decoding', name === project.preview ? 'sync' : 'async')
             await image.scrollIntoViewIfNeeded()
             await expect.poll(() => image.evaluate(el => (el as HTMLImageElement).complete && (el as HTMLImageElement).naturalWidth > 0)).toBe(true)
             const sample = await image.evaluate(async el => {

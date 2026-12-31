@@ -15,8 +15,10 @@ export function ProjectPreview({ project, className = '', placement = 'detail' }
   const srcSet = src?.endsWith('.png') && project.imageWidths?.length
     ? project.imageWidths.map(width => src.replace(/\.png$/, `-${width}.webp ${width}w`)).join(', ')
     : undefined
+  // A small representative image must paint reliably when it becomes visible.
+  // Keep gallery thumbnails asynchronous; async representative decoding showed a transient blank in visual QA.
   const image = src ? (
-    <img className="project-preview-image" src={src} alt={project.preview} width={project.imageWidth} height={project.imageHeight} loading="lazy" decoding="async" />
+    <img className="project-preview-image" src={src} alt={project.preview} width={project.imageWidth} height={project.imageHeight} style={project.imageWidth && project.imageHeight ? { aspectRatio: `${project.imageWidth} / ${project.imageHeight}` } : undefined} loading="lazy" decoding="sync" />
   ) : null
 
   return (

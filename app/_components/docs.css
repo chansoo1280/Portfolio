@@ -74,6 +74,8 @@
 .docs-shell .doc-content .screenshots { max-width: 560px; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .docs-shell .doc-content .screenshots figure { min-width: 0; margin: 0; }
 .docs-shell .doc-content .screenshots figure img { width: 100%; height: auto; object-fit: contain; border-radius: 8px; }
+/* Use the exact source ratio on the content box; the inherited border is 1px per side. */
+.docs-shell .doc-content .screenshots picture img { box-sizing: content-box; width: calc(100% - 2px); }
 .docs-shell .doc-content .screenshots figcaption { font-size: 12px; color: var(--text-secondary); line-height: 1.5; margin-top: 6px; }
 .docs-image-link { display: block; color: var(--text-secondary); text-decoration: none !important; }
 .docs-image-link:hover figcaption { color: var(--accent); text-decoration: underline; }
