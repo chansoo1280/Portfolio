@@ -54,6 +54,7 @@
 .docs-back { color: var(--accent); display: inline-flex; align-items: center; min-height: 32px; gap: 4px; font-weight: 700; }
 .docs-shell .pager-card { border-radius: 12px; min-height: 80px; }
 .docs-shell .project-preview { border-radius: 14px; max-width: none; }
+.docs-shell .project-preview picture, .docs-shell .doc-content .screenshots picture { display: block; width: 100%; }
 .docs-shell .docs-article > .project-preview { max-width: 560px; border-radius: 10px; }
 .docs-project-list > li, .docs-article-list > li { border-top: 1px solid var(--border); }
 .docs-project-list > li:last-child, .docs-article-list > li:last-child { border-bottom: 1px solid var(--border); }
