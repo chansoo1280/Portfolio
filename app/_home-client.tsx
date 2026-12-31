@@ -1,5 +1,5 @@
 "use client"
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useRef, type RefObject } from 'react'
 import Link from 'next/link'
 import type { Project, EngineeringArticle } from '../content/data-loader'
 import type { ExperienceEntry } from '../content/resume'
@@ -8,9 +8,12 @@ import { HOME_RESTORE_KEY, HOME_SCROLL_KEY } from './_components/home-scroll'
 import HomeArticleDiagram from './_components/home-article-diagram'
 import './home.css'
 
+type HomeProject = Pick<Project, 'slug' | 'title' | 'desc' | 'status' | 'year' | 'tech' | 'preview' | 'image' | 'links'>
+type HomeArticle = Pick<EngineeringArticle, 'slug' | 'category' | 'title' | 'desc' | 'readTime'>
+
 interface HomeClientProps {
-  projects: Project[]
-  engineeringArticles: EngineeringArticle[]
+  projects: HomeProject[]
+  engineeringArticles: HomeArticle[]
   experience: ExperienceEntry[]
 }
 const NAV_ITEMS = [
@@ -21,7 +24,7 @@ const NAV_ITEMS = [
   { key: 'contact', label: '연락하기', id: 'contact-home' },
 ] as const
 type SectionKey = 'home' | typeof NAV_ITEMS[number]['key']
-type NavProps = { activeSection: SectionKey; onNavClick: (key: SectionKey) => void }
+type NavProps = { onNavClick: (key: SectionKey) => void }
 const BASE_PATH = '/Portfolio'
 const sectionIdMap = new Map<string, string>(NAV_ITEMS.map(({ key, id }) => [key, id]))
 function scrollToKey(key: string, behavior: ScrollBehavior) {
@@ -34,7 +37,64 @@ const scrollBehavior = (): ScrollBehavior =>
 let cameBackViaHistory = false
 if (typeof window !== 'undefined') window.addEventListener('popstate', () => { cameBackViaHistory = true })
 
-function NavBar({ activeSection, onNavClick }: NavProps) {
+function NavBar({ onNavClick, preferredSection, selectionRef }: NavProps & {
+  preferredSection: RefObject<SectionKey>
+  selectionRef: RefObject<((key: SectionKey) => void) | null>
+}) {
+  const [activeSection, setActiveSection] = useState<SectionKey>('home')
+  useEffect(() => {
+    selectionRef.current = setActiveSection
+    let sections: { key: SectionKey; top: number }[] = []
+    let navHeight = 0
+    let pageHeight = 0
+    let frame = 0
+    let disposed = false
+    const selectVisible = () => {
+      frame = 0
+      const y = window.scrollY
+      const marker = y + navHeight + (window.innerHeight - navHeight) * 0.2
+      const visible = sections.filter(section => marker >= section.top)
+      const last = visible.at(-1)
+      const peers = last ? visible.filter(section => Math.abs(section.top - last.top) < 8) : []
+      const preferred = peers.find(section => section.key === preferredSection.current)
+      const active = preferred?.key ?? peers[0]?.key ?? 'home'
+      const atBottom = y + window.innerHeight >= pageHeight - 10
+      setActiveSection(atBottom ? 'contact' : active)
+    }
+    const schedule = () => {
+      if (!frame && !disposed) frame = requestAnimationFrame(selectVisible)
+    }
+    const header = document.querySelector('.home-header')
+    const nodes = NAV_ITEMS.flatMap(({key, id}) => {
+      const el = document.getElementById(id)
+      return el ? [{ key, el }] : []
+    })
+    // Read geometry only on layout changes, never on every scroll event.
+    const measure = () => {
+      if (disposed) return
+      const y = window.scrollY
+      sections = nodes.map(({key, el}) => ({key, top: el.getBoundingClientRect().top + y})).sort((a,b) => a.top-b.top)
+      navHeight = header?.clientHeight ?? 0
+      pageHeight = document.documentElement.scrollHeight
+      schedule()
+    }
+    const observer = new ResizeObserver(measure)
+    observer.observe(document.body)
+    if (header) observer.observe(header)
+    for (const {el} of nodes) observer.observe(el)
+    window.addEventListener('scroll', schedule, { passive: true })
+    window.addEventListener('resize', measure)
+    void document.fonts.ready.then(measure)
+    measure()
+    return () => {
+      disposed = true
+      selectionRef.current = null
+      cancelAnimationFrame(frame)
+      observer.disconnect()
+      window.removeEventListener('scroll', schedule)
+      window.removeEventListener('resize', measure)
+    }
+  }, [preferredSection, selectionRef])
   return (
     <nav className="home-nav" aria-label="주 메뉴">
       <div className="home-container home-nav-inner">
@@ -130,7 +190,7 @@ const SPOTLIGHTS: Partial<Record<string, Spotlight>> = {
   },
 }
 
-function ProjectCard({ project }: { project: Project }) {
+function ProjectCard({ project }: { project: HomeProject }) {
   const spotlight = SPOTLIGHTS[project.slug]
   return (
     <article className="home-project">
@@ -141,7 +201,7 @@ function ProjectCard({ project }: { project: Project }) {
           {spotlight && <div className="home-showcase-summary">{spotlight.summary}</div>}
         </div>
         {spotlight ? (
-          <div className="home-phone"><img src={BASE_PATH + spotlight.screenshot} width={spotlight.screenshotWidth} height={spotlight.screenshotHeight} loading="eager" alt={spotlight.screenshotAlt} /></div>
+          <div className="home-phone"><img src={BASE_PATH + spotlight.screenshot.replace(/\.png$/, '-280.webp')} srcSet={BASE_PATH + spotlight.screenshot.replace(/\.png$/, '-280.webp') + ' 280w, ' + BASE_PATH + spotlight.screenshot.replace(/\.png$/, '-420.webp') + ' 420w'} sizes="(max-width: 639px) 92px, (max-width: 767px) 96px, (max-width: 1050px) 120px, 140px" width={spotlight.screenshotWidth} height={spotlight.screenshotHeight} loading="lazy" decoding="async" alt={spotlight.screenshotAlt} /></div>
         ) : project.image ? (
           <img className="home-showcase-fallback" src={BASE_PATH + project.image} alt={project.preview} loading="lazy" />
         ) : null}
@@ -160,7 +220,7 @@ function ProjectCard({ project }: { project: Project }) {
     </article>
   )
 }
-function Works({ projects }: { projects: Project[] }) {
+function Works({ projects }: { projects: HomeProject[] }) {
   return (
     <section id="works-home" className="home-section" aria-labelledby="works-title" tabIndex={-1}>
       <div className="home-section-head">
@@ -222,7 +282,7 @@ const HOME_ARTICLE_DESCRIPTIONS: Partial<Record<string, string>> = {
   'developing-with-ai': '개발자의 전문성을 대체하지 않고 더 넓은 영역으로 확장합니다.',
   'trusting-ai-output': '스펙으로 방향을 통제하고 결과물을 여러 단계에 걸쳐 검증합니다.',
 }
-function ArticleCard({ article }: { article: EngineeringArticle }) {
+function ArticleCard({ article }: { article: HomeArticle }) {
   return (
     <article className="home-article">
       <HomeArticleDiagram slug={article.slug} />
@@ -234,11 +294,11 @@ function ArticleCard({ article }: { article: EngineeringArticle }) {
     </article>
   )
 }
-function Engineering({ articles }: { articles: EngineeringArticle[] }) {
+function Engineering({ articles }: { articles: HomeArticle[] }) {
   return (
     <section id="engineering-preview" className="home-section" aria-labelledby="engineering-title" tabIndex={-1}>
       <div className="home-section-head"><div><p className="home-section-label" lang="en">Engineering</p><h2 id="engineering-title">개발 방식</h2></div><Link prefetch={false} className="home-inline-link" href="/engineering">전체 보기 <ArrowIcon /></Link></div>
-      <div className="home-articles">{articles.slice(0, 3).map((article) => <ArticleCard key={article.slug} article={article} />)}</div>
+      <div className="home-articles">{articles.map((article) => <ArticleCard key={article.slug} article={article} />)}</div>
     </section>
   )
 }
@@ -254,11 +314,11 @@ function Contact() {
 }
 
 export default function HomeClient({ projects, engineeringArticles, experience }: HomeClientProps) {
-  const [activeSection, setActiveSection] = useState<SectionKey>('home')
   const preferredSection = useRef<SectionKey>('home')
+  const selectionRef = useRef<((key: SectionKey) => void) | null>(null)
   const handleNavClick = (key: SectionKey) => {
     preferredSection.current = key
-    setActiveSection(key)
+    selectionRef.current?.(key)
     window.history.replaceState(null, '', '#' + key)
     const target = document.getElementById(sectionIdMap.get(key) ?? key)
     target?.focus({ preventScroll: true })
@@ -301,35 +361,10 @@ export default function HomeClient({ projects, engineeringArticles, experience }
       document.removeEventListener('click', saveScroll, true)
     }
   }, [])
-  useEffect(() => {
-    const handleScroll = () => {
-      const sections = NAV_ITEMS.flatMap(({ key, id }) => {
-        const el = document.getElementById(id)
-        return el ? [{ key, top: el.getBoundingClientRect().top + window.scrollY }] : []
-      }).sort((a, b) => a.top - b.top)
-      const navHeight = document.querySelector('.home-header')?.clientHeight ?? 0
-      const marker = window.scrollY + navHeight + (window.innerHeight - navHeight) * 0.2
-      const visibleSections = sections.filter((section) => marker >= section.top)
-      const last = visibleSections[visibleSections.length - 1]
-      const peers = last ? visibleSections.filter((section) => Math.abs(section.top - last.top) < 8) : []
-      // PC에서 소개/경력이 나란히 보일 때 마지막으로 선택한 쪽을 유지합니다.
-      const preferred = peers.find((section) => section.key === preferredSection.current)
-      const active = preferred?.key ?? peers[0]?.key ?? 'home'
-      const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 10
-      setActiveSection(atBottom ? 'contact' : active)
-    }
-    window.addEventListener('scroll', handleScroll, { passive: true })
-    window.addEventListener('resize', handleScroll)
-    handleScroll()
-    return () => {
-      window.removeEventListener('scroll', handleScroll)
-      window.removeEventListener('resize', handleScroll)
-    }
-  }, [])
   return (
     <div className="home-shell">
       <ScrollTopButton onClick={() => handleNavClick('home')} />
-      <header className="home-header"><NavBar activeSection={activeSection} onNavClick={handleNavClick} /></header>
+      <header className="home-header"><NavBar preferredSection={preferredSection} selectionRef={selectionRef} onNavClick={handleNavClick} /></header>
       <main id="home" className="home-container home-main" tabIndex={-1}>
         <Hero onNavClick={handleNavClick} /><Works projects={projects} />
         <div className="home-section home-about-experience"><About /><Experience experience={experience} /></div>
