@@ -12,7 +12,7 @@
 
 ## 비교 및 실패 기준
 
-`visual/compare-export.spec.ts` / `visual/pixel-diff.ts`는 기대/실제/픽셀 diff PNG와 내용·좌표·픽셀 통계를 JSON으로 남긴다. 크기가 다른 경우 두 원본 이미지와 치수를 남기고 실패한다. 로딩/사용 동선 자체가 실패하면 실제 실패 화면도 저장한다.
+`visual/compare-export.spec.ts` / `visual/pixel-diff.ts`는 기대/실제/픽셀 diff PNG와 내용·좌표·픽셀 통계를 JSON으로 남긴다. 크기가 다른 경우 두 원본 이미지와 치수를 남기고, 실제 픽셀을 좌상단 기준으로 정렬해 추가/누락 영역을 빨강으로 표시한 diff도 만든 뒤 실패한다. 로딩/사용 동선 자체가 실패하면 실제 실패 화면도 저장한다.
 
 - 변경된 이미지가 같은 원본 PNG 경로(파일 SHA256 동일)에서 생긴 WebP 후보인지 확인한다. 렌더링 이미지 경계·스타일·대체 텍스트 및 원본 링크는 보존해야 한다. 그 외 픽셀 변화는 실패다.
 - WebP는 비교 영역 평균 RGB 채널 오차 4/255 이하, 채널 차이 32 초과 픽셀 면적 비율 3.5% 이하를 유지한다. 처음 tablet 가격 홈 화면(4.62 / 4.98%)과 desktop 가격 대표·구 비교 이미지가 실패했다. 단순 임계값 완화 대신 해당 갤러리 최소 후보를 420px, 대표 이미지 큰 화면 후보를 840px로 높여 품질을 재측정했다.
@@ -58,4 +58,15 @@ npm run visual
 
 ## PR CI
 
-`.github/workflows/ci.yml`의 PR 전용 visual job은 명시된 `head.sha` 및 `base.sha`를 하나의 무료 Ubuntu 러너에서 독립적으로 빌드한다. 같은 Chromium으로 전체 비교하며 실패 시 자동병합하지 않는다. 기존 dev 자동병합은 기존 check와 visual job이 모두 성공하고 검증한 head SHA가 일치해야 실행된다. expected/actual/diff/비교 JSON은 7일 보관하는 GitHub Actions artifact로 업로드한다. 실제 저장소 보호 설정이나 배포 workflow는 변경하지 않았다.
+`.github/workflows/ci.yml`의 PR 전용 visual job은 명시된 `head.sha` 및 `base.sha`를 하나의 무료 Ubuntu 러너에서 독립적으로 빌드한다. 같은 Chromium으로 전체 비교하며 실패 시 자동병합하지 않는다. 기존 dev 자동병합은 기존 check와 visual job이 모두 성공하고 검증한 head SHA가 일치해야 실행된다. 변경된 화면만 담은 HTML 갤러리/비교 JSON을 7일 보관하는 GitHub Actions artifact로 업로드한다. 실패 시 전체 진단 자료도 별도 업로드한다. 실제 저장소 보호 설정이나 배포 workflow는 변경하지 않았다.
+
+## PR 변경 화면 전용 보고서
+
+- `portfolio-visual-changes` artifact ZIP을 다운로드하고 `index.html`을 열면 바뀐 화면의 Before / After / Difference 이미지가 나란히 표시된다. 원본 이미지 링크, 뷰포트/상태, 기하 오차, 이미지 품질, 비교 JSON이 제공된다. 원본 크기 그대로 열 수 있다.
+- 실제 회귀(regression)와 같은 원본 WebP의 품질 허용 범위 내 차이(codec-only)는 구분한다. 승인한 미세 양자화 및 가장자리 노이즈만 있는 화면은 갤러리에서 제외한다. 변경 없는 정상 PR은 "No meaningful visual changes"와 빈 목록으로 표시한다. 누락된 비교나 실패한 검사는 빈 목록이어도 통과라고 표시하지 않는다.
+- Actions 실행 Summary에는 전체/변경/회귀/누락 수, 정확한 base/head SHA, 변경 페이지, 인증된 artifact 링크가 표시된다. 같은 저장소 PR은 별도 최소권한 job이 한 개의 봇 댓글을 갱신한다. 후보 checkout/빌드/스크립트 실행이나 artifact 다운로드는 쓰기 job에서 하지 않는다. 현재 PR의 base/head, 보고서 스키마, artifact ID/실행 ID를 검증한다. fork PR 또는 쓰기 권한이 없는 경우 Actions Summary와 artifact만 제공한다. 새 댓글로 무한히 쌓이지 않는다.
+- 기존 자동병합은 검사/시각 검증 성공 시에만 허용하며 댓글 job이 끝난 뒤 검증한 head 및 현재 base를 확인한다. 댓글 권한 부족 자체는 시각 검증 통과/실패를 바꾸지 않는다. 기준 이미지 자동 채택, 실제 저장소 보호 설정, 배포 설정 변경은 없다.
+- 로컬 검증: `node --test scripts/visual-gallery.test.mjs` 4/4 PASS (노이즈만 있는 정상 결과, 1px 실패와 허용 이미지 변화 분류, 불완전 결과, 실제 workflow 댓글 로직 mock의 생성/갱신/유효하지 않은 경로·ID/오래된 PR/다른 run/권한 부족/실패 상태).
+- 실제 정적 export의 비교 표본 3/3 PASS (route inventory와 KIYO 모바일 상세 및 PNG 원본 팝업). 갤러리는 2개 중 상세 이미지 codec-only 1개만 포함하고, 원본 팝업 1개는 제외했다. 표본 실행이므로 97개 누락으로 명시했다.
+- 음성 대조: 별도 정적 export 사본의 KIYO 상세에 빨간 1px border를 삽입한 실제 Playwright 검사에서 문서 높이 3849→3850px, 시각 검증 1개 의도적 FAIL, 나머지 2개 PASS. 회귀 1건만 갤러리에 나타나며 expected.png, actual.png, diff.png(118,790B)를 실제 생성했다. 원본 작업트리는 변경하지 않았고, 합성 SHA cccc…는 이 로컬 음성 대조용이며 실제 Git 커밋이 아니다.
+- TypeScript, oxlint, YAML 및 댓글 JS 구문 검사 PASS. 실제 원격 업로드 및 봇 댓글 전송은 GitHub CI 실행 후 확인해야 한다.

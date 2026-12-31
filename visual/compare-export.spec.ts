@@ -2,6 +2,7 @@ import { expect, test, type Browser, type Page } from '@playwright/test'
 import { writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import sharp from 'sharp'
+import { geometryTolerance, codecMaxMae, codecMaxStrongRatio, maxQuantizationNoisePixels } from './report-policy.mjs'
 import { exportedRoutes, serveExport } from './static-export'
 import { pixelDifference, sameOriginal, type CaptureEvidence, type ImageEvidence } from './pixel-diff'
 
@@ -43,6 +44,11 @@ test('시각 비교기는 실제 색상 변경과 1채널 반올림을 분리한
   expect(diff.changed).toBe(2)
   expect(diff.quantizationNoise).toBe(1)
   expect(diff.unexpected).toBe(1)
+  const taller = await sharp(Buffer.from([100,100,100, 100,100,100, 255,0,0, 255,0,0]), {raw:{width:2,height:2,channels:3}}).png().toBuffer()
+  const resized = await pixelDifference(base,taller,[])
+  expect(resized.unexpected).toBe(-1)
+  expect(resized.dimensions).toEqual([2,1,2,2])
+  expect(await sharp(resized.diff!).metadata()).toMatchObject({width:2,height:2})
 })
 
 function scenariosFor(width: number): Scenario[] {
@@ -199,11 +205,6 @@ async function loadScenario(browser: Browser, origin: string, viewport: { width:
 
 // Freeze on the evidence from the real baseline, never update expected images from the candidate.
 // Actual format variants must retain the original PNG's SHA256 and visible geometry.
-const geometryTolerance = 0.5
-const codecMaxMae = 4.0
-const codecMaxStrongRatio = 0.035
-// A/A captures of the immutable base showed at most ten 1-channel-level pixels.
-const maxQuantizationNoisePixels = 16
 function compareGeometry(expected: CaptureEvidence, actual: CaptureEvidence) {
   let maxDelta = 0
   const differences: string[] = []
@@ -267,7 +268,7 @@ for (const viewport of viewports) {
           if (actualRepeat.diff) writeFileSync(info.outputPath('actual-repeat-diff.png'),actualRepeat.diff)
         }
         if (diff.diff) writeFileSync(info.outputPath('diff.png'),diff.diff)
-        const summary = { scenario, viewport, geometry: { maxDelta: geometry.maxDelta, differences: geometry.differences }, repeatChanged: repeat.changed, repeatNoise: repeat.quantizationNoise, repeatUnexpected: repeat.unexpected, candidateRepeatChanged: actualRepeat.changed, candidateRepeatNoise: actualRepeat.quantizationNoise, candidateRepeatUnexpected: actualRepeat.unexpected, dimensions: diff.dimensions, changed: diff.changed, unexpected: diff.unexpected, quantizationNoise: diff.quantizationNoise, imageEdgeChanged: diff.imageEdgeChanged, imageEdgeMax: diff.imageEdgeMax, imageStats: diff.imageStats, navigation: scenario.state === 'home-anchor' ? { expected: expectedEvidence.elements.filter(e=>e.current==='location').map(e=>e.text), actual: actualEvidence.elements.filter(e=>e.current==='location').map(e=>e.text) } : undefined }
+        const summary = { scenario, viewport, jsErrors: before.jsErrors.concat(after.jsErrors), localFailures: before.localFailures.concat(after.localFailures), geometry: { maxDelta: geometry.maxDelta, differences: geometry.differences }, repeatChanged: repeat.changed, repeatNoise: repeat.quantizationNoise, repeatUnexpected: repeat.unexpected, candidateRepeatChanged: actualRepeat.changed, candidateRepeatNoise: actualRepeat.quantizationNoise, candidateRepeatUnexpected: actualRepeat.unexpected, dimensions: diff.dimensions, changed: diff.changed, unexpected: diff.unexpected, quantizationNoise: diff.quantizationNoise, imageEdgeChanged: diff.imageEdgeChanged, imageEdgeMax: diff.imageEdgeMax, imageStats: diff.imageStats, navigation: scenario.state === 'home-anchor' ? { expected: expectedEvidence.elements.filter(e=>e.current==='location').map(e=>e.text), actual: actualEvidence.elements.filter(e=>e.current==='location').map(e=>e.text) } : undefined }
         writeFileSync(info.outputPath('comparison.json'),JSON.stringify({ ...summary, expectedEvidence, actualEvidence },null,2))
         console.log('VISUAL_RESULT',JSON.stringify(summary))
         expect.soft(before.jsErrors.concat(after.jsErrors), 'JS errors').toEqual([])

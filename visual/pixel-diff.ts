@@ -23,7 +23,24 @@ export async function pixelDifference(before: Buffer, after: Buffer, images: Ima
   const [a,b] = await Promise.all([before,after].map(png => sharp(png).removeAlpha().toColourspace('srgb').raw().toBuffer({ resolveWithObject: true })))
   const { width, height } = a.info
   if (b.info.width !== width || b.info.height !== height) {
-    return { dimensions: [width,height,b.info.width,b.info.height], unexpected: -1, changed: -1, quantizationNoise: -1, imageEdgeChanged: -1, imageEdgeMax: -1, imageStats: [], diff: null }
+    // Dimension regressions still deserve a real diff: align at top-left, mark
+    // all newly exposed/removed pixels and differences in the overlap red.
+    const w = Math.max(width,b.info.width), h = Math.max(height,b.info.height)
+    const output = Buffer.alloc(w*h*3)
+    for (let y=0; y<h; y++) for (let x=0; x<w; x++) {
+      const offset = (y*w+x)*3
+      const inA = x<width && y<height, inB = x<b.info.width && y<b.info.height
+      const ao = (y*width+x)*3, bo = (y*b.info.width+x)*3
+      const mismatch = inA !== inB || (inA && inB && (a.data[ao]!==b.data[bo] || a.data[ao+1]!==b.data[bo+1] || a.data[ao+2]!==b.data[bo+2]))
+      if (mismatch) {
+        output[offset]=255; output[offset+1]=0; output[offset+2]=80
+      } else {
+        const grey = inA ? Math.round((a.data[ao]+a.data[ao+1]+a.data[ao+2])/3*0.25+185) : 255
+        output[offset]=grey; output[offset+1]=grey; output[offset+2]=grey
+      }
+    }
+    const diff = await sharp(output,{raw:{width:w,height:h,channels:3}}).png().toBuffer()
+    return { dimensions: [width,height,b.info.width,b.info.height], unexpected: -1, changed: -1, quantizationNoise: -1, imageEdgeChanged: -1, imageEdgeMax: -1, imageStats: [], diff }
   }
   const mask = new Uint8Array(width * height)
   const edgeMask = new Uint8Array(width * height)
