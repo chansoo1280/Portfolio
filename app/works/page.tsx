@@ -13,7 +13,7 @@ export default async function WorksIndex() {
         {projects.map((project) => (
           <li key={project.slug}>
             <Link href={`/works/${project.slug}`} className="docs-project-row">
-              <ProjectPreview project={project} />
+              <ProjectPreview project={project} placement="list" />
               <div className="docs-list-copy">
                 <span className="docs-status">{project.status === 'Released' ? '출시' : project.status === 'In Progress' ? '개발 중' : project.status} · {project.year}</span>
                 <h2>{project.title}</h2>

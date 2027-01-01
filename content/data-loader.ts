@@ -19,6 +19,8 @@ export interface Project {
   image?: string
   imageWidth?: number
   imageHeight?: number
+  /** Widths of committed responsive WebP variants for the PNG image. */
+  imageWidths?: number[]
   links?: { label: string; url: string }[]
   body: string
   html: string

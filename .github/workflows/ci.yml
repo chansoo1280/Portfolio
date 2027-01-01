@@ -17,16 +17,188 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: node --test scripts/visual-gallery.test.mjs
       - run: npm run typecheck
       - run: npm run lint
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: npm run e2e
 
+  # PR's immutable base and head are built side by side on the same free runner.
+  # A candidate screenshot never becomes the expected screenshot.
+  visual:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      manifest: ${{ steps.gallery.outputs.manifest }}
+      artifact_id: ${{ steps.gallery_artifact.outputs.artifact-id }}
+
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - name: Build exact PR base separately
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git cat-file -e "$BASE_SHA^{commit}"
+          git worktree add --detach "$RUNNER_TEMP/portfolio-visual-base" "$BASE_SHA"
+          cd "$RUNNER_TEMP/portfolio-visual-base"
+          npm ci
+          npm run build
+      - name: Compare every exported route and interaction
+        id: compare
+        env:
+          VISUAL_BASELINE_DIR: ${{ runner.temp }}/portfolio-visual-base/out
+          VISUAL_BASELINE_SHA: ${{ github.event.pull_request.base.sha }}
+          VISUAL_CANDIDATE_SHA: ${{ github.event.pull_request.head.sha }}
+        run: npm run visual
+      - name: Build changed-only gallery and manifest
+        id: gallery
+        if: always()
+        env:
+          VISUAL_BASELINE_SHA: ${{ github.event.pull_request.base.sha }}
+          VISUAL_CANDIDATE_SHA: ${{ github.event.pull_request.head.sha }}
+          VISUAL_COMPARE_OUTCOME: ${{ steps.compare.outcome }}
+        run: node scripts/visual-gallery.mjs
+      - name: Upload changed-only visual gallery
+        id: gallery_artifact
+        if: always() && steps.gallery.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-visual-changes
+          path: visual-results/changed-gallery/
+          retention-days: 7
+          if-no-files-found: error
+      - name: Visual comparison summary
+        if: always() && steps.gallery_artifact.outcome == 'success'
+        env:
+          GALLERY_JSON: ${{ steps.gallery.outputs.manifest }}
+          ARTIFACT_URL: ${{ steps.gallery_artifact.outputs.artifact-url }}
+        run: |
+          node --input-type=module <<'NODE'
+          import { appendFileSync } from 'node:fs'
+          const m = JSON.parse(process.env.GALLERY_JSON)
+          const c = m.counts
+          appendFileSync(process.env.GITHUB_STEP_SUMMARY, [
+            '## Portfolio visual comparison',
+            '',
+            `Base: \`${m.base}\` — Head: \`${m.head}\``,
+            `Compared: ${c.compared}/${c.expected ?? '?'}; unchanged: ${c.unchanged}; codec-only: ${c.codecOnly}; regressions: ${c.regressions}; incomplete: ${c.incomplete ?? '?'}`,
+            m.passed ? 'Passed' : 'Review required — failed or incomplete comparison',
+            `[Download changed-only gallery (open index.html locally)](${process.env.ARTIFACT_URL})`,
+            ...m.changedPages.map(p => '- \`' + p + '\`'),
+            ''
+          ].join('\n'))
+          NODE
+      - name: Upload full diagnostics on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-visual-diagnostics
+          path: |
+            visual-results/
+            !visual-results/changed-gallery/
+          retention-days: 7
+          if-no-files-found: warn
+
+  # Write-only reporting is separate from all candidate checkout/build/test steps.
+  # Fork PRs still run comparisons and retain artifacts but never receive a write token.
+  visual-comment:
+    needs: visual
+    if: >-
+      always() && github.event_name == 'pull_request' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      pull-requests: write
+    steps:
+      - name: Upsert visual comparison PR comment
+        if: needs.visual.outputs.artifact_id != '' && needs.visual.outputs.manifest != ''
+        uses: actions/github-script@v7
+        env:
+          VISUAL_MANIFEST: ${{ needs.visual.outputs.manifest }}
+          ARTIFACT_ID: ${{ needs.visual.outputs.artifact_id }}
+          VISUAL_JOB: ${{ needs.visual.result }}
+        with:
+          script: |
+            const marker = '<!-- portfolio-visual-comparison-v1 -->'
+            const eventPR = context.payload.pull_request
+            const repo = context.repo
+            const id = Number(process.env.ARTIFACT_ID)
+            const raw = process.env.VISUAL_MANIFEST || ''
+            const sha = /^[a-f0-9]{40}$/
+            const path = /^\/Portfolio\/(?:[a-z0-9_-]+\/)*$/
+            if (!eventPR || !Number.isSafeInteger(id) || id <= 0 || raw.length > 16000) {
+              core.warning('Visual report missing or invalid'); return
+            }
+            let m
+            try { m = JSON.parse(raw) } catch { core.warning('Invalid manifest'); return }
+            const count = n => Number.isSafeInteger(n) && n >= 0 && n <= 10000
+            const c = m?.counts
+            if (m?.version !== 1 || !sha.test(m.base) || !sha.test(m.head) ||
+                m.base !== eventPR.base.sha || m.head !== eventPR.head.sha || typeof m.passed !== 'boolean' ||
+                !['success','failure','cancelled','skipped'].includes(m.outcome) ||
+                !c || ![c.compared,c.unchanged,c.codecOnly,c.regressions].every(count) ||
+                !(c.expected === null || count(c.expected)) || !(c.incomplete === null || count(c.incomplete)) ||
+                c.compared !== c.unchanged + c.codecOnly + c.regressions ||
+                (c.expected !== null && c.incomplete !== Math.max(0,c.expected-c.compared)) ||
+                !Array.isArray(m.changedPages) || m.changedPages.length > 100 ||
+                m.changedPages.length > c.codecOnly+c.regressions ||
+                !m.changedPages.every(p => typeof p === 'string' && p.length <= 150 && path.test(p))) {
+              core.warning('Manifest fields do not match the PR or report schema'); return
+            }
+            try {
+              const {data: live} = await github.rest.pulls.get({...repo,pull_number:eventPR.number})
+              if (live.state !== 'open' || live.head.sha !== m.head || live.base.sha !== m.base ||
+                  live.head.repo?.full_name !== context.payload.repository.full_name) {
+                core.info('PR changed or closed; avoid posting stale report'); return
+              }
+              const {data: artifact} = await github.rest.actions.getArtifact({...repo,artifact_id:id})
+              if (artifact.name !== 'portfolio-visual-changes' || artifact.expired ||
+                  artifact.workflow_run?.id !== context.runId) {
+                core.warning('Artifact is expired or not from this workflow run'); return
+              }
+              const passed = m.passed && process.env.VISUAL_JOB === 'success' && m.outcome === 'success' && c.regressions === 0 && c.incomplete === 0
+              const url = `${process.env.GITHUB_SERVER_URL}/${repo.owner}/${repo.repo}/actions/runs/${context.runId}/artifacts/${id}`
+              const heading = passed ? (m.changedPages.length ? '✅ Visual comparison passed' : '✅ No meaningful visual changes') : '⚠️ Visual review required'
+              const lines = [
+                marker, '### '+heading,
+                `Base \`${m.base.slice(0,12)}\` → head \`${m.head.slice(0,12)}\``,
+                `Compared ${c.compared}/${c.expected ?? '?'} states · ${c.codecOnly} codec-only · ${c.regressions} regressions · ${c.incomplete ?? '?'} incomplete`,
+                `[Download changed-only before / after / diff gallery](${url}) (open index.html; expires in 7 days)`,
+                ...m.changedPages.slice(0,30).map(p => '- \`'+p+'\`'),
+                ...(m.changedPages.length>30 ? [`- … ${m.changedPages.length-30} additional pages in gallery`] : [])
+              ]
+              const body = lines.join('\n')
+              const comments = await github.paginate(github.rest.issues.listComments,{...repo,issue_number:eventPR.number,per_page:100})
+              const previous = comments.find(c=>c.user?.login==='github-actions[bot]' && c.body?.startsWith(marker))
+              if (previous) await github.rest.issues.updateComment({...repo,comment_id:previous.id,body})
+              else await github.rest.issues.createComment({...repo,issue_number:eventPR.number,body})
+            } catch (error) {
+              if (error.status === 403 || error.status === 404) {
+                core.warning('PR comment unavailable with current permissions; use Actions summary and artifacts')
+              } else throw error
+            }
+
   # dev로 가는 PR은 검사가 통과하면 자동으로 병합한다 (master 병합은 수동)
   automerge:
-    needs: check
+    needs: [check, visual, visual-comment]
     if: >-
+      always() && needs.check.result == 'success' && needs.visual.result == 'success' &&
       github.event_name == 'pull_request' &&
       github.base_ref == 'dev' &&
       github.event.pull_request.draft == false &&
@@ -39,4 +211,12 @@ jobs:
       - name: Merge PR into dev
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh pr merge "${{ github.event.pull_request.number }}" --merge --repo "${{ github.repository }}"
+          EXPECTED_BASE: ${{ github.event.pull_request.base.sha }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          CURRENT_BASE=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER" --jq .base.sha)
+          if [ "$CURRENT_BASE" != "$EXPECTED_BASE" ]; then
+            echo 'Base moved after visual verification; run fresh PR checks.' >&2
+            exit 1
+          fi
+          gh pr merge "${{ github.event.pull_request.number }}" --match-head-commit "${{ github.event.pull_request.head.sha }}" --merge --repo "${{ github.repository }}"
