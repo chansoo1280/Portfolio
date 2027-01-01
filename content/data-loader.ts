@@ -6,6 +6,45 @@ import { ARTICLE_DIAGRAMS, renderArticleDiagram, type ArticleDiagram } from './a
 
 const CONTENT_DIR = path.join(process.cwd(), 'content')
 
+export interface ProjectDetailScreenshot {
+  src: string
+  alt: string
+  caption: string
+  width: number
+  height: number
+  widths: number[]
+}
+
+export interface ProjectStoryVisual {
+  kind: 'comparison' | 'examples' | 'flow' | 'migration'
+  caption: string
+  items: { label: string; detail: string; chosen?: boolean }[]
+}
+
+export interface ProjectDetailStory {
+  question: string
+  answer: string
+  text: string
+  screenshot?: number
+  metrics?: { value: string; label: string }[]
+  visual?: ProjectStoryVisual
+  note?: string
+}
+
+export interface ProjectDetail {
+  intro: string
+  platform: string
+  startedYear: string
+  renewedYear: string
+  role: string
+  theme: 'violet' | 'green'
+  links?: { label: string; url: string }[]
+  features: { title: string; description: string }[]
+  screenshots: ProjectDetailScreenshot[]
+  stories?: ProjectDetailStory[]
+  relatedArticles?: string[]
+}
+
 export interface Project {
   slug: string
   number: number
@@ -22,6 +61,7 @@ export interface Project {
   /** Widths of committed responsive WebP variants for the PNG image. */
   imageWidths?: number[]
   links?: { label: string; url: string }[]
+  detail?: ProjectDetail
   body: string
   html: string
   [key: string]: unknown
