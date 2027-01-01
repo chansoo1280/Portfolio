@@ -24,9 +24,9 @@ for (const width of [1440, 820, 768, 390, 320]) {
     await page.goto('/Portfolio/works/kiyo/')
     await expect(page.locator('h1')).toHaveCount(1)
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('KIYO — 비밀번호 관리자')
-    expect((await page.locator('.docs-article > .project-preview').boundingBox())!.width).toBeLessThanOrEqual(560)
-    expect((await page.locator('.screenshots').boundingBox())!.width).toBeLessThanOrEqual(560)
-    const imageLinks = page.locator('.screenshots a')
+    expect((await page.locator('.project-case-hero-media').boundingBox())!.width).toBeLessThanOrEqual(228)
+    for (const media of await page.locator('.project-story-media').all()) expect((await media.boundingBox())!.width).toBeLessThanOrEqual(160)
+    const imageLinks = page.locator('.project-case-screenshot a')
     await expect(imageLinks).toHaveCount(3)
     await expect(imageLinks.first()).toHaveAttribute('target', '_blank')
     const href = await imageLinks.first().getAttribute('href')
@@ -105,10 +105,8 @@ test('프로젝트 이미지 크기를 사전에 예약하고 글꼴 요청은 �
   page.on('request', request => { if (/fonts\.googleapis\.com|fonts\.gstatic\.com/.test(request.url())) external.push(request.url()) })
   for (const slug of ['kiyo','priceview']) {
     await page.goto('/Portfolio/works/' + slug + '/')
-    const preview = page.locator('.project-preview-image')
-    await expect(preview).toHaveAttribute('width', '1024')
-    await expect(preview).toHaveAttribute('height', '500')
-    for (const image of await page.locator('.screenshots img').all()) {
+    await expect(page.locator('.project-preview-image')).toHaveCount(0)
+    for (const image of await page.locator('.project-case-screenshot img').all()) {
       await expect(image).toHaveAttribute('width', slug === 'kiyo' ? '1080' : '780')
       await expect(image).toHaveAttribute('height', slug === 'kiyo' ? '1920' : '1386')
     }

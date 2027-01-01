@@ -20,9 +20,9 @@ for (const width of [390, 600, 1280]) {
           await page.goto('/Portfolio/works/' + project.slug + '/')
           await expect(page.getByRole('heading', { level: 1 })).toHaveText(project.title)
           const stats = []
-          for (const name of [project.preview, ...project.images]) {
+          for (const name of project.images) {
             const image = page.getByRole('img', { name, exact: true })
-            await expect(image).toHaveAttribute('decoding', name === project.preview ? 'sync' : 'async')
+            await expect(image).toHaveAttribute('decoding', name === project.images[0] ? 'sync' : 'async')
             await image.scrollIntoViewIfNeeded()
             await expect.poll(() => image.evaluate(el => (el as HTMLImageElement).complete && (el as HTMLImageElement).naturalWidth > 0)).toBe(true)
             const sample = await image.evaluate(async el => {
@@ -42,17 +42,17 @@ for (const width of [390, 600, 1280]) {
             expect.soft(Math.abs(sample.naturalAspect - sample.renderedAspect)).toBeLessThan(0.03)
           }
           console.log('DETAIL_IMAGE_SAMPLE', JSON.stringify({ slug: project.slug, width, deviceScaleFactor, stats }))
-          for (const [index, sample] of stats.entries()) {
+          for (const sample of stats) {
             const sourceWidth = Number(sample.source.match(/-(\d+)\.webp$/)?.[1])
-            const cap = index === 0 ? 1024 : project.slug === 'kiyo' ? 840 : 780
+            const cap = project.slug === 'kiyo' ? 840 : 780
             expect.soft(sourceWidth).toBeGreaterThanOrEqual(Math.min(sample.displayWidth * deviceScaleFactor, cap) * 0.9)
             expect.soft(sample.source).toMatch(/-\d+\.webp$/)
             expect.soft(sample.bytes).toBeGreaterThan(0)
           }
-          const originalBytes = project.slug === 'kiyo' ? 541983 : 300950
+          const originalBytes = project.slug === 'kiyo' ? 402973 : 229269
           expect.soft(stats.reduce((sum, item) => sum + item.bytes, 0)).toBeLessThan(originalBytes * 0.7)
           if (deviceScaleFactor === 1 || width === 600) {
-            await page.locator('.screenshots').screenshot({ path: testInfo.outputPath(project.slug + '-gallery.png') })
+            await page.locator('.project-case-stories').screenshot({ path: testInfo.outputPath(project.slug + '-stories.png') })
           }
           for (const name of project.images) {
             const link = page.getByRole('link', { name: name + ' 원본 보기 (새 탭)', exact: true })
@@ -81,9 +81,7 @@ test('프로젝트 목록에서 실제 상세 이미지 원본 열기 및 인쇄
   expect(await popup.locator('img').evaluate(el => (el as HTMLImageElement).naturalWidth)).toBe(1080)
   await popup.close()
   await page.emulateMedia({ media: 'print' })
-  const feature = page.getByRole('img', { name: 'KIYO — 비밀번호 관리자 대표 이미지' })
-  await feature.scrollIntoViewIfNeeded()
-  await expect.poll(() => feature.evaluate(el => (el as HTMLImageElement).currentSrc)).toMatch(/feature-graphic\.png$/)
+  await expect(page.getByRole('img', { name: 'KIYO — 비밀번호 관리자 대표 이미지' })).toHaveCount(0)
   const image = page.getByRole('img', { name: 'KIYO 계정 목록 화면', exact: true })
   await image.scrollIntoViewIfNeeded()
   await expect.poll(() => image.evaluate(el => (el as HTMLImageElement).currentSrc)).toMatch(/phone-01-account-list\.png$/)
